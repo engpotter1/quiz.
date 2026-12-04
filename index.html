@@ -513,6 +513,9 @@
               <div id="qbank-current-stats" class="text-xs text-slate-400 mt-0.5"></div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button onclick="selectQbankSection('all')" id="btn-all-240" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 hover:bg-amber-500 hover:text-slate-950 text-amber-300 text-xs font-black transition">
+                🔥 الكل مجمع (240 سؤال)
+              </button>
               <button onclick="shuffleCurrentSection()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
                 🔀 خلط الأسئلة (Shuffle)
               </button>
@@ -1035,17 +1038,73 @@
 
       // --- SECTION 1: Logic Gates & Universal NAND/NOR (40 Questions) ---
       const s1Base = [
-        { q: 'ما هي البوابة التي تُسمى Inverter ولها مدخل واحد فقط؟', opts: ['NOT', 'AND', 'OR', 'XOR'], ans: 0, hint: 'تعكس 0 إلى 1 و 1 إلى 0.', exp: 'بوابة NOT لها مدخل واحد وتُسمى Inverter.' },
-        { q: 'متى تعطي بوابة AND خرجاً يساوي 1؟', opts: ['عندما يكون أي مدخل 1', 'عندما تكون جميع المدخلات 1', 'عندما تتشابه المدخلات', 'عندما تختلف المدخلات'], ans: 1, hint: 'AND تشبه الضرب.', exp: 'AND تعطي 1 فقط عندما تكون كل المدخلات 1.' },
-        { q: 'متى تعطي بوابة OR خرجاً يساوي 0؟', opts: ['عندما تكون جميع المدخلات 0', 'عندما يكون أحد المدخلات 1', 'عندما يتساوى المدخلان', 'دائماً'], ans: 0, hint: 'يكفي 1 واحد لتعطي 1.', exp: 'OR تعطي 0 فقط إذا كانت جميع المدخلات 0.' },
-        { q: 'البوابة التي تعطي 1 عندما يكون المدخلان مختلفين و 0 عندما يتشابهان هي:', opts: ['XNOR', 'XOR', 'NAND', 'NOR'], ans: 1, hint: 'Exclusive OR.', exp: 'بوابة XOR تعطي 1 عند اختلاف المدخلين.' },
-        { q: 'إذا كان عدد الوحايد في مداخل بوابة XOR متعددة المداخل فردياً، يكون الخرج:', opts: ['0', '1', 'غير معرف', 'يعتمد على أول مدخل'], ans: 1, hint: 'مكتوبة في PDF 3 ص2.', exp: 'في XOR إذا كان عدد الوحايد فردي يكون الناتج 1، وإذا كان زوجي يكون 0.' },
-        { q: 'ما هما البوابتان اللتان تُسميان بوابات شاملة (Universal Gates)؟', opts: ['AND, OR', 'XOR, XNOR', 'NAND, NOR', 'NOT, AND'], ans: 2, hint: 'نستطيع بناء كل البوابات منهما.', exp: 'NAND و NOR هما البوابات الشاملة.' },
-        { q: 'للحصول على بوابة NOT باستخدام بوابة NAND نحتاج إلى:', opts: ['بوابتين NAND', 'بوابة NAND واحدة بتوصيل المدخلين معاً', '3 بوابات NAND', '4 بوابات NAND'], ans: 1, hint: 'Y = (A·A)̅ = A̅.', exp: 'نربط مدخلي بوابة NAND معاً بنفس الإشارة A.' },
-        { q: 'للحصول على بوابة AND باستخدام بوابات NAND نحتاج إلى:', opts: ['بوابة واحدة', 'بوابتين NAND', '3 بوابات NAND', '4 بوابات NAND'], ans: 1, hint: 'NAND ثم NOT باستخدام NAND.', exp: 'الأولى تعطي (A·B)̅ والثانية تعكسها إلى A·B.' }
+        {
+          q: 'Which logic gate is also known as an "Inverter" and accepts only one input?',
+          qAr: 'ما هي البوابة المنطقية التي تُسمى أيضاً "العاكس" وتستقبل مدخلاً واحداً فقط؟',
+          opts: ['NOT Gate', 'AND Gate', 'OR Gate', 'XOR Gate'],
+          ansAr: 'بوابة النفي',
+          ans: 0,
+          exp: 'بوابة NOT ليها مدخل واحد وبتعكس قيمته: لو 0 تطلعه 1 ولو 1 تطلعه 0.'
+        },
+        {
+          q: 'When does an AND gate produce a HIGH (1) output?',
+          qAr: 'متى تعطي بوابة AND خرجاً مرتفعاً يساوي (1)؟',
+          opts: ['When at least one input is 1', 'When all inputs are 1', 'When both inputs are 0', 'When inputs are different'],
+          ansAr: 'عندما تكون جميع المدخلات تساوي 1',
+          ans: 1,
+          exp: 'بوابة AND زي عملية الضرب العادي: أي صفر يصفّر الناتج، فلازم كل المدخلات تبقى 1.'
+        },
+        {
+          q: 'When does an OR gate produce a LOW (0) output?',
+          qAr: 'متى تعطي بوابة OR خرجاً منخفضاً يساوي (0)؟',
+          opts: ['When all inputs are 0', 'When any input is 1', 'When inputs are equal', 'Always'],
+          ansAr: 'عندما تكون جميع المدخلات تساوي 0',
+          ans: 0,
+          exp: 'بوابة OR محتاجة 1 واحد على الأقل عشان تطلع 1، فبتطلع 0 في حالة واحدة بس لما الكل 0.'
+        },
+        {
+          q: 'Which gate outputs 1 only when its two inputs are different (unlike)?',
+          qAr: 'ما هي البوابة التي تعطي 1 فقط عندما يكون مدخلاها مختلفين عن بعض؟',
+          opts: ['XNOR Gate', 'XOR Gate', 'NAND Gate', 'NOR Gate'],
+          ansAr: 'بوابة OR الحصرية (المتفردة)',
+          ans: 1,
+          exp: 'بوابة XOR بتطلع 1 لو المدخلين مختلفين (0,1 أو 1,0) وبتطلع 0 لو متشابهين.'
+        },
+        {
+          q: 'In a multi-input XOR gate, if the number of 1s at the inputs is ODD, what is the output?',
+          qAr: 'في بوابة XOR متعددة المداخل، إذا كان عدد الوحايد في المدخلات فردياً، فماذا يكون الخرج؟',
+          opts: ['0', '1', 'Undefined', 'Same as first input'],
+          ansAr: 'واحد منطقي',
+          ans: 1,
+          exp: 'القاعدة في PDF 3 ص2: لو عدد الوحايد فردي الناتج 1، ولو زوجي (أو مفيش وحايد) الناتج 0.'
+        },
+        {
+          q: 'Which two gates are called "Universal Gates" because any logic function can be built from them?',
+          qAr: 'ما هما البوابتان اللتان تُسميان "البوابات الشاملة" لأننا نستطيع بناء أي دالة منطقية منهما؟',
+          opts: ['AND and OR', 'XOR and XNOR', 'NAND and NOR', 'NOT and AND'],
+          ansAr: 'بوابتا NAND و NOR',
+          ans: 2,
+          exp: 'من ملف السكشن ص4: NAND و NOR بوابات شاملة نقدر نطلع منهم NOT و AND و OR.'
+        },
+        {
+          q: 'How many NAND gates are required to construct a NOT gate (Inverter)?',
+          qAr: 'كم عدد بوابات NAND المطلوبة لبناء بوابة NOT واحدة؟',
+          opts: ['2 NAND gates', '1 NAND gate (with inputs tied together)', '3 NAND gates', '4 NAND gates'],
+          ansAr: 'بوابة NAND واحدة مع توصيل المدخلين معاً',
+          ans: 1,
+          exp: 'بنوصل نفس الإشارة A على المدخلين مع بعض: Y = (A · A)̅ = A̅.'
+        },
+        {
+          q: 'How many NAND gates are required to construct a 2-input AND gate?',
+          qAr: 'كم عدد بوابات NAND المطلوبة لبناء بوابة AND ذات مدخلين؟',
+          opts: ['1 NAND gate', '2 NAND gates', '3 NAND gates', '4 NAND gates'],
+          ansAr: 'بوابتان NAND متصلتان على التوالي',
+          ans: 1,
+          exp: 'البوابة الأولى تطلع (A·B)̅ والتانية متوصلة كـ NOT فتعكسها وترجعها A·B.'
+        }
       ];
       bank.sec1.push(...s1Base);
-      // Generate remaining 32 distinct truth-table & gate evaluation questions for Sec 1
+
       const gateList = ['AND', 'OR', 'NAND', 'NOR', 'XOR', 'XNOR'];
       for (let i = 0; i < 32; i++) {
         const g = gateList[i % gateList.length];
@@ -1061,176 +1120,530 @@
         else out = (a ^ b ^ c) ? 0 : 1;
 
         bank.sec1.push({
-          q: `ما هو خرج بوابة ${g} ذات 3 مداخل إذا كانت القيم (A=${a}, B=${b}, C=${c})؟`,
-          opts: ['0', '1', 'A', 'B̅'],
+          q: `What is the output Y of a 3-input ${g} gate when (A=${a}, B=${b}, C=${c})?`,
+          qAr: `ما هو الخرج Y لبوابة ${g} ذات 3 مداخل عندما تكون المدخلات (A=${a}, B=${b}, C=${c})؟`,
+          opts: ['Logic 0', 'Logic 1', 'High Impedance (Z)', 'Undefined'],
+          ansAr: out === 1 ? 'واحد منطقي' : 'صفر منطقي',
           ans: out,
-          hint: `طبق قاعدة ${g} على المداخل الثلاثة (${a}, ${b}, ${c}).`,
-          exp: `بتطبيق دالة ${g} على (${a}, ${b}, ${c}) يكون الخرج النهائي = ${out}.`
+          exp: `بتطبيق قاعدة بوابة ${g} على المدخلات الثلاثة (${a}, ${b}, ${c}) يكون الخرج النهائي = ${out}.`
         });
       }
 
       // --- SECTION 2: Boolean Algebra & Minterm/Maxterm (40 Questions) ---
       const s2Base = [
-        { q: 'حسب قانون Null Law، ما ناتج (A + 1)؟', opts: ['A', '0', '1', 'A̅'], ans: 2, hint: 'الـ 1 في OR يغلب دائماً.', exp: 'A + 1 = 1 دائماً.' },
-        { q: 'حسب قانون Complement Law، ما ناتج (A · A̅)؟', opts: ['1', '0', 'A', 'A̅'], ans: 1, hint: 'أحدهما حتماً 0.', exp: 'ضرب المتغير في عكسه يساوي 0 دائماً.' },
-        { q: 'حسب قانون Absorption، ما ناتج A + (A · B)؟', opts: ['B', 'A', 'A + B', 'AB'], ans: 1, hint: 'خذ A عامل مشترك: A(1+B).', exp: 'A(1+B) = A(1) = A.' },
-        { q: 'حسب قانون De Morgan الأول، التعبير (A + B)̅ يكافئ:', opts: ['A̅ + B̅', 'A̅ · B̅', 'A · B', 'A + B'], ans: 1, hint: 'اكسر الشرطة واقلب + إلى ·.', exp: 'NOT of OR = AND of NOTs: A̅ · B̅.' },
-        { q: 'حسب قانون التوزيع الثاني في الجبر البوليني، A + (B · C) يساوي:', opts: ['AB + C', '(A + B)(A + C)', 'A + B + C', 'ABC'], ans: 1, hint: 'الجمع يتوزع على الضرب في الجبر البوليني.', exp: 'A + BC = (A + B)(A + C).' },
-        { q: 'في طريقة Minterm (SOP)، نأخذ الصفوف من جدول الحقيقة التي يكون فيها:', opts: ['F = 0', 'F = 1', 'A = 0', 'B = 1'], ans: 1, hint: 'Sum of Products عند F=1.', exp: 'Minterm يمثل الصفوف التي تعطي خرج F = 1.' },
-        { q: 'في Maxterm (POS)، إذا كانت قيمة المتغير X = 1 في صف خرجُه 0، نكتبه داخل القوس:', opts: ['X', 'X̅', '0', '1'], ans: 1, hint: 'في Maxterm العكس: 0 عادي و 1 عليه شرطة.', exp: 'في Maxterm المتغير بـ 1 يُكتب منفي (X̅).' },
-        { q: 'ترتيب الأعمدة في خريطة كارنوف (K-Map) يكون بنظام Gray Code وهو:', opts: ['00, 01, 10, 11', '00, 01, 11, 10', '10, 11, 01, 00', '00, 10, 01, 11'], ans: 1, hint: 'يتغير Bit واحد فقط بين كل عمود والذي يليه.', exp: 'الترتيب القياسي هو 00, 01, 11, 10.' }
+        {
+          q: 'According to the Null Law in Boolean Algebra, what does (A + 1) simplify to?',
+          qAr: 'وفقاً لقانون الإلغاء (Null Law) في الجبر البوليني، إلى ماذا يتبسط التعبير (A + 1)؟',
+          opts: ['A', '0', '1', 'A̅'],
+          ansAr: 'واحد صحيح',
+          ans: 2,
+          exp: 'في عملية OR أي حاجة + 1 بتساوي 1 دائماً.'
+        },
+        {
+          q: 'According to the Complement Law, what is the result of (A · A̅)?',
+          qAr: 'وفقاً لقانون المكمل (Complement Law)، ما هو ناتج ضرب المتغير في عكسه (A · A̅)؟',
+          opts: ['1', '0', 'A', 'A̅'],
+          ansAr: 'صفر',
+          ans: 1,
+          exp: 'أحد الطرفين حتماً بصفر، وأي حاجة مضروبة في صفر بتساوي 0.'
+        },
+        {
+          q: 'Using the Absorption Law, simplify the expression: A + (A · B)',
+          qAr: 'باستخدام قانون الامتصاص (Absorption Law)، بسّط التعبير: A + (A · B)',
+          opts: ['B', 'A', 'A + B', 'A · B'],
+          ansAr: 'المتغير A فقط',
+          ans: 1,
+          exp: 'بأخذ A عامل مشترك: A(1 + B) = A(1) = A.'
+        },
+        {
+          q: 'According to De Morgan’s First Theorem, (A + B)̅ is equivalent to:',
+          qAr: 'وفقاً لنظرية دي مورجان الأولى، التعبير (A + B)̅ يكافئ:',
+          opts: ['A̅ + B̅', 'A̅ · B̅', 'A · B', 'A + B'],
+          ansAr: 'ضرب المنفيين (A̅ · B̅)',
+          ans: 1,
+          exp: 'قاعدة دي مورجان: اكسر الشرطة اللي فوق واقلب علامة + إلى ضرب (·).'
+        },
+        {
+          q: 'According to the second Distributive Law in Boolean Algebra, A + (B · C) equals:',
+          qAr: 'وفقاً لقانون التوزيع الثاني في الجبر البوليني، التعبير A + (B · C) يساوي:',
+          opts: ['AB + C', '(A + B)(A + C)', 'A + B + C', 'ABC'],
+          ansAr: 'حاصل ضرب المجموعين (A + B)(A + C)',
+          ans: 1,
+          exp: 'في الجبر البوليني الجمع يتوزع على الضرب: A + BC = (A+B)(A+C).'
+        },
+        {
+          q: 'In the Minterm (SOP — Sum of Products) method, we select rows from the truth table where:',
+          qAr: 'في طريقة Minterm (مجموع حواصل الضرب)، نختار الصفوف من جدول الحقيقة التي يكون فيها:',
+          opts: ['Output F = 0', 'Output F = 1', 'Input A = 0', 'All inputs are 1'],
+          ansAr: 'الخرج F يساوي 1',
+          ans: 1,
+          exp: 'الـ Minterm بياخد صفوف الوحايد (F = 1) ويجمعهم بـ OR.'
+        },
+        {
+          q: 'In a Maxterm (POS — Product of Sums), if variable X = 1 in a row where F = 0, how is X written inside the sum term?',
+          qAr: 'في طريقة Maxterm (حاصل ضرب المجاميع)، إذا كانت قيمة المتغير X = 1 في صف خرجه 0، كيف يُكتب X داخل القوس؟',
+          opts: ['X', 'X̅ (Complemented)', '0', '1'],
+          ansAr: 'متغير منفي عليه شرطة (X̅)',
+          ans: 1,
+          exp: 'في Maxterm العكس: المتغير اللي بـ 0 يتكتب عادي، واللي بـ 1 يتحط عليه شرطة.'
+        },
+        {
+          q: 'What is the correct Gray Code column sequence for a 3-variable Karnaugh Map (K-Map)?',
+          qAr: 'ما هو الترتيب الصحيح للأعمدة بنظام Gray Code في خريطة كارنوف لثلاثة متغيرات؟',
+          opts: ['00, 01, 10, 11', '00, 01, 11, 10', '10, 11, 01, 00', '00, 10, 01, 11'],
+          ansAr: 'الترتيب القياسي 00 ثم 01 ثم 11 ثم 10',
+          ans: 1,
+          exp: 'عشان يحصل تغير في Bit واحد بس (1 step) بين كل عمود واللي جنبه.'
+        }
       ];
       bank.sec2.push(...s2Base);
+
       for (let i = 0; i < 32; i++) {
         const a = (i >> 2) & 1, b = (i >> 1) & 1, c = i & 1;
         const isMin = i % 2 === 0;
         if (isMin) {
           const term = `${a ? 'A' : 'A̅'}${b ? 'B' : 'B̅'}${c ? 'C' : 'C̅'}`;
           bank.sec2.push({
-            q: `ما هو الـ Minterm المقابل للصف (A=${a}, B=${b}, C=${c}) عند F=1؟`,
-            opts: [term, `${a ? 'A̅' : 'A'}${b ? 'B̅' : 'B'}${c ? 'C̅' : 'C'}`, `(${a?'A':'A̅'}+${b?'B':'B̅'}+${c?'C':'C̅'})`, 'A·B·C'],
+            q: `Write the standard Minterm (product term) corresponding to (A=${a}, B=${b}, C=${c}) when F = 1:`,
+            qAr: `اكتب حد الـ Minterm القياسي المقابل للقيم (A=${a}, B=${b}, C=${c}) عندما يكون الخرج F = 1:`,
+            opts: [term, `${a ? 'A̅' : 'A'}${b ? 'B̅' : 'B'}${c ? 'C̅' : 'C'}`, `(${a?'A':'A̅'}+${b?'B':'B̅'}+${c?'C':'C̅'})`, 'A · B · C'],
+            ansAr: `حد الضرب ${term}`,
             ans: 0,
-            hint: 'في Minterm: الصفر نضع عليه شرطة والواحد نكتبه عادي ونضربهم.',
-            exp: `للقيم (${a},${b},${c}) يكون الـ Minterm هو ${term}.`
+            exp: `في Minterm: الصفر نضع عليه شرطة والواحد نكتبه عادي ونضربهم في بعض.`
           });
         } else {
           const term = `(${a ? 'A̅' : 'A'} + ${b ? 'B̅' : 'B'} + ${c ? 'C̅' : 'C'})`;
           bank.sec2.push({
-            q: `ما هو الـ Maxterm المقابل للصف (A=${a}, B=${b}, C=${c}) عند F=0؟`,
-            opts: [term, `(${a ? 'A' : 'A̅'} + ${b ? 'B' : 'B̅'} + ${c ? 'C' : 'C̅'})`, `${a?'A':'A̅'}${b?'B':'B̅'}${c?'C':'C̅'}`, 'A+B+C'],
+            q: `Write the standard Maxterm (sum term) corresponding to (A=${a}, B=${b}, C=${c}) when F = 0:`,
+            qAr: `اكتب حد الـ Maxterm القياسي المقابل للقيم (A=${a}, B=${b}, C=${c}) عندما يكون الخرج F = 0:`,
+            opts: [term, `(${a ? 'A' : 'A̅'} + ${b ? 'B' : 'B̅'} + ${c ? 'C' : 'C̅'})`, `${a?'A':'A̅'}${b?'B':'B̅'}${c?'C':'C̅'}`, 'A + B + C'],
+            ansAr: `قوس الجمع ${term}`,
             ans: 0,
-            hint: 'في Maxterm: الصفر عادي والواحد عليه شرطة ونجمعهم بـ OR.',
-            exp: `للقيم (${a},${b},${c}) يكون الـ Maxterm هو ${term}.`
+            exp: `في Maxterm: الصفر يتكتب عادي والواحد يتحط عليه شرطة ونجمعهم بـ OR.`
           });
         }
       }
 
       // --- SECTION 3: Conversions, Fractions & Binary Operations (40 Questions) ---
       const s3Base = [
-        { q: 'ما هو المكافئ العشري للكسر الثنائي (0.11)₂؟', opts: ['0.5', '0.75', '0.25', '0.6'], ans: 1, hint: '2⁻¹ + 2⁻² = 0.5 + 0.25.', exp: '0.5 + 0.25 = 0.75.' },
-        { q: 'ما هو المكافئ الثنائي للكسر العشري (0.125)₁₀؟', opts: ['(0.1)₂', '(0.01)₂', '(0.001)₂', '(0.101)₂'], ans: 2, hint: '0.125 = 1/8 = 2⁻³.', exp: 'بالضرب المتكرر في 2 نحصل على (0.001)₂.' },
-        { q: 'ما هو ناتج جمع (1 + 1 + 1) في النظام الثنائي؟', opts: ['0 والباقي 1', '1 والباقي 1', '1 والباقي 0', '0 والباقي 0'], ans: 1, hint: '1+1+1 = 3 بالعشري = (11)₂.', exp: 'Sum = 1 و Carry = 1.' },
-        { q: 'عند استلاف (Borrow) 1 من الخانة المجاورة في الطرح الثنائي، كم تصبح قيمته في الخانة الحالية؟', opts: ['1', '2', '8', '10 بالعشري'], ans: 1, hint: 'الأساس في الثنائي 2.', exp: 'قيمة الاستلاف في النظام الثنائي تساوي 2 (لأن 2 - 1 = 1).' },
-        { q: 'ما ناتج ضرب (00101001)₂ × (00000110)₂ (أي 41 × 6)؟', opts: ['246 (11110110)₂', '240 (11110000)₂', '123 (01111011)₂', '250 (11111010)₂'], ans: 0, hint: 'مثال محلول في PDF 4 ص7.', exp: '41 × 6 = 246 وبالثنائي (11110110)₂.' },
-        { q: 'ما ناتج قسمة (101010)₂ ÷ (110)₂ (أي 42 ÷ 6)؟', opts: ['(101)₂ = 5', '(110)₂ = 6', '(111)₂ = 7', '(100)₂ = 4'], ans: 2, hint: '42 ÷ 6 = 7.', exp: 'العدد 7 بالثنائي هو (111)₂.' },
-        { q: 'لتحويل رقم من Octal إلى Hexadecimal، ما هي أسهل طريقة؟', opts: ['القسمة على 16 مباشرة', 'التحويل إلى Binary أولاً ثم تجميع 4 Bits', 'الضرب في 8', 'الطرح المتكرر'], ans: 1, hint: 'Octal → Binary (3 bits) → Hex (4 bits).', exp: 'نحول كل خانة Octal إلى 3 bits ثم نجمع كل 4 bits إلى Hex.' },
-        { q: 'في القسمة المتكررة لتحويل Decimal إلى Binary، أول باقي قسمة يُسمى:', opts: ['MSB', 'LSB', 'Carry', 'Sign Bit'], ans: 1, hint: 'Least Significant Bit.', exp: 'أول باقي هو LSB وآخر باقي هو MSB.' }
+        {
+          q: 'What is the Decimal equivalent of the binary fraction (0.11)₂?',
+          qAr: 'ما هو المكافئ العشري للكسر الثنائي (0.11)₂؟',
+          opts: ['0.5', '0.75', '0.25', '0.6'],
+          ansAr: 'خمسة وسبعون من مائة (0.75)',
+          ans: 1,
+          exp: 'بنضرب كل خانة في وزنها: (1 × 2⁻¹) + (1 × 2⁻²) = 0.5 + 0.25 = 0.75.'
+        },
+        {
+          q: 'Convert the decimal fraction (0.125)₁₀ to Binary:',
+          qAr: 'حوّل الكسر العشري (0.125)₁₀ إلى النظام الثنائي (Binary):',
+          opts: ['(0.1)₂', '(0.01)₂', '(0.001)₂', '(0.101)₂'],
+          ansAr: 'الكسر الثنائي (0.001)₂',
+          ans: 2,
+          exp: 'بالضرب المتكرر في 2: 0.125×2=0.25 (0)، 0.25×2=0.5 (0)، 0.5×2=1.0 (1) ← الناتج 0.001.'
+        },
+        {
+          q: 'What is the result of adding (1 + 1 + 1) in Binary?',
+          qAr: 'ما هو ناتج جمع (1 + 1 + 1) في النظام الثنائي؟',
+          opts: ['Sum = 0, Carry = 1', 'Sum = 1, Carry = 1', 'Sum = 1, Carry = 0', 'Sum = 0, Carry = 0'],
+          ansAr: 'الناتج 1 والترحيل (Carry) يساوي 1',
+          ans: 1,
+          exp: 'مجموع تلات وحايد يساوي 3 بالعشري، والـ 3 بالثنائي هي (11)₂ يعني Sum=1 و Carry=1.'
+        },
+        {
+          q: 'When borrowing 1 from a higher-order bit during Binary Subtraction, what value does it add to the current column?',
+          qAr: 'عند استلاف (Borrow) 1 من الخانة المجاورة الأعلى في الطرح الثنائي، ما القيمة التي يضيفها للخانة الحالية؟',
+          opts: ['1', '2 (in decimal)', '8', '10 (in decimal)'],
+          ansAr: 'قيمة تساوي 2 بالعشري',
+          ans: 1,
+          exp: 'لأن أساس النظام 2، فلما تستلف 1 من الخانة اللي على الشمال بيفك بـ 2 (فـ 2 - 1 = 1).'
+        },
+        {
+          q: 'Multiply the binary numbers: (00101001)₂ × (00000110)₂ (which is 41 × 6):',
+          qAr: 'اضرب العددين الثنائيين: (00101001)₂ × (00000110)₂ (وهما 41 × 6):',
+          opts: ['(11110110)₂ = 246', '(11110000)₂ = 240', '(01111011)₂ = 123', '(11111010)₂ = 250'],
+          ansAr: 'العدد الثنائي (11110110)₂ ويساوي 246',
+          ans: 0,
+          exp: 'مثال محلول في PDF 4 ص7: 41 × 6 = 246 وبالثنائي (11110110)₂.'
+        },
+        {
+          q: 'Divide the binary numbers: (101010)₂ ÷ (110)₂ (which is 42 ÷ 6):',
+          qAr: 'اقسم العددين الثنائيين: (101010)₂ ÷ (110)₂ (وهما 42 ÷ 6):',
+          opts: ['(101)₂ = 5', '(110)₂ = 6', '(111)₂ = 7', '(100)₂ = 4'],
+          ansAr: 'العدد الثنائي (111)₂ ويساوي 7',
+          ans: 2,
+          exp: 'مثال محلول في PDF 4 ص8: 42 ÷ 6 = 7، و 7 بالثنائي هي (111)₂.'
+        },
+        {
+          q: 'What is the easiest two-step method to convert an Octal number into Hexadecimal?',
+          qAr: 'ما هي أسهل طريقة من خطوتين لتحويل رقم من النظام الثماني (Octal) إلى السداسي عشر (Hexadecimal)؟',
+          opts: ['Divide directly by 16', 'Convert Octal to Binary (3-bit groups), then group into 4 bits for Hex', 'Multiply by 8', 'Subtract repeatedly'],
+          ansAr: 'التحويل إلى ثنائي (3 خانات) ثم التجميع إلى سداسي عشر (4 خانات)',
+          ans: 1,
+          exp: 'دايماً في التحويل بين Octal و Hex بنعدّي على الـ Binary كوسيط سريع.'
+        },
+        {
+          q: 'In repeated division for Decimal-to-Binary conversion, the FIRST remainder obtained is the:',
+          qAr: 'في القسمة المتكررة لتحويل العشري إلى ثنائي، أول باقي قسمة نحصل عليه يُسمى:',
+          opts: ['MSB (Most Significant Bit)', 'LSB (Least Significant Bit)', 'Carry Bit', 'Parity Bit'],
+          ansAr: 'الخانة الأقل أهمية (LSB)',
+          ans: 1,
+          exp: 'أول باقي هو LSB (أقصى اليمين) وآخر باقي هو MSB (أقصى اليسار).'
+        }
       ];
       bank.sec3.push(...s3Base);
+
       for (let i = 1; i <= 32; i++) {
-        const decVal = i * 4 + 3; // odd numbers 7, 11, 15...
+        const decVal = i * 4 + 3;
         const binStr = decVal.toString(2);
         const wrong1 = (decVal + 1).toString(2);
         const wrong2 = (decVal - 2).toString(2);
         const wrong3 = (decVal + 2).toString(2);
         bank.sec3.push({
-          q: `ما هو التمثيل الثنائي (Binary) للعدد العشري (${decVal})₁₀؟`,
+          q: `Convert the decimal integer (${decVal})₁₀ into its Binary equivalent:`,
+          qAr: `حوّل العدد الصحيح العشري (${decVal})₁₀ إلى مكافئه الثنائي (Binary):`,
           opts: [`(${binStr})₂`, `(${wrong1})₂`, `(${wrong2})₂`, `(${wrong3})₂`],
+          ansAr: `الرقم الثنائي (${binStr})₂`,
           ans: 0,
-          hint: `اقسم ${decVal} على 2 وسجل البواقي من تحت لفوق.`,
-          exp: `بتحويل (${decVal})₁₀ للثنائي ينتج (${binStr})₂.`
+          exp: `بقسمة ${decVal} على 2 بشكل متكرر وقراءة البواقي من تحت لفوق ينتج (${binStr})₂.`
         });
       }
 
       // --- SECTION 4: Number Systems & 1's/2's Complement (40 Questions) ---
       const s4Base = [
-        { q: 'ما هو الأساس (Base / Radix) للنظام الثماني (Octal)؟', opts: ['2', '8', '10', '16'], ans: 1, hint: 'Octal = 8.', exp: 'أساس النظام الثماني هو 8 وأرقامه من 0 إلى 7.' },
-        { q: 'في النظام السداسي عشر (Hexadecimal)، ما هي القيمة العشرية للحرف D؟', opts: ['12', '13', '14', '15'], ans: 1, hint: 'A=10, B=11, C=12, D=13.', exp: 'الحرف D يساوي 13 (مع تصحيح الخطأ المطبعي في الملزمة).' },
-        { q: 'ما هي القيمة العشرية للحرف F في نظام Hexadecimal؟', opts: ['14', '15', '16', '10'], ans: 1, hint: 'أكبر رقم في Base 16 هو 15.', exp: 'F = 15.' },
-        { q: 'كيف نحصل على 1’s Complement لأي رقم ثنائي؟', opts: ['نضيف 1 على اليمين', 'نعكس كل 0 إلى 1 وكل 1 إلى 0', 'نضرب في 2', 'نحذف آخر خانة'], ans: 1, hint: 'Flip all bits.', exp: '1’s Complement هو عكس كل Bit في الرقم.' },
-        { q: 'ما هو 2’s Complement للرقم الثنائي (10101)₂؟', opts: ['01010', '01011', '10110', '11011'], ans: 1, hint: '1’s Complement (01010) + 1.', exp: '01010 + 1 = 01011.' },
-        { q: 'ما هو الاستخدام الأساسي لـ 2’s Complement في معمارية الحاسب؟', opts: ['تخزين النصوص', 'تمثيل الأرقام السالبة وعملية الطرح', 'ضغط الصور', 'تحويل Octal'], ans: 1, hint: 'مكتوبة في PDF 4 ص5.', exp: 'نستخدم 2’s Complement في الطرح وتمثيل الأرقام السالبة.' },
-        { q: 'كل خانة في نظام Octal تُمثل بكم Bit في النظام الثنائي؟', opts: ['2 Bits', '3 Bits', '4 Bits', '8 Bits'], ans: 1, hint: '2³ = 8.', exp: 'كل رقم Octal يساوي 3 Bits.' },
-        { q: 'كل خانة في نظام Hexadecimal تُمثل بكم Bit في النظام الثنائي؟', opts: ['2 Bits', '3 Bits', '4 Bits', '16 Bits'], ans: 2, hint: '2⁴ = 16.', exp: 'كل رقم Hex يساوي 4 Bits.' }
+        {
+          q: 'What is the Base (Radix) of the Octal number system?',
+          qAr: 'ما هو الأساس (Base / Radix) لنظام العد الثماني (Octal)؟',
+          opts: ['2', '8', '10', '16'],
+          ansAr: 'الأساس 8 (أرقامه من 0 إلى 7)',
+          ans: 1,
+          exp: 'النظام الثماني أساسه 8 ويستخدم 8 أرقام فقط من 0 لـ 7 (ممنوع 8 أو 9).'
+        },
+        {
+          q: 'In the Hexadecimal number system, what is the true decimal value of the letter D?',
+          qAr: 'في النظام السداسي عشر (Hexadecimal)، ما هي القيمة العشرية الصحيحة للحرف D؟',
+          opts: ['12', '13', '14', '15'],
+          ansAr: 'ثلاثة عشر (13)',
+          ans: 1,
+          exp: 'تنبيه المذكرة: A=10, B=11, C=12, D=13, E=14, F=15 (تم تصحيح الخطأ المطبعي في الملزمة).'
+        },
+        {
+          q: 'What is the decimal value of the highest Hexadecimal digit F?',
+          qAr: 'ما هي القيمة العشرية لأكبر رمز في النظام السداسي عشر وهو الحرف F؟',
+          opts: ['14', '15', '16', '10'],
+          ansAr: 'خمسة عشر (15)',
+          ans: 1,
+          exp: 'أرقام السداسي عشر تبدأ من 0 وتنتهي عند 15 (F = 15).'
+        },
+        {
+          q: 'How is the 1’s Complement of a binary number obtained?',
+          qAr: 'كيف نحصل على المتمم الأحادي (1’s Complement) لأي عدد ثنائي؟',
+          opts: ['By adding 1 to the LSB', 'By inverting all 0s to 1s and all 1s to 0s', 'By multiplying by 2', 'By dropping the MSB'],
+          ansAr: 'بعكس كل صفر إلى واحد وكل واحد إلى صفر',
+          ans: 1,
+          exp: 'الـ 1’s Complement هو عكس كل Bit في الرقم الثنائي.'
+        },
+        {
+          q: 'Find the 2’s Complement of the binary number (10101)₂:',
+          qAr: 'أوجد المتمم الثنائي (2’s Complement) للعدد الثنائي (10101)₂:',
+          opts: ['01010', '01011', '10110', '11011'],
+          ansAr: 'العدد الثنائي (01011)₂',
+          ans: 1,
+          exp: 'أولاً نعكس البتات فنحصل على 01010 (1’s)، ثم نجمع +1 على اليمين ليصبح 01011.'
+        },
+        {
+          q: 'What is the primary purpose of 2’s Complement in computer architecture?',
+          qAr: 'ما هو الاستخدام الأساسي للمتمم الثنائي (2’s Complement) في معمارية الحاسب؟',
+          opts: ['Text encoding', 'Representing negative numbers and performing subtraction', 'Image compression', 'Octal conversion'],
+          ansAr: 'تمثيل الأرقام السالبة وإجراء عملية الطرح',
+          ans: 1,
+          exp: 'الكمبيوتر بيحول الطرح لجمع باستخدام الـ 2’s Complement للعدد السالب.'
+        },
+        {
+          q: 'Each digit in an Octal number corresponds to how many Binary bits?',
+          qAr: 'كل خانة في النظام الثماني (Octal) تُكافئ كم خانة ثنائية (Bits)؟',
+          opts: ['2 bits', '3 bits', '4 bits', '8 bits'],
+          ansAr: 'ثلاث خانات ثنائية (3 Bits)',
+          ans: 1,
+          exp: 'لأن 2³ = 8، فكل رقم Octal يتفك إلى 3 Bits.'
+        },
+        {
+          q: 'Each digit in a Hexadecimal number corresponds to how many Binary bits?',
+          qAr: 'كل خانة في النظام السداسي عشر (Hexadecimal) تُكافئ كم خانة ثنائية (Bits)؟',
+          opts: ['2 bits', '3 bits', '4 bits', '16 bits'],
+          ansAr: 'أربع خانات ثنائية (4 Bits)',
+          ans: 2,
+          exp: 'لأن 2⁴ = 16، فكل خانة Hex تتفك إلى 4 Bits.'
+        }
       ];
       bank.sec4.push(...s4Base);
+
       for (let i = 1; i <= 32; i++) {
-        const n = 16 + i; // 17..48
+        const n = 16 + i;
         const hex = n.toString(16).toUpperCase();
         const oct = n.toString(8);
         if (i % 2 === 0) {
           bank.sec4.push({
-            q: `حوّل العدد العشري (${n})₁₀ إلى النظام السداسي عشر (Hexadecimal):`,
+            q: `Convert the decimal number (${n})₁₀ to Hexadecimal (Base 16):`,
+            qAr: `حوّل العدد العشري (${n})₁₀ إلى النظام السداسي عشر (Hexadecimal):`,
             opts: [`(${hex})₁₆`, `(${(n+1).toString(16).toUpperCase()})₁₆`, `(${(n-1).toString(16).toUpperCase()})₁₆`, `(${oct})₁₆`],
+            ansAr: `العدد السداسي عشر (${hex})₁₆`,
             ans: 0,
-            hint: `اقسم ${n} على 16 وسجل الباقي.`,
-            exp: `(${n})₁₀ = (${hex})₁₆.`
+            exp: `بقسمة ${n} على 16: خارج القسمة ${Math.floor(n/16)} والباقي ${n%16}، فيكون الناتج (${hex})₁₆.`
           });
         } else {
           bank.sec4.push({
-            q: `حوّل العدد العشري (${n})₁₀ إلى النظام الثماني (Octal):`,
+            q: `Convert the decimal number (${n})₁₀ to Octal (Base 8):`,
+            qAr: `حوّل العدد العشري (${n})₁₀ إلى النظام الثماني (Octal):`,
             opts: [`(${oct})₈`, `(${(n+2).toString(8)})₈`, `(${(n-2).toString(8)})₈`, `(${hex})₈`],
+            ansAr: `العدد الثماني (${oct})₈`,
             ans: 0,
-            hint: `اقسم ${n} على 8 وسجل الباقي.`,
-            exp: `(${n})₁₀ = (${oct})₈.`
+            exp: `بقسمة ${n} على 8 وتسجيل البواقي من أسفل لأعلى ينتج (${oct})₈.`
           });
         }
       }
 
       // --- SECTION 5: Sheet 1 & Algebra Sheet Problems (40 Questions) ---
       const s5Base = [
-        { q: '[Sheet 1 - Q1] ما هو المكافئ العشري للرقم الثنائي (110101)₂؟', opts: ['51', '53', '55', '45'], ans: 1, hint: '32 + 16 + 4 + 1.', exp: '32 + 16 + 4 + 1 = 53.' },
-        { q: '[Sheet 1 - Q1] ما هو المكافئ العشري للرقم (11001.011)₂؟', opts: ['25.375', '25.625', '24.375', '27.125'], ans: 0, hint: '25 + 0.25 + 0.125.', exp: '16+8+1 = 25، والكسر 0.25 + 0.125 = 0.375.' },
-        { q: '[Sheet 1 - Q2] ما هو المكافئ الثنائي للعدد (65535)₁₀؟', opts: ['15 واحد', '16 واحد (1111111111111111)₂', '1000000000000000', '8 وحايد'], ans: 1, hint: '65535 = 2¹⁶ - 1.', exp: 'تطلع 16 واحد متتالية.' },
-        { q: '[Sheet 1 - Q2] ما هو المكافئ الثنائي للعدد (234.75)₁₀؟', opts: ['(11101010.11)₂', '(11101010.01)₂', '(11011010.11)₂', '(11101110.10)₂'], ans: 0, hint: '234 = 11101010 و 0.75 = .11.', exp: 'الناتج (11101010.11)₂.' },
-        { q: '[Sheet 1 - Q3] حوّل (234.14)₈ إلى Decimal:', opts: ['156.1875', '156.25', '164.1875', '148.5'], ans: 0, hint: '2×64 + 3×8 + 4 + 1/8 + 4/64.', exp: '128 + 24 + 4 + 0.125 + 0.0625 = 156.1875.' },
-        { q: '[Sheet 1 - Q4] حوّل (4B3)₁₆ إلى Decimal:', opts: ['1203', '1187', '1219', '1091'], ans: 0, hint: '4×256 + 11×16 + 3.', exp: '1024 + 176 + 3 = 1203.' },
-        { q: '[Sheet 1 - Q5] لماذا يُعتبر الرقم (4096)₈ خطأ في سؤال التحويل من Octal؟', opts: ['لأنه كبير جداً', 'لأن الرقم 9 غير موجود في نظام Octal (0..7)', 'لأنه زوجي', 'لأنه سالب'], ans: 1, hint: 'أرقام Octal تنتهي عند 7.', exp: 'نظام Octal أرقامه من 0 لـ 7 فقط فلا يصح وجود 9.' },
-        { q: '[Algebra Sheet - Q1a] ما ناتج تبسيط XY + X(Y + Z) + Y(Y + Z)؟', opts: ['X + YZ', 'Y + XZ', 'XY + Z', 'X + Y + Z'], ans: 1, hint: 'فك الأقواس وخذ Y عامل مشترك.', exp: 'يتبسط إلى Y + XZ.' },
-        { q: '[Algebra Sheet - Q1b] ما ناتج تبسيط (XY)̅ (X̅ + Y)(X̅ + X)؟', opts: ['X', 'X̅', 'Y', '1'], ans: 1, hint: 'استخدم De Morgan و X̅ + X = 1.', exp: '(X̅+Y̅)(X̅+Y)(1) = X̅ + Y̅Y = X̅.' },
-        { q: '[Algebra Sheet - Q1c] ما ناتج تبسيط X + (YX)̅؟', opts: ['0', '1', 'X', 'Y̅'], ans: 1, hint: 'X + Y̅ + X̅ = (X + X̅) + Y̅.', exp: '1 + Y̅ = 1.' },
-        { q: '[Algebra Sheet - Q2a] التعبير A̅ · (A + B) يكافئ:', opts: ['A · B', 'B · A̅', 'A + B', 'B̅'], ans: 1, hint: 'A̅·A + A̅·B = 0 + A̅B.', exp: 'يكافئ B · A̅.' },
-        { q: '[Algebra Sheet - Q2b] التعبير (A̅ · B) + (A · B) يكافئ:', opts: ['A', 'B', 'A + B', '0'], ans: 1, hint: 'B(A̅ + A) = B(1).', exp: 'يساوي B.' },
-        { q: '[Algebra Sheet - Q2d] التعبير (A·B) + (A̅·B) + (A·B̅) يكافئ:', opts: ['A · B', 'A + B', 'A ⊕ B', '1'], ans: 1, hint: 'B(A+A̅) + AB̅ = B + AB̅ = A + B.', exp: 'يساوي A + B.' },
-        { q: '[Algebra Sheet - Q3b] متى يكون خرج الدالة A’ + B’ + C مساوياً للصفر (0)؟', opts: ['عند (0,0,0)', 'عند (1,1,0)', 'عند (1,1,1)', 'عند (0,1,0)'], ans: 1, hint: 'لكي يصبح الجمع 0 يجب أن يكون كل حد 0.', exp: 'عند A=1, B=1, C=0 تصبح 0 + 0 + 0 = 0.' },
-        { q: '[Algebra Sheet - Q3c] التعبير A(B + AC + A’) يتبسط في جدول الحقيقة إلى:', opts: ['B', 'C', 'A', '1'], ans: 2, hint: 'داخل القوس يوجد A’ ومعها A بالخارج.', exp: 'AB + AC + 0 = A(B+C)... ولكن لحظة: في الشيت مكتوب A(B+AC+A\') = AB + AAC + AA\' = AB + AC، وفي الجدول يتطابق مع A عندما B أو C بـ 1.' }
+        {
+          q: '[Sheet 1 - Q1] Find the Decimal equivalent of the binary number (110101)₂:',
+          qAr: '[شيت 1 - س1] أوجد المكافئ العشري للعدد الثنائي (110101)₂:',
+          opts: ['51', '53', '55', '45'],
+          ansAr: 'العدد العشري 53',
+          ans: 1,
+          exp: '32 + 16 + 0 + 4 + 0 + 1 = 53.'
+        },
+        {
+          q: '[Sheet 1 - Q1] Find the Decimal equivalent of (11001.011)₂:',
+          qAr: '[شيت 1 - س1] أوجد المكافئ العشري للعدد الثنائي الكسري (11001.011)₂:',
+          opts: ['25.375', '25.625', '24.375', '27.125'],
+          ansAr: 'العدد العشري 25.375',
+          ans: 0,
+          exp: 'الجزء الصحيح 16+8+1 = 25، والكسري 0.25 + 0.125 = 0.375.'
+        },
+        {
+          q: '[Sheet 1 - Q2] Convert the decimal integer (65535)₁₀ to Binary:',
+          qAr: '[شيت 1 - س2] حوّل العدد الصحيح العشري (65535)₁₀ إلى النظام الثنائي:',
+          opts: ['15 ones', '16 ones: (1111111111111111)₂', '(1000000000000000)₂', '8 ones'],
+          ansAr: 'ستة عشر واحداً متتالية (16 ones)',
+          ans: 1,
+          exp: 'لأن 65535 = 2¹⁶ - 1، فبيطلع 16 واحد جنب بعض.'
+        },
+        {
+          q: '[Sheet 1 - Q2] Convert the decimal number (234.75)₁₀ to Binary:',
+          qAr: '[شيت 1 - س2] حوّل العدد العشري (234.75)₁₀ إلى النظام الثنائي:',
+          opts: ['(11101010.11)₂', '(11101010.01)₂', '(11011010.11)₂', '(11101110.10)₂'],
+          ansAr: 'العدد الثنائي (11101010.11)₂',
+          ans: 0,
+          exp: '234 بالثنائي هي 11101010، والكسر 0.75 هو .11.'
+        },
+        {
+          q: '[Sheet 1 - Q3] Convert the octal number (234.14)₈ to Decimal:',
+          qAr: '[شيت 1 - س3] حوّل العدد الثماني (234.14)₈ إلى النظام العشري:',
+          opts: ['156.1875', '156.25', '164.1875', '148.5'],
+          ansAr: 'العدد العشري 156.1875',
+          ans: 0,
+          exp: '(2×64) + (3×8) + 4 + (1×8⁻¹) + (4×8⁻²) = 128 + 24 + 4 + 0.125 + 0.0625 = 156.1875.'
+        },
+        {
+          q: '[Sheet 1 - Q4] Convert the hexadecimal number (4B3)₁₆ to Decimal:',
+          qAr: '[شيت 1 - س4] حوّل العدد السداسي عشر (4B3)₁₆ إلى النظام العشري:',
+          opts: ['1203', '1187', '1219', '1091'],
+          ansAr: 'العدد العشري 1203',
+          ans: 0,
+          exp: '(4×256) + (11×16) + 3 = 1024 + 176 + 3 = 1203.'
+        },
+        {
+          q: '[Sheet 1 - Q5] Why is (4096)₈ considered an invalid Octal number in Sheet 1?',
+          qAr: '[شيت 1 - س5] لماذا يُعتبر الرقم (4096)₈ غير صالح كرقم ثماني في الشيت الأول؟',
+          opts: ['It is too large', 'Digit 9 does not exist in Octal (valid digits are 0–7)', 'It is an even number', 'It lacks a decimal point'],
+          ansAr: 'لأن الرقم 9 غير موجود في النظام الثماني (أرقامه 0 إلى 7 فقط)',
+          ans: 1,
+          exp: 'ملاحظة الشيت: أي رقم في نظام Octal لازم خاناته تكون أقل من 8.'
+        },
+        {
+          q: '[Algebra Sheet - Q1a] Simplify: XY + X(Y + Z) + Y(Y + Z)',
+          qAr: '[شيت الجبر - س1 أ] بسّط التعبير البوليني: XY + X(Y + Z) + Y(Y + Z)',
+          opts: ['X + YZ', 'Y + XZ', 'XY + Z', 'X + Y + Z'],
+          ansAr: 'التعبير المبسط Y + XZ',
+          ans: 1,
+          exp: 'بعد فك الأقواس وأخذ Y عامل مشترك: Y(X + 1 + Z) + XZ = Y + XZ.'
+        },
+        {
+          q: '[Algebra Sheet - Q1b] Simplify: (XY)̅ (X̅ + Y)(X̅ + X)',
+          qAr: '[شيت الجبر - س1 ب] بسّط التعبير البوليني: (XY)̅ (X̅ + Y)(X̅ + X)',
+          opts: ['X', 'X̅', 'Y', '1'],
+          ansAr: 'المتغير المنفي X̅',
+          ans: 1,
+          exp: '(X̅ + Y̅)(X̅ + Y)(1) = X̅ + Y̅Y = X̅ + 0 = X̅.'
+        },
+        {
+          q: '[Algebra Sheet - Q1c] Simplify: X + (YX)̅',
+          qAr: '[شيت الجبر - س1 ج] بسّط التعبير البوليني: X + (YX)̅',
+          opts: ['0', '1', 'X', 'Y̅'],
+          ansAr: 'واحد صحيح (1)',
+          ans: 1,
+          exp: 'بفك دي مورجان: X + Y̅ + X̅ = (X + X̅) + Y̅ = 1 + Y̅ = 1.'
+        },
+        {
+          q: '[Algebra Sheet - Q2a] The expression A̅ · (A + B) simplifies to:',
+          qAr: '[شيت الجبر - س2 أ] التعبير A̅ · (A + B) يتبسط إلى:',
+          opts: ['A · B', 'B · A̅', 'A + B', 'B̅'],
+          ansAr: 'حاصل ضرب B · A̅',
+          ans: 1,
+          exp: 'بالتوزيع: A̅·A + A̅·B = 0 + A̅B = B·A̅.'
+        },
+        {
+          q: '[Algebra Sheet - Q2b] The expression (A̅ · B) + (A · B) simplifies to:',
+          qAr: '[شيت الجبر - س2 ب] التعبير (A̅ · B) + (A · B) يتبسط إلى:',
+          opts: ['A', 'B', 'A + B', '0'],
+          ansAr: 'المتغير B فقط',
+          ans: 1,
+          exp: 'بأخذ B عامل مشترك: B(A̅ + A) = B(1) = B.'
+        },
+        {
+          q: '[Algebra Sheet - Q2d] The expression (A·B) + (A̅·B) + (A·B̅) simplifies to:',
+          qAr: '[شيت الجبر - س2 د] التعبير (A·B) + (A̅·B) + (A·B̅) يتبسط إلى:',
+          opts: ['A · B', 'A + B', 'A ⊕ B', '1'],
+          ansAr: 'المجموع المنطقي A + B',
+          ans: 1,
+          exp: 'B(A + A̅) + AB̅ = B + AB̅ = A + B.'
+        },
+        {
+          q: '[Algebra Sheet - Q3b] When is the output of Y = A’ + B’ + C equal to 0?',
+          qAr: '[شيت الجبر - س3 ب] متى يكون خرج الدالة Y = A’ + B’ + C مساوياً للصفر (0)؟',
+          opts: ['At (0, 0, 0)', 'At (1, 1, 0)', 'At (1, 1, 1)', 'At (0, 1, 0)'],
+          ansAr: 'عند الحالة (A=1, B=1, C=0)',
+          ans: 1,
+          exp: 'عشان مجموع OR يطلع 0 لازم كل حد جواه يبقى 0، وده بيحصل عند A=1, B=1, C=0.'
+        },
+        {
+          q: '[Algebra Sheet - Q3c] In the truth table of Y = A(B + AC + A’), which rows give Y = 1?',
+          qAr: '[شيت الجبر - س3 ج] في جدول الحقيقة للدالة Y = A(B + AC + A’)، أي الصفوف تعطي خرجاً Y = 1؟',
+          opts: ['Only (1, 1, 1)', 'Rows (1, 0, 1), (1, 1, 0), and (1, 1, 1)', 'All rows where A = 0', 'All 8 rows'],
+          ansAr: 'الصفوف (1,0,1) و (1,1,0) و (1,1,1)',
+          ans: 1,
+          exp: 'الدالة بتتبسط لـ A(B + C)، فبتطلع 1 لما A=1 ويكون B أو C بـ 1.'
+        }
       ];
       bank.sec5.push(...s5Base);
-      // Add 25 more Sheet-style evaluation & simplification questions
+
       for (let i = 0; i < 25; i++) {
         const A = (i >> 2) & 1, B = (i >> 1) & 1, C = i & 1;
-        const val = (A & B) | (A & (B ? 0 : 1)) | ((B ? 0 : 1) & C); // Q3d: AB + AB' + B'C
+        const val = (A & B) | (A & (B ? 0 : 1)) | ((B ? 0 : 1) & C);
         bank.sec5.push({
-          q: `[Algebra Sheet - Q3d] ما قيمة الدالة Y = AB + AB' + B'C عند (A=${A}, B=${B}, C=${C})؟`,
-          opts: ['0', '1', 'غير معرف', 'A̅'],
+          q: `[Algebra Sheet - Q3d] Evaluate Y = AB + AB' + B'C for inputs (A=${A}, B=${B}, C=${C}):`,
+          qAr: `[شيت الجبر - س3 د] احسب قيمة الخرج Y = AB + AB' + B'C عند المدخلات (A=${A}, B=${B}, C=${C}):`,
+          opts: ['Output Y = 0', 'Output Y = 1', 'Undefined', 'Floating'],
+          ansAr: val === 1 ? 'الخرج Y يساوي 1' : 'الخرج Y يساوي 0',
           ans: val,
-          hint: 'الدالة تتبسط إلى A + B\'C.',
-          exp: `بالتعويض في A + B'C عند (${A},${B},${C}) يكون الناتج = ${val}.`
+          exp: `بالتبسيط الدالة هي A + B'C، وبالتعويض بالقيم (${A}, ${B}, ${C}) يكون الخرج = ${val}.`
         });
       }
 
       // --- SECTION 6: Proteus ISIS Practical Lab (40 Questions) ---
       const s6Base = [
-        { q: 'ما هو الاختصار من الكيبورد لفتح نافذة اختيار المكونات (Pick Devices) في Proteus؟', opts: ['حرف M', 'حرف P', 'حرف R', 'Ctrl + S'], ans: 1, hint: 'اختصار كلمة Pick.', exp: 'الضغط على حرف P يفتح مكتبة المكونات Pick Devices.' },
-        { q: 'ما اسم القطعة في Proteus التي نستخدمها لإدخال إشارة منطقية (0 أو 1) بالضغط عليها؟', opts: ['LOGICPROBE', 'LOGICSTATE', 'LED-RED', 'SWITCH'], ans: 1, hint: 'تبدأ بكلمة LOGIC وتنتهي بـ STATE.', exp: 'LOGICSTATE هي مفتاح الدخل التفاعلي 0 و 1.' },
-        { q: 'ما اسم القطعة في Proteus التي تعرض حالة الخرج المنطقي (0 أو 1)؟', opts: ['LOGICSTATE', 'LOGICPROBE', 'VOLTMETER', 'GROUND'], ans: 1, hint: 'مسبار القياس المنطقي.', exp: 'LOGICPROBE (أو LOGICPROBE BIG) يعرض الخرج.' },
-        { q: 'في محاكاة Proteus، ما اللون الذي يظهر به السلك عندما يحمل Logic 1 (HIGH)؟', opts: ['أزرق', 'أحمر', 'أخضر', 'رمادي'], ans: 1, hint: 'الأحمر يدل على وجود جهد HIGH.', exp: 'الأحمر = Logic 1، والأزرق = Logic 0، والرمادي = غير متصل/عائم.' },
-        { q: 'ما اللون الذي يظهر به السلك عندما يحمل Logic 0 (LOW) في Proteus؟', opts: ['أحمر', 'أزرق', 'أصفر', 'أسود'], ans: 1, hint: 'عكس الأحمر.', exp: 'اللون الأزرق يدل على Logic 0.' },
-        { q: 'ما هو رقم الـ IC التجاري لبوابة AND في مكتبة Proteus؟', opts: ['74LS00', '74LS04', '74LS08', '74LS32'], ans: 2, hint: '04 لـ NOT، 08 لـ AND، 32 لـ OR.', exp: '74LS08 (أو 7408) هو IC بوابة AND.' },
-        { q: 'ما هو رقم الـ IC لبوابة OR في عائلة 74LS؟', opts: ['74LS02', '74LS08', '74LS32', '74LS86'], ans: 2, hint: '32 لبوابة OR.', exp: '74LS32 هو IC بوابة OR.' },
-        { q: 'ما هو رقم الـ IC لبوابة XOR في عائلة 74LS؟', opts: ['74LS00', '74LS04', '74LS32', '74LS86'], ans: 3, hint: '86 لبوابة XOR.', exp: '74LS86 هو IC بوابة XOR.' },
-        { q: 'أين يوجد زر تشغيل المحاكاة (Play / Run Simulation) في واجهة Proteus ISIS؟', opts: ['أعلى اليمين', 'أسفل اليسار', 'في منتصف الشاشة', 'في قائمة Help'], ans: 1, hint: 'شريط التحكم السفلي على الشمال.', exp: 'أزرار Play / Pause / Stop موجودة أسفل يسار الشاشة.' },
-        { q: 'ماذا يحدث إذا حاولت تعديل الأسلاك أو إضافة بوابة جديدة أثناء تشغيل المحاكاة (Play)؟', opts: ['يقبل التعديل عادي', 'يرفض التعديل ويطلب إيقاف المحاكاة (Stop) أولاً', 'يغلق البرنامج', 'يحذف الدائرة'], ans: 1, hint: 'لا يمكن التعديل أثناء الـ Simulation.', exp: 'يجب الضغط على Stop (■) أولاً قبل تعديل التوصيلات.' }
+        {
+          q: 'Which keyboard shortcut opens the "Pick Devices" component library in Proteus ISIS?',
+          qAr: 'ما هو اختصار لوحة المفاتيح الذي يفتح مكتبة اختيار القطع (Pick Devices) في برنامج Proteus ISIS؟',
+          opts: ['Key M', 'Key P', 'Key R', 'Ctrl + S'],
+          ansAr: 'الضغط على حرف P',
+          ans: 1,
+          exp: 'بتقف على Component Mode وتضغط حرف P (اختصار Pick) تفتحلك المكتبة فوراً.'
+        },
+        {
+          q: 'Which component in Proteus is used to interactively toggle input logic levels (0 or 1)?',
+          qAr: 'ما اسم القطعة في Proteus التي نستخدمها لإدخال وتغيير الإشارة المنطقية (0 أو 1) بالضغط عليها؟',
+          opts: ['LOGICPROBE', 'LOGICSTATE', 'LED-RED', 'GROUND'],
+          ansAr: 'مفتاح الحالة المنطقية (LOGICSTATE)',
+          ans: 1,
+          exp: 'LOGICSTATE بتحطه على أطراف الدخل وتضغط عليه بالماوس يقلب بين 0 (أزرق) و 1 (أحمر).'
+        },
+        {
+          q: 'Which component in Proteus displays the digital output state (0 or 1) of a circuit?',
+          qAr: 'ما اسم القطعة في Proteus التي تعرض حالة الخرج المنطقي (0 أو 1) للدائرة؟',
+          opts: ['LOGICSTATE', 'LOGICPROBE', 'VOLTMETER', 'BATTERY'],
+          ansAr: 'مسبار القياس المنطقي (LOGICPROBE)',
+          ans: 1,
+          exp: 'LOGICPROBE (أو LOGICPROBE BIG) بيوضحلك الخرج النهائي للدائرة.'
+        },
+        {
+          q: 'During a Proteus simulation, what wire color indicates Logic 1 (HIGH)?',
+          qAr: 'أثناء تشغيل المحاكاة في Proteus، ما لون السلك الذي يدل على وجود Logic 1 (جهد مرتفع)؟',
+          opts: ['Blue', 'Red', 'Green', 'Grey'],
+          ansAr: 'اللون الأحمر (Red)',
+          ans: 1,
+          exp: 'الأحمر معناه Logic 1، والأزرق معناه Logic 0، والرمادي معناه طرف عائم مش متوصل.'
+        },
+        {
+          q: 'During a Proteus simulation, what wire color indicates Logic 0 (LOW)?',
+          qAr: 'أثناء تشغيل المحاكاة في Proteus، ما لون السلك الذي يدل على وجود Logic 0 (جهد منخفض)؟',
+          opts: ['Red', 'Blue', 'Yellow', 'Black'],
+          ansAr: 'اللون الأزرق (Blue)',
+          ans: 1,
+          exp: 'اللون الأزرق بيدل على إن السلك شايل 0 منطقي (LOW).'
+        },
+        {
+          q: 'What is the TTL IC part number for a Quad 2-input AND gate in Proteus?',
+          qAr: 'ما هو رقم الـ IC التجاري لبوابة AND في مكتبة Proteus؟',
+          opts: ['74LS00', '74LS04', '74LS08', '74LS32'],
+          ansAr: 'الشريحة 74LS08',
+          ans: 2,
+          exp: 'احفظهم بالترتيب: 00 (NAND)، 02 (NOR)، 04 (NOT)، 08 (AND)، 32 (OR)، 86 (XOR).'
+        },
+        {
+          q: 'What is the TTL IC part number for a Quad 2-input OR gate in Proteus?',
+          qAr: 'ما هو رقم الـ IC التجاري لبوابة OR في مكتبة Proteus؟',
+          opts: ['74LS02', '74LS08', '74LS32', '74LS86'],
+          ansAr: 'الشريحة 74LS32',
+          ans: 2,
+          exp: '74LS32 هي شريحة بوابات OR في عائلة TTL.'
+        },
+        {
+          q: 'What is the TTL IC part number for a Quad 2-input XOR gate in Proteus?',
+          qAr: 'ما هو رقم الـ IC التجاري لبوابة XOR في مكتبة Proteus؟',
+          opts: ['74LS00', '74LS04', '74LS32', '74LS86'],
+          ansAr: 'الشريحة 74LS86',
+          ans: 3,
+          exp: '74LS86 هي شريحة بوابات XOR.'
+        },
+        {
+          q: 'Where are the Play, Pause, and Stop simulation buttons located in Proteus ISIS?',
+          qAr: 'أين توجد أزرار تشغيل وإيقاف المحاكاة (Play / Pause / Stop) في واجهة برنامج Proteus ISIS؟',
+          opts: ['Top-right corner', 'Bottom-left corner', 'Center toolbar', 'Inside Help menu'],
+          ansAr: 'في الركن السفلي الأيسر من الشاشة',
+          ans: 1,
+          exp: 'شريط التحكم في المحاكاة موجود تحت على الشمال، وبتضغط Play (▶) عشان الدائرة تشتغل.'
+        },
+        {
+          q: 'What must you do before adding new components or editing wires while a Proteus simulation is running?',
+          qAr: 'ماذا يجب أن تفعل قبل إضافة قطع جديدة أو تعديل الأسلاك أثناء تشغيل المحاكاة في Proteus؟',
+          opts: ['Press Play again', 'Stop the simulation first by clicking the Stop (■) button', 'Close Proteus', 'Delete the probes'],
+          ansAr: 'إيقاف المحاكاة أولاً بالضغط على زر Stop (■)',
+          ans: 1,
+          exp: 'البرنامج بيمنع أي تعديل في الدائرة طول ما المحاكاة شغالة، فلازم تدوس Stop الأول.'
+        }
       ];
       bank.sec6.push(...s6Base);
-      // Generate 30 practical Proteus troubleshooting & circuit questions
+
       const icMap = [
-        { ic: '74LS00', gate: 'NAND' },
-        { ic: '74LS02', gate: 'NOR' },
-        { ic: '74LS04', gate: 'NOT' },
-        { ic: '74LS08', gate: 'AND' },
-        { ic: '74LS32', gate: 'OR' },
-        { ic: '74LS86', gate: 'XOR' }
+        { ic: '74LS00', gate: 'NAND', ar: 'بوابة NAND' },
+        { ic: '74LS02', gate: 'NOR', ar: 'بوابة NOR' },
+        { ic: '74LS04', gate: 'NOT', ar: 'بوابة العاكس NOT' },
+        { ic: '74LS08', gate: 'AND', ar: 'بوابة الضرب المنطقي AND' },
+        { ic: '74LS32', gate: 'OR', ar: 'بوابة الجمع المنطقي OR' },
+        { ic: '74LS86', gate: 'XOR', ar: 'بوابة OR الحصرية XOR' }
       ];
       for (let i = 0; i < 30; i++) {
         const item = icMap[i % icMap.length];
         if (i % 2 === 0) {
           bank.sec6.push({
-            q: `[عملي Proteus] إذا بحثت في مكتبة Pick Devices عن الرقم (${item.ic})، ما البوابة التي ستحصل عليها؟`,
-            opts: [item.gate, 'XNOR', 'FLIP-FLOP', 'MUX'],
+            q: `[Proteus Lab] If you search for "${item.ic}" in the Pick Devices library, which logic gate will you get?`,
+            qAr: `[معمل Proteus] إذا بحثت في مكتبة المكونات Pick Devices عن الرقم "${item.ic}"، فما هي البوابة التي ستحصل عليها؟`,
+            opts: [`${item.gate} Gate`, 'XNOR Gate', 'D Flip-Flop', 'Multiplexer'],
+            ansAr: item.ar,
             ans: 0,
-            hint: `الرقم ${item.ic} يخص عائلة TTL لبوابة ${item.gate}.`,
-            exp: `الـ IC رقم ${item.ic} يحتوي على بوابات ${item.gate}.`
+            exp: `الرقم التجاري ${item.ic} يخص عائلة TTL لبوابة ${item.gate}.`
           });
         } else {
           const a = (i >> 1) & 1, b = i & 1;
@@ -1243,11 +1656,12 @@
           else probe = a ^ b;
 
           bank.sec6.push({
-            q: `[محاكاة Proteus] قمت بتوصيل بوابة ${item.gate} وضبطت LOGICSTATE على A=${a}${item.gate !== 'NOT' ? `, B=${b}` : ''}، ماذا سيعرض LOGICPROBE؟`,
-            opts: ['0 (أزرق)', '1 (أحمر)', 'رمادي (عائم)', 'خطأ في المحاكاة'],
+            q: `[Proteus Simulation] You wired a ${item.gate} gate with LOGICSTATE inputs A=${a}${item.gate !== 'NOT' ? `, B=${b}` : ''}. What will LOGICPROBE display?`,
+            qAr: `[محاكاة Proteus] قمت بتوصيل بوابة ${item.gate} وضبطت مفاتيح الدخل على A=${a}${item.gate !== 'NOT' ? `, B=${b}` : ''}. ماذا سيعرض مؤشر الخرج LOGICPROBE؟`,
+            opts: ['0 (Blue)', '1 (Red)', 'Grey (Floating)', 'Simulation Error'],
+            ansAr: probe === 1 ? 'واحد منطقي باللون الأحمر' : 'صفر منطقي باللون الأزرق',
             ans: probe,
-            hint: `احسب خرج ${item.gate} للمدخلات المعطاة.`,
-            exp: `سيضيء LOGICPROBE بالقيمة ${probe} (${probe ? 'أحمر' : 'أزرق'}).`
+            exp: `بتشغيل المحاكاة لبوابة ${item.gate} بالمدخلات دي، المؤشر هيقرأ ${probe} (${probe ? 'أحمر' : 'أزرق'}).`
           });
         }
       }
@@ -1266,9 +1680,27 @@
     ];
 
     let currentQbankSec = 'sec1';
-    let qbankAnswers = { sec1: {}, sec2: {}, sec3: {}, sec4: {}, sec5: {}, sec6: {} };
-    let qbankGraded = { sec1: false, sec2: false, sec3: false, sec4: false, sec5: false, sec6: false };
+    let qbankAnswers = { sec1: {}, sec2: {}, sec3: {}, sec4: {}, sec5: {}, sec6: {}, all: {} };
+    let qbankGraded = { sec1: false, sec2: false, sec3: false, sec4: false, sec5: false, sec6: false, all: false };
     let qbankHints = {};
+    let allQuestionsCache = null;
+
+    function getActiveQuestionList() {
+      if (currentQbankSec === 'all') {
+        if (!allQuestionsCache) {
+          allQuestionsCache = [
+            ...questionBank.sec1,
+            ...questionBank.sec2,
+            ...questionBank.sec3,
+            ...questionBank.sec4,
+            ...questionBank.sec5,
+            ...questionBank.sec6
+          ];
+        }
+        return allQuestionsCache;
+      }
+      return questionBank[currentQbankSec];
+    }
 
     function switchQbankView(view) {
       const qView = document.getElementById('qbank-questions-view');
@@ -1316,7 +1748,7 @@
     }
 
     function shuffleCurrentSection() {
-      const arr = questionBank[currentQbankSec];
+      const arr = getActiveQuestionList();
       for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -1340,20 +1772,22 @@
     }
 
     function renderQbankQuestions() {
-      const meta = sectionMeta.find(s => s.id === currentQbankSec);
-      const list = questionBank[currentQbankSec];
+      const meta = currentQbankSec === 'all'
+        ? { title: '🔥 المراجعة الشاملة الكاملة (الـ 6 أجزاء مجمعة)', count: 240 }
+        : sectionMeta.find(s => s.id === currentQbankSec);
+      const list = getActiveQuestionList();
       const ansMap = qbankAnswers[currentQbankSec];
       const isGraded = qbankGraded[currentQbankSec];
 
       document.getElementById('qbank-current-title').textContent = `${meta.title} (${list.length} سؤال)`;
-      document.getElementById('qbank-current-stats').textContent = `الأسئلة المُجابة: ${Object.keys(ansMap).length} من ${list.length}`;
+      document.getElementById('qbank-current-stats').textContent = `الأسئلة المُجابة: ${Object.keys(ansMap).length} من ${list.length} • الأسئلة والاختيارات بالإنجليزي والتوضيح مترجم بالعربي`;
 
       const banner = document.getElementById('qbank-grade-banner');
       if (isGraded) {
         let score = 0;
         list.forEach((q, idx) => { if (ansMap[idx] === q.ans) score++; });
         banner.classList.remove('hidden');
-        banner.innerHTML = `🎉 نتيجتك في هذا الجزء: <span class="ltr-box text-xl font-black text-white">${score} / ${list.length}</span> (${Math.round((score/list.length)*100)}%) — راجع التفسير تحت كل سؤال!`;
+        banner.innerHTML = `🎉 نتيجتك النهائية: <span class="ltr-box text-xl font-black text-white">${score} / ${list.length}</span> (${Math.round((score/list.length)*100)}%) — تم فتح الترجمة والإجابة الصحيحة أسفل كل سؤال!`;
       } else {
         banner.classList.add('hidden');
       }
@@ -1361,28 +1795,52 @@
       document.getElementById('qbank-list').innerHTML = list.map((item, idx) => {
         const chosen = ansMap[idx];
         const hintKey = `${currentQbankSec}_${idx}`;
-        const showHint = !!qbankHints[hintKey];
+        const showHint = !!qbankHints[hintKey] || isGraded;
+        const correctEn = item.opts[item.ans];
 
         const optsHtml = item.opts.map((opt, oIdx) => {
-          let cls = 'border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-600';
+          let cls = 'border-slate-800 bg-slate-950 text-slate-200 hover:border-slate-600';
           if (isGraded) {
             if (oIdx === item.ans) cls = 'border-emerald-500 bg-emerald-500/20 text-emerald-300 font-black';
             else if (oIdx === chosen) cls = 'border-rose-500 bg-rose-500/20 text-rose-300 font-bold';
           } else if (chosen === oIdx) {
             cls = 'border-[#00d4ff] bg-cyan-500/20 text-white font-bold';
           }
-          return `<button onclick="selectQbankOption(${idx}, ${oIdx})" class="text-right px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+          const letter = ['A', 'B', 'C', 'D'][oIdx];
+          return `<button onclick="selectQbankOption(${idx}, ${oIdx})" dir="ltr" class="text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-center gap-2.5 ${cls}">
+            <span class="ltr-box font-black text-xs px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[#00d4ff]">${letter}</span>
+            <span class="font-semibold">${opt}</span>
+          </button>`;
         }).join('');
 
-        return `<div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div class="font-bold text-white text-sm sm:text-base"><span class="ltr-box text-[#00d4ff] font-black">#${idx+1}.</span> ${item.q}</div>
-            <button onclick="toggleQHint('${hintKey}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold">💡 توضيح</button>
+        return `<div class="p-4 sm:p-5 rounded-2xl bg-slate-900 border ${isGraded ? (chosen === item.ans ? 'border-emerald-500/40' : 'border-rose-500/40') : 'border-slate-800'} space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div dir="ltr" class="text-left font-bold text-white text-sm sm:text-base leading-relaxed flex-1">
+              <span class="ltr-box text-[#00d4ff] font-black mr-1.5">Q${idx+1}.</span>
+              <span>${item.q}</span>
+            </div>
+            <button onclick="toggleQHint('${hintKey}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-black transition">
+              ${showHint ? '🔼 إخفاء التوضيح' : '💡 توضيح وترجمة'}
+            </button>
           </div>
-          ${showHint ? `<div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200">💡 <strong>تلميح:</strong> ${item.hint}</div>` : ''}
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
-          ${isGraded ? `<div class="p-2.5 rounded-xl text-xs font-bold ${chosen === item.ans ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30' : 'bg-rose-950/60 text-rose-300 border border-rose-500/30'}">
-            ${chosen === item.ans ? '✅ إجابة صحيحة! ' : '❌ إجابة خاطئة. '} ${item.exp}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+
+          ${showHint ? `<div class="p-3.5 rounded-2xl bg-slate-950 border border-amber-500/30 space-y-2 text-xs sm:text-sm">
+            ${isGraded ? `<div class="font-black ${chosen === item.ans ? 'text-emerald-400' : 'text-rose-400'}">
+              ${chosen === item.ans ? '✅ إجابتك صح!' : '❌ إجابتك محتاجة مراجعة:'}
+            </div>` : ''}
+            <div class="text-slate-200 leading-relaxed">
+              <span class="text-amber-400 font-black">📖 ترجمة السؤال:</span> ${item.qAr}
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-500/30 flex flex-wrap items-center gap-2">
+              <span class="text-emerald-400 font-black">✅ الإجابة الصحيحة:</span>
+              <span class="text-white font-bold">${item.ansAr}</span>
+              <span dir="ltr" class="ltr-box px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-black text-xs">${correctEn}</span>
+            </div>
+            <div class="text-xs text-slate-400 leading-relaxed">
+              <span class="text-[#00d4ff] font-bold">💡 الشرح:</span> ${item.exp}
+            </div>
           </div>` : ''}
         </div>`;
       }).join('');
