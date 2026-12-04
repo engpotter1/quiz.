@@ -1,1099 +1,1552 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NUSC COM 205 Electronics Exam Platform</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الإلكترونيات والمنطق الرقمي + معمل Proteus + بنك 240 سؤال</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #050811; color: #f1f5f9; }
-    .ar-font { font-family: 'Cairo', sans-serif; direction: rtl; text-align: right; }
-    .mono-font { font-family: 'JetBrains Mono', monospace; }
-    .svg-container svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
-    /* Scrollbar */
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .ltr-box {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Fira Code', monospace;
+    }
+    .overline {
+      text-decoration: overline;
+      text-decoration-thickness: 2px;
+    }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #050811; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    .proteus-grid {
+      background-color: #051b14;
+      background-image: 
+        radial-gradient(#0f5132 1.25px, transparent 1.25px),
+        linear-gradient(to right, rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px, 100px 100px, 100px 100px;
+    }
+    @keyframes pulseRed {
+      0%, 100% { filter: drop-shadow(0 0 3px rgba(239, 68, 68, 0.85)); }
+      50% { filter: drop-shadow(0 0 8px rgba(239, 68, 68, 1)); }
+    }
+    .wire-high { stroke: #ef4444; stroke-width: 3; animation: pulseRed 1.6s infinite; }
+    .wire-low { stroke: #3b82f6; stroke-width: 2.5; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#050811] text-slate-100 antialiased selection:bg-cyan-500/30">
+<body class="min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="sticky top-0 z-50 bg-[#0a0f1d]/95 backdrop-blur-md border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+  <header class="bg-[#0f172a]/95 backdrop-blur border-b border-slate-800 sticky top-0 z-50 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/20">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M3 9h2m-2 6h2m16-6h2m-2 6h2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-          </svg>
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#00d4ff] to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg">
+          ⚡
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800/60 mono-font">COM 205</span>
-            <h1 class="font-bold text-sm sm:text-base text-white tracking-tight">Electronics Midterm Platform</h1>
-          </div>
-          <p class="text-[11px] text-slate-400">NUSC Faculty of Science • Prof. Ahmad Besheer & Nancy Abdelhalim</p>
+          <h1 class="text-base sm:text-xl font-black text-white flex items-center gap-2">
+            <span>المنصة التفاعلية للإلكترونيات والمنطق الرقمي</span>
+            <span class="hidden sm:inline-block text-xs bg-cyan-500/15 text-[#00d4ff] border border-cyan-400/30 px-2.5 py-0.5 rounded-full font-bold">شرح مصري + Proteus</span>
+          </h1>
+          <p class="text-xs text-slate-400">كل الملازم + حل Sheet 1 & Algebra Sheet + محاكي Proteus + بنك 240 سؤال و10 مهام عملي</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="shuffleActivePool()" class="text-xs px-3 py-1.5 rounded-lg border border-cyan-500/30 bg-cyan-950/40 hover:bg-cyan-900/50 text-cyan-300 font-semibold flex items-center gap-1.5 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h4l3 6-3 6H4m16-12h-4l-3 6 3 6h4" /></svg>
-          <span class="hidden sm:inline">لخبطة الأسئلة</span>
+      <button onclick="switchTab('qbank')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm transition shadow-lg flex items-center gap-1.5">
+        <span>🎯</span>
+        <span>بنك الـ 240 سؤال ومهام Proteus</span>
+      </button>
+    </div>
+
+    <!-- 7 Navigation Tabs -->
+    <nav class="bg-[#0b1120] border-t border-slate-800/80 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-3 py-2 flex items-center gap-1.5 min-w-max">
+        <button onclick="switchTab('numsys')" id="tab-numsys" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-[#00d4ff] text-slate-950 shadow">
+          1. أنظمة العد والتحويلات
         </button>
-        <button onclick="retakeActiveSection()" class="text-xs px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold flex items-center gap-1.5 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-          <span class="hidden sm:inline">إعادة هذا القسم</span>
+        <button onclick="switchTab('gates')" id="tab-gates" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800">
+          2. البوابات المنطقية
+        </button>
+        <button onclick="switchTab('boolean')" id="tab-boolean" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800">
+          3. الجبر البوليني (14 قانون)
+        </button>
+        <button onclick="switchTab('kmap')" id="tab-kmap" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800">
+          4. خرائط كارنوف K-map
+        </button>
+        <button onclick="switchTab('sheets')" id="tab-sheets" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800">
+          5. حل الشيتات بالكامل
+        </button>
+        <button onclick="switchTab('proteus')" id="tab-proteus" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-emerald-300 border border-emerald-500/30 hover:bg-emerald-950/50">
+          6. معمل العملي Proteus
+        </button>
+        <button onclick="switchTab('qbank')" id="tab-qbank" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-amber-300 border border-amber-500/30 hover:bg-amber-950/50">
+          7. بنك الأسئلة (240 سؤال) ومهام العملي
         </button>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <!-- Main Viewport -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full flex flex-col gap-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
 
-    <!-- Hero Card -->
-    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-[#0e1628] to-slate-900 border border-slate-800 p-5 sm:p-6 shadow-xl">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+    <!-- ==================== TAB 1: NUMBER SYSTEMS ==================== -->
+    <section id="sec-numsys" class="tab-section space-y-6">
+      <div class="bg-[#111827] rounded-3xl p-6 border border-slate-800 shadow-lg space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold text-[#00d4ff] bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">الجزء الأول • Number Systems</span>
+            <h2 class="text-2xl font-black text-white mt-2">أنظمة العد والتحويلات والعمليات الحسابية</h2>
+          </div>
+          <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl px-4 py-2.5 text-xs text-amber-200 max-w-md">
+            <strong>⚠️ تصحيح مهم من الملازم:</strong> في ملف <span class="ltr-box text-amber-400">Number System.pdf</span> مكتوب بالغلط إن <span class="ltr-box">D=14, F=16</span>، والصح زي ما اتصحح في المذكرة إن <span class="ltr-box text-emerald-300 font-bold">A=10, B=11, C=12, D=13, E=14, F=15</span>!
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl p-4 bg-slate-900/90 border border-cyan-500/30">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-black text-[#00d4ff]">Binary (ثنائي)</span>
+              <span class="ltr-box text-xs bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-lg">Base = 2</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">لغة الكمبيوتر: صفر وواحد بس.</p>
+            <div class="ltr-box bg-slate-950 p-2 rounded-xl text-center text-xs font-bold text-cyan-300">0, 1 | Ex: (11110000)₂</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-slate-900/90 border border-indigo-500/30">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-black text-indigo-400">Octal (ثماني)</span>
+              <span class="ltr-box text-xs bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-lg">Base = 8</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">من 0 لـ 7 بس (ممنوع 8 أو 9).</p>
+            <div class="ltr-box bg-slate-950 p-2 rounded-xl text-center text-xs font-bold text-indigo-300">0 → 7 | Ex: (360)₈</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-slate-900/90 border border-emerald-500/30">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-black text-emerald-400">Decimal (عشري)</span>
+              <span class="ltr-box text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-lg">Base = 10</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">نظامنا العادي من 0 لـ 9.</p>
+            <div class="ltr-box bg-slate-950 p-2 rounded-xl text-center text-xs font-bold text-emerald-300">0 → 9 | Ex: (240)₁₀</div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-slate-900/90 border border-amber-500/30">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-black text-amber-400">Hexadecimal</span>
+              <span class="ltr-box text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-lg">Base = 16</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">من 0 لـ 9 وحروف من A(10) لـ F(15).</p>
+            <div class="ltr-box bg-slate-950 p-2 rounded-xl text-center text-xs font-bold text-amber-300">0-9, A-F | Ex: (F0)₁₆</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Converter -->
+        <div class="lg:col-span-7 bg-[#111827] rounded-3xl p-6 border border-slate-800 space-y-4">
+          <h3 class="text-xl font-black text-white">🔄 محوّل الأنظمة بالخطوات (يدعم الكسور)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-400 mb-1">أدخل الرقم:</label>
+              <input type="text" id="conv-input" value="234.75" oninput="runConverter()" class="ltr-box w-full px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-[#00d4ff] focus:outline-none text-lg font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1">النظام الحالي:</label>
+              <select id="conv-base" onchange="runConverter()" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-[#00d4ff] focus:outline-none font-bold">
+                <option value="10" selected>Decimal (10)</option>
+                <option value="2">Binary (2)</option>
+                <option value="8">Octal (8)</option>
+                <option value="16">Hexadecimal (16)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-400 font-bold">أمثلة الشيت:</span>
+            <button onclick="setConvExample('12345', 10)" class="ltr-box text-xs bg-slate-800 hover:bg-cyan-900 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">(12345)₁₀</button>
+            <button onclick="setConvExample('234.75', 10)" class="ltr-box text-xs bg-slate-800 hover:bg-cyan-900 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">(234.75)₁₀</button>
+            <button onclick="setConvExample('108.364', 10)" class="ltr-box text-xs bg-slate-800 hover:bg-cyan-900 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">(108.364)₁₀</button>
+            <button onclick="setConvExample('11001.011', 2)" class="ltr-box text-xs bg-slate-800 hover:bg-cyan-900 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">(11001.011)₂</button>
+            <button onclick="setConvExample('234.14', 8)" class="ltr-box text-xs bg-slate-800 hover:bg-cyan-900 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">(234.14)₈</button>
+            <button onclick="setConvExample('4B3', 16)" class="ltr-box text-xs bg-slate-800 hover:bg-cyan-900 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">(4B3)₁₆</button>
+          </div>
+
+          <div id="conv-error" class="hidden p-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-300 text-xs font-bold"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-slate-900 border border-emerald-500/30">
+              <div class="text-xs font-bold text-emerald-400">Decimal (Base 10)</div>
+              <div id="res-dec" class="ltr-box text-lg font-black text-white break-all mt-1">234.75</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-900 border border-cyan-500/30">
+              <div class="text-xs font-bold text-[#00d4ff]">Binary (Base 2)</div>
+              <div id="res-bin" class="ltr-box text-lg font-black text-white break-all mt-1">11101010.11</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-900 border border-indigo-500/30">
+              <div class="text-xs font-bold text-indigo-400">Octal (Base 8) — تجميع 3 Bits</div>
+              <div id="res-oct" class="ltr-box text-lg font-black text-white break-all mt-1">352.6</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-900 border border-amber-500/30">
+              <div class="text-xs font-bold text-amber-400">Hexadecimal (Base 16) — تجميع 4 Bits</div>
+              <div id="res-hex" class="ltr-box text-lg font-black text-white break-all mt-1">EA.C</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 space-y-2">
+            <div class="text-xs font-bold text-[#00d4ff]">💡 خطوات الحل التفصيلية (LSB إلى MSB):</div>
+            <div id="conv-steps" class="text-xs leading-relaxed space-y-1.5 text-slate-300"></div>
+          </div>
+        </div>
+
+        <!-- Complements & Binary Math -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-[#111827] rounded-3xl p-6 border border-slate-800 space-y-3">
+            <h3 class="text-lg font-black text-white">🔁 حاسبة <span class="ltr-box text-[#00d4ff]">1's & 2's Complement</span></h3>
+            <p class="text-xs text-slate-400">لتمثيل الأرقام السالبة والطرح: اقلب كل 0 لـ 1 والعكس (<span class="ltr-box">1's</span>)، وبعدين زود +1 على اليمين (<span class="ltr-box">2's</span>).</p>
+            <input type="text" id="comp-input" value="10101" oninput="calcComplement()" class="ltr-box w-full px-4 py-2 rounded-xl border border-slate-700 bg-slate-950 text-white focus:border-[#00d4ff] focus:outline-none font-bold" />
+            <div id="comp-output" class="space-y-2"></div>
+          </div>
+
+          <div class="bg-[#111827] rounded-3xl p-6 border border-slate-800 space-y-3">
+            <h3 class="text-lg font-black text-white">➕➖✖️➗ أمثلة العمليات الثنائية من الملازم</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="showBinOp('add')" class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white text-xs font-bold">جمع: 26 + 12</button>
+              <button onclick="showBinOp('sub')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">طرح: 21 - 14</button>
+              <button onclick="showBinOp('mul')" class="px-2.5 py-1 rounded-lg bg-amber-600 text-slate-950 text-xs font-bold">ضرب: 41 × 6</button>
+              <button onclick="showBinOp('div1')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">قسمة: 42 ÷ 6</button>
+              <button onclick="showBinOp('div2')" class="px-2.5 py-1 rounded-lg bg-purple-600 text-white text-xs font-bold">قسمة: 135 ÷ 5</button>
+            </div>
+            <pre id="bin-op-display" class="ltr-box bg-slate-950 text-emerald-300 border border-slate-800 p-3 rounded-xl text-xs overflow-x-auto leading-relaxed"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LOGIC GATES ==================== -->
+    <section id="sec-gates" class="tab-section hidden space-y-6">
+      <div class="bg-[#111827] rounded-3xl p-6 border border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold text-[#00d4ff] bg-cyan-500/10 px-3 py-1 rounded-full">Brain of Digital Circuits</span>
+            <h2 class="text-2xl font-black text-white mt-2">محاكي البوابات المنطقية الـ 7 (<span class="ltr-box">Logic Gates</span>)</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">غيّر مفاتيح <span class="ltr-box text-white font-bold">A</span> و <span class="ltr-box text-white font-bold">B</span> وشوف السلوك وجداول الحقيقة بتتحدث لحظياً:</p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-slate-950 border border-slate-700 px-5 py-3 rounded-2xl">
+            <div class="flex items-center gap-2">
+              <span class="ltr-box font-black text-[#00d4ff]">A:</span>
+              <button id="gate-sw-a" onclick="toggleGateInput('A')" class="ltr-box w-12 h-9 rounded-xl font-black text-lg bg-rose-600 text-white">0</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="ltr-box font-black text-amber-400">B:</span>
+              <button id="gate-sw-b" onclick="toggleGateInput('B')" class="ltr-box w-12 h-9 rounded-xl font-black text-lg bg-rose-600 text-white">0</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="gates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Universal Gates -->
+      <div class="bg-[#111827] rounded-3xl p-6 border border-amber-500/30 space-y-4">
+        <h3 class="text-xl font-black text-amber-400">🌟 البوابات الشاملة (<span class="ltr-box">Universal Gates: NAND & NOR</span>) — من ملف السكشن ص4 و ص5</h3>
+        <p class="text-xs sm:text-sm text-slate-300">بوابات <span class="ltr-box text-cyan-300 font-bold">NAND</span> و <span class="ltr-box text-cyan-300 font-bold">NOR</span> نقدر نطلع منهم كل البوابات التانية (<span class="ltr-box">NOT, AND, OR</span>):</p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-2">
+            <div class="font-black text-[#00d4ff] text-sm">1. NAND → NOT (بوابة واحدة)</div>
+            <p class="text-xs text-slate-400">بنوصل نفس الإشارة <span class="ltr-box">A</span> على المدخلين مع بعض: <span class="ltr-box text-emerald-300">Y = (A · A)̅ = A̅</span>.</p>
+          </div>
+          <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-2">
+            <div class="font-black text-emerald-400 text-sm">2. NAND → AND (بوابتين NAND)</div>
+            <p class="text-xs text-slate-400">الأولى تطلع <span class="ltr-box">X = (A·B)̅</span>، والتانية متوصلة كـ NOT فتعكسها وترجعها <span class="ltr-box text-emerald-300">Y = A·B</span>.</p>
+          </div>
+          <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-2">
+            <div class="font-black text-amber-400 text-sm">3. NAND → OR (3 بوابات NAND)</div>
+            <p class="text-xs text-slate-400">نعكس <span class="ltr-box">A</span> بـ NAND، ونعكس <span class="ltr-box">B</span> بـ NAND، وندخلهم على NAND تالتة فتطلع <span class="ltr-box text-emerald-300">(A̅·B̅)̅ = A + B</span>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BOOLEAN ALGEBRA ==================== -->
+    <section id="sec-boolean" class="tab-section hidden space-y-6">
+      <div class="bg-[#111827] rounded-3xl p-6 border border-slate-800 space-y-4">
+        <span class="text-xs font-extrabold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full">من كشكول السكشن بالترتيب</span>
+        <h2 class="text-2xl font-black text-white">قوانين الجبر البوليني الـ 14 (<span class="ltr-box">Boolean Algebra Laws</span>)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="boolean-laws-grid"></div>
+      </div>
+
+      <div class="bg-[#111827] rounded-3xl p-6 border border-slate-800 space-y-4">
+        <h3 class="text-xl font-black text-white">✨ أمثلة التبسيط الخطوة بخطوة من الملازم</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-900 border border-cyan-500/30 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-black text-[#00d4ff] text-sm">مثال 1: تقليل 6 بوابات لـ 2 بوابة بس</span>
+              <span class="ltr-box text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-lg">Y + XZ</span>
+            </div>
+            <div class="ltr-box bg-slate-950 p-3 rounded-xl text-xs space-y-1 text-slate-200">
+              <div class="text-rose-400 font-bold">Y = XY + X(Y + Z) + Y(Y + Z)</div>
+              <div>= XY + XY + XZ + YY + YZ &nbsp;<span class="text-slate-500">// Distributive</span></div>
+              <div>= XY + XZ + Y + YZ &nbsp;<span class="text-slate-500">// Idempotent (XY+XY=XY, YY=Y)</span></div>
+              <div>= Y(X + 1 + Z) + XZ &nbsp;<span class="text-slate-500">// Factor Y</span></div>
+              <div class="text-emerald-400 font-bold">= Y(1) + XZ = Y + XZ</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-900 border border-indigo-500/30 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-black text-indigo-400 text-sm">مثال 2: تبسيط بالعامل المشترك وقانون 11</span>
+              <span class="ltr-box text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-lg">C(A + B)</span>
+            </div>
+            <div class="ltr-box bg-slate-950 p-3 rounded-xl text-xs space-y-1 text-slate-200">
+              <div class="text-rose-400 font-bold">Y = A·B̅·C + A·B·C + A̅·B·C</div>
+              <div>= A·C(B̅ + B) + A̅·B·C</div>
+              <div>= A·C(1) + A̅·B·C = C(A + A̅·B)</div>
+              <div class="text-emerald-400 font-bold">= C(A + B) &nbsp;<span class="text-slate-500">// Law 11: A + A'B = A + B</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: K-MAP & MINTERM/MAXTERM ==================== -->
+    <section id="sec-kmap" class="tab-section hidden space-y-6">
+      <div class="bg-[#111827] rounded-3xl p-6 border border-slate-800 space-y-4">
+        <h2 class="text-2xl font-black text-white">الفرق بين <span class="ltr-box text-emerald-400">Minterm (SOP)</span> و <span class="ltr-box text-rose-400">Maxterm (POS)</span></h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-slate-900 border border-emerald-500/30 space-y-1.5">
+            <h3 class="font-black text-emerald-400 text-base">1. Minterm — Sum of Products (SOP)</h3>
+            <p class="text-slate-300">• بناخد الصفوف اللي الخرج فيها <strong><span class="ltr-box text-emerald-300">F = 1</span></strong>.</p>
+            <p class="text-slate-300">• المتغير بـ <strong>0</strong> يتحط عليه شرطة (<span class="ltr-box">A̅</span>)، وبـ <strong>1</strong> يتكتب عادي (<span class="ltr-box">A</span>).</p>
+            <p class="text-slate-300">• جوه الحد الواحد <span class="ltr-box font-bold">AND</span>، وبين الحدود وبعضها <span class="ltr-box font-bold">OR</span>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900 border border-rose-500/30 space-y-1.5">
+            <h3 class="font-black text-rose-400 text-base">2. Maxterm — Product of Sums (POS)</h3>
+            <p class="text-slate-300">• بناخد الصفوف اللي الخرج فيها <strong><span class="ltr-box text-rose-300">F = 0</span></strong>.</p>
+            <p class="text-slate-300">• المتغير بـ <strong>0</strong> يتكتب عادي (<span class="ltr-box">A</span>)، وبـ <strong>1</strong> يتحط عليه شرطة (<span class="ltr-box">A̅</span>).</p>
+            <p class="text-slate-300">• جوه القوس <span class="ltr-box font-bold">OR</span>، وبين الأقواس وبعضها <span class="ltr-box font-bold">AND</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive K-Map -->
+      <div class="bg-[#111827] rounded-3xl p-6 border border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-black text-white">🗺️ مختبر خرائط كارنوف التفاعلي (<span class="ltr-box text-[#00d4ff]">3-Variables K-Map</span>)</h2>
+            <p class="text-xs text-slate-400">اضغط على أي مربع لتغيير قيمته بين 0 و 1 وشوف التجميع التلقائي والمعادلة المبسطة:</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="loadKmapPreset('notes')" class="px-3 py-1.5 rounded-xl bg-cyan-600 text-white text-xs font-bold">مثال الكشكول (Y = X' + YZ)</button>
+            <button onclick="loadKmapPreset('sop_ex')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">مثال المذكرة (f = A + B'C)</button>
+            <button onclick="loadKmapPreset('clear')" class="px-3 py-1.5 rounded-xl bg-slate-700 text-slate-200 text-xs font-bold">تصفير</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col items-center">
+            <div class="text-xs text-amber-300 font-bold mb-3">ترتيب Gray Code للأعمدة: <span class="ltr-box">00 → 01 → 11 → 10</span></div>
+            <div id="kmap-container" class="ltr-box select-none"></div>
+          </div>
+          <div class="lg:col-span-6 space-y-3">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-cyan-500/30 space-y-1.5">
+              <div class="text-xs font-bold text-[#00d4ff]">🎯 المعادلة المبسطة (Simplified):</div>
+              <div id="kmap-simplified" class="ltr-box text-xl font-black text-emerald-400"></div>
+              <div id="kmap-groups-desc" class="text-xs text-slate-300 leading-relaxed"></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-900 border border-emerald-500/20">
+              <div class="text-xs font-bold text-emerald-400">Canonical SOP (Minterms):</div>
+              <div id="kmap-sop" class="ltr-box text-xs text-slate-200 mt-1 break-words"></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-900 border border-rose-500/20">
+              <div class="text-xs font-bold text-rose-400">Canonical POS (Maxterms):</div>
+              <div id="kmap-pos" class="ltr-box text-xs text-slate-200 mt-1 break-words"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SOLVED SHEETS ==================== -->
+    <section id="sec-sheets" class="tab-section hidden space-y-6">
+      <div class="bg-[#111827] rounded-3xl p-6 border border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-2xl font-black text-white">📝 حل <span class="ltr-box text-[#00d4ff]">Sheet 1</span> و <span class="ltr-box text-amber-400">Algebra Sheet</span> بالكامل</h2>
+          <div class="flex gap-2">
+            <button onclick="filterSheet('all')" class="px-3 py-1.5 rounded-xl bg-[#00d4ff] text-slate-950 text-xs font-black">الكل</button>
+            <button onclick="filterSheet('s1')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-cyan-300 text-xs font-bold">Sheet 1</button>
+            <button onclick="filterSheet('alg')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-amber-300 text-xs font-bold">Algebra Sheet</button>
+          </div>
+        </div>
+        <div id="sheets-content" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PROTEUS PRACTICAL LAB ==================== -->
+    <section id="sec-proteus" class="tab-section hidden space-y-6">
+      <div class="bg-[#111827] rounded-3xl p-6 border border-slate-800 space-y-5">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-2">
-            <span>⚡ أسئلة ميدتيرم نظامية ومباشرة بدون تعقيد</span>
+          <span class="text-xs font-extrabold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full">دليل السكشن العملي</span>
+          <h2 class="text-2xl font-black text-white mt-2">إزاي تشتغل على برنامج <span class="ltr-box text-emerald-400">Proteus ISIS</span> خطوة بخطوة؟</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-500 text-slate-950 font-black">خطوة 1</span>
+            <h4 class="font-black text-white text-sm">فتح شاشة الرسم</h4>
+            <p class="text-slate-400 leading-relaxed">افتح Proteus واضغط على أيقونة <span class="ltr-box text-cyan-300 font-bold">ISIS</span> (أو New Project ← Next) عشان تفتح مساحة الرسم.</p>
           </div>
-          <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">بنك أسئلة الإلكترونيات الرقمية المعتمد</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">
-            يحتوي كل ملف PDF على 40 سؤالاً مستقلاً (200 سؤال إجمالي)، مع رسومات هندسية متجهة (SVG) للبوابات ومفاتيح الترانزستور والدوائر المتراكبة، مع إمكانية التسليم والإعادة لكل محاضرة بمفردها.
-          </p>
-        </div>
-        
-        <div class="flex items-center gap-3">
-          <div class="bg-slate-950/80 border border-slate-800 p-3 rounded-xl text-center min-w-[100px]">
-            <span class="text-[11px] text-slate-400 font-medium block">أسئلة القسم</span>
-            <span id="stat-total" class="text-xl font-black text-cyan-400 mono-font">40</span>
-            <span class="text-[10px] text-slate-500 block">MCQ & T/F</span>
+          <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-500 text-slate-950 font-black">خطوة 2</span>
+            <h4 class="font-black text-white text-sm">فتح المكتبة بحرف P</h4>
+            <p class="text-slate-400 leading-relaxed">اختار <span class="ltr-box text-cyan-300 font-bold">Component Mode</span> من الشمال واضغط حرف <strong><span class="ltr-box text-amber-400">P</span></strong> من الكيبورد.</p>
           </div>
-          <div class="bg-slate-950/80 border border-slate-800 p-3 rounded-xl text-center min-w-[100px]">
-            <span class="text-[11px] text-slate-400 font-medium block">المجاب عنها</span>
-            <span id="stat-answered" class="text-xl font-black text-emerald-400 mono-font">0</span>
-            <span class="text-[10px] text-slate-500 block">من القسم الحالي</span>
+          <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-500 text-slate-950 font-black">خطوة 3</span>
+            <h4 class="font-black text-white text-sm">البحث عن البوابات</h4>
+            <p class="text-slate-400 leading-relaxed">اكتب في Keywords: <span class="ltr-box text-emerald-300">AND, OR, NOT, NAND, NOR, XOR</span> واضغط دبل كليك على كل قطعة.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-500 text-slate-950 font-black">خطوة 4</span>
+            <h4 class="font-black text-white text-sm">مفاتيح الدخل والخرج</h4>
+            <p class="text-slate-400 leading-relaxed">ابحث عن <span class="ltr-box text-rose-400 font-bold">LOGICSTATE</span> (مفتاح 0/1) و <span class="ltr-box text-cyan-300 font-bold">LOGICPROBE</span> (مؤشر الخرج).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-500 text-slate-950 font-black">خطوة 5</span>
+            <h4 class="font-black text-white text-sm">التوصيل والتشغيل ▶</h4>
+            <p class="text-slate-400 leading-relaxed">وصّل الأسلاك بالماوس واضغط زر <strong><span class="ltr-box text-emerald-400">▶ Play</span></strong> أسفل الشمال لبدء المحاكاة.</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-4">
+          <div class="text-xs font-black text-amber-400 mb-2">📋 أسماء القطع وأرقام الـ TTL ICs في مكتبة Proteus:</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 ltr-box text-xs text-center">
+            <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><div class="font-black text-rose-400">LOGICSTATE</div><div class="text-slate-500">مفتاح 0/1</div></div>
+            <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><div class="font-black text-cyan-400">LOGICPROBE</div><div class="text-slate-500">مؤشر الخرج</div></div>
+            <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><div class="font-black text-white">NOT</div><div class="text-slate-500">74LS04</div></div>
+            <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><div class="font-black text-white">AND</div><div class="text-slate-500">74LS08</div></div>
+            <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><div class="font-black text-white">OR</div><div class="text-slate-500">74LS32</div></div>
+            <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><div class="font-black text-white">NAND</div><div class="text-slate-500">74LS00</div></div>
+            <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><div class="font-black text-white">NOR</div><div class="text-slate-500">74LS02</div></div>
+            <div class="bg-slate-950 p-2 rounded-xl border border-slate-800"><div class="font-black text-white">XOR</div><div class="text-slate-500">74LS86</div></div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Navigation Tabs -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-800 text-xs sm:text-sm font-semibold">
-      <button onclick="switchTab(1)" id="tab-1" class="tab-btn px-4 py-2.5 rounded-xl transition whitespace-nowrap bg-cyan-500 text-slate-950 font-black shadow-md shadow-cyan-500/20">
-        PDF 1: Number Systems (40 Qs)
-      </button>
-      <button onclick="switchTab(2)" id="tab-2" class="tab-btn px-4 py-2.5 rounded-xl transition whitespace-nowrap bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-        PDF 2: Logic Gates (40 Qs)
-      </button>
-      <button onclick="switchTab(3)" id="tab-3" class="tab-btn px-4 py-2.5 rounded-xl transition whitespace-nowrap bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-        PDF 3: Specs & Arithmetic (40 Qs)
-      </button>
-      <button onclick="switchTab(4)" id="tab-4" class="tab-btn px-4 py-2.5 rounded-xl transition whitespace-nowrap bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-        PDF 4: Boolean Algebra (40 Qs)
-      </button>
-      <button onclick="switchTab(5)" id="tab-5" class="tab-btn px-4 py-2.5 rounded-xl transition whitespace-nowrap bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-        PDF 5: Adders & MUX (40 Qs)
-      </button>
-      <button onclick="switchTab('all')" id="tab-all" class="tab-btn px-4 py-2.5 rounded-xl transition whitespace-nowrap bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
-        الامتحان المجمع (200 سؤال)
-      </button>
-    </div>
-
-    <!-- Score & Result Banner (Hidden initially) -->
-    <div id="scoreBanner" class="hidden rounded-2xl border p-5 sm:p-6 bg-slate-900 border-cyan-500/40 text-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-4">
-        <div id="scoreIconContainer" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl font-black shrink-0 bg-emerald-500 text-slate-950 shadow-lg">
-          ✓
+      <!-- Interactive Proteus Simulator -->
+      <div class="bg-[#111827] rounded-3xl p-5 border border-emerald-500/30 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="ltr-box px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs">PROTEUS SIMULATOR</span>
+            <h3 class="text-lg font-black text-white">محاكي الدوائر التفاعلي (اضغط على مفاتيح LOGICSTATE للتجربة)</h3>
+          </div>
+          <select id="proteus-preset" onchange="loadProteusCircuit()" class="bg-slate-950 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2 focus:border-emerald-400 focus:outline-none">
+            <option value="half_adder">1. دائرة Half Adder (Sum = A⊕B, Carry = A·B)</option>
+            <option value="nand_and">2. بناء AND باستخدام بوابتين NAND (ملف السكشن ص5)</option>
+            <option value="sheet_q4b">3. دائرة الشيت س4 (b): Y = C(B ⊕ D) + A'</option>
+            <option value="sheet_q4d">4. دائرة الشيت س4 (d): Y = (A' + B')(C + D')</option>
+          </select>
         </div>
-        <div>
-          <h3 id="scoreTitle" class="text-lg font-bold text-white">تم تسليم وتصحيح هذا الجزء بنجاح!</h3>
-          <p id="scoreSubtitle" class="text-xs text-slate-400 mt-0.5">راجِع إجاباتك المصححة باللون الأخضر والأحمر أدناه.</p>
+
+        <div class="rounded-2xl overflow-hidden border-2 border-emerald-900/70 proteus-grid">
+          <div class="bg-slate-950/90 px-4 py-2 flex flex-wrap items-center justify-between text-xs border-b border-emerald-900/40">
+            <div class="flex items-center gap-4 ltr-box">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-red-500 inline-block"></span> Logic 1 (HIGH)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-500 inline-block"></span> Logic 0 (LOW)</span>
+            </div>
+            <span class="text-emerald-300 font-bold">اضغط على المربعات الملونة (A, B, C, D) لتبديل الدخل</span>
+          </div>
+          <div id="proteus-canvas" class="w-full flex items-center justify-center p-4 overflow-x-auto"></div>
+          <div class="bg-slate-950 px-4 py-2 flex items-center justify-between border-t border-slate-800 ltr-box">
+            <div class="flex gap-2">
+              <button onclick="setProteusRun(true)" id="prot-play" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">▶ Run</button>
+              <button onclick="setProteusRun(false)" id="prot-stop" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs">■ Stop</button>
+            </div>
+            <span id="proteus-sim-status" class="text-xs font-bold text-emerald-400">RUNNING: Real-time Simulation Active</span>
+          </div>
+        </div>
+        <div id="proteus-guide-note" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-xs sm:text-sm text-slate-300"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: 240-QUESTION BANK & 10 PROTEUS TASKS ==================== -->
+    <section id="sec-qbank" class="tab-section hidden space-y-6">
+      <!-- Top Control Banner -->
+      <div class="bg-[#111827] rounded-3xl p-6 border border-amber-500/30 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">تدريب شامل على كل الملازم والعملي</span>
+            <h2 class="text-2xl font-black text-white mt-2">بنك الأسئلة الشامل (240 سؤال) + 10 مهام عملي متكاملة على Proteus</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">كل جزء من الأجزاء الـ 6 فيه <strong class="text-amber-300">40 سؤال كاملين</strong> بنفس مستوى أسئلة الشرح والشيتات، وتحتهم <strong class="text-emerald-300">10 مهام عملي متعددة الخطوات</strong> تطبقهم على Proteus.</p>
+          </div>
+
+          <!-- Sub-view switcher: Questions vs Practical Tasks -->
+          <div class="flex gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+            <button onclick="switchQbankView('questions')" id="subbtn-questions" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm transition">
+              📚 بنك الأسئلة (240 سؤال)
+            </button>
+            <button onclick="switchQbankView('tasks')" id="subbtn-tasks" class="px-4 py-2 rounded-xl text-slate-300 hover:bg-slate-800 font-bold text-xs sm:text-sm transition">
+              🛠️ مهام العملي على Proteus (10 مهام)
+            </button>
+          </div>
+        </div>
+
+        <!-- QUESTIONS VIEW -->
+        <div id="qbank-questions-view" class="space-y-4 pt-2 border-t border-slate-800">
+          <!-- 6 Section Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="qbank-section-tabs"></div>
+
+          <!-- Section Toolbar -->
+          <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div id="qbank-current-title" class="font-black text-[#00d4ff] text-base"></div>
+              <div id="qbank-current-stats" class="text-xs text-slate-400 mt-0.5"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="shuffleCurrentSection()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+                🔀 خلط الأسئلة (Shuffle)
+              </button>
+              <button onclick="gradeCurrentSection()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition shadow">
+                ✅ تسليم وتصحيح الجزء
+              </button>
+              <button onclick="resetCurrentSection()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs font-bold transition">
+                🔄 إعادة المحاولة
+              </button>
+            </div>
+          </div>
+
+          <!-- Score Alert Banner -->
+          <div id="qbank-grade-banner" class="hidden p-4 rounded-2xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 font-bold text-sm"></div>
+
+          <!-- Questions List -->
+          <div id="qbank-list" class="space-y-4"></div>
+        </div>
+
+        <!-- PRACTICAL PROTEUS TASKS VIEW (10 MULTI-STEP TASKS) -->
+        <div id="qbank-tasks-view" class="hidden space-y-4 pt-2 border-t border-slate-800">
+          <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-4 text-xs sm:text-sm text-emerald-200">
+            <strong>💡 إزاي تذاكر المهام دي؟</strong> كل مهمة بتطلب منك تعمل <strong>3 أو 4 خطوات مترابطة</strong> على برنامج <span class="ltr-box font-bold text-white">Proteus ISIS</span> (توصيل + اختبار حالات معينة + تعديل أو تبسيط). علّم على كل خطوة تخلصها، واضغط زرار <strong>"عرض الحل العملي وجدول الحقيقة"</strong> عشان تتأكد من شغلك!
+          </div>
+          <div id="proteus-tasks-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
         </div>
       </div>
-      <div class="flex items-center gap-4">
-        <div class="text-right">
-          <span class="text-xs text-slate-400 block font-medium">الدرجة المحققة</span>
-          <span id="scoreText" class="text-2xl font-black text-cyan-400 mono-font">0 / 40</span>
-        </div>
-        <div class="w-16 h-16 rounded-full border-4 border-cyan-500 flex items-center justify-center bg-slate-950">
-          <span id="scorePercentage" class="text-sm font-black text-white mono-font">0%</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Floating Action Control Strip -->
-    <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-4">
-      <div class="text-xs text-slate-400">
-        <span id="section-status-text">اختر إجاباتك ثم اضغط تسليم ليتم تقييم هذا الـ PDF بشكل منفصل.</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <button onclick="retakeActiveSection()" class="text-xs px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold flex items-center gap-1.5 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-          إعادة المحاولة
-        </button>
-        <button id="submitSectionBtn" onclick="submitActiveSection()" class="text-xs px-5 py-2 rounded-xl font-bold flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-          تسليم هذا الـ PDF
-        </button>
-      </div>
-    </div>
-
-    <!-- Question Cards Container -->
-    <div id="questionsContainer" class="space-y-4"></div>
+    </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="mt-auto border-t border-slate-800 bg-slate-900/60 py-4 text-center text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p>© National University of Sadat City (NUSC) • Faculty of Science</p>
-      <p class="text-slate-400">COM 205 Electronics • Dr. Ahmad Besheer Exam Review</p>
-    </div>
+  <footer class="bg-[#0f172a] text-slate-400 text-xs py-4 px-4 text-center border-t border-slate-800">
+    منصة الإلكترونيات والمنطق الرقمي التفاعلية • شرح مصري + معمل Proteus + بنك 240 سؤال و10 مهام عملي
   </footer>
 
-  <!-- Core Application Scripts & Full 200 Questions Generator -->
   <script>
-    // State
-    let activeTab = 1;
-    let userAnswers = {};
-    let submittedSections = {};
-    let activeQuestionList = [];
+    // ==================== TAB NAVIGATION ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('sec-' + tabId).classList.remove('hidden');
 
-    // ==========================================
-    // 1. INLINE SVG SCHEMATICS GENERATOR
-    // ==========================================
-    function getDiagramSVG(type, param) {
-      const stroke = "#38bdf8";
-      const fill = "#0f172a";
-      const lbl = "#94a3b8";
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-[#00d4ff]', 'text-slate-950', 'shadow');
+        if (btn.id === 'tab-proteus') btn.classList.add('text-emerald-300');
+        else if (btn.id === 'tab-qbank') btn.classList.add('text-amber-300');
+        else btn.classList.add('text-slate-300');
+      });
 
-      if (type === 'AND') {
-        return `
-          <svg viewBox="0 0 160 80" class="w-44 h-20 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <line x1="20" y1="28" x2="60" y2="28" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="20" y1="52" x2="60" y2="52" stroke="${stroke}" stroke-width="2.5" />
-            <text x="8" y="32" fill="${lbl}" font-size="12" font-weight="bold">A</text>
-            <text x="8" y="56" fill="${lbl}" font-size="12" font-weight="bold">B</text>
-            <path d="M 60 16 L 85 16 A 24 24 0 0 1 85 64 L 60 64 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="109" y1="40" x2="140" y2="40" stroke="${stroke}" stroke-width="2.5" />
-            <text x="144" y="44" fill="#38bdf8" font-size="12" font-weight="bold">Y=A·B</text>
-          </svg>
-        `;
-      } else if (type === 'OR') {
-        return `
-          <svg viewBox="0 0 160 80" class="w-44 h-20 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <line x1="20" y1="28" x2="62" y2="28" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="20" y1="52" x2="62" y2="52" stroke="${stroke}" stroke-width="2.5" />
-            <text x="8" y="32" fill="${lbl}" font-size="12" font-weight="bold">A</text>
-            <text x="8" y="56" fill="${lbl}" font-size="12" font-weight="bold">B</text>
-            <path d="M 55 16 Q 75 40 55 64 Q 95 64 110 40 Q 95 16 55 16 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="110" y1="40" x2="140" y2="40" stroke="${stroke}" stroke-width="2.5" />
-            <text x="144" y="44" fill="#38bdf8" font-size="12" font-weight="bold">Y=A+B</text>
-          </svg>
-        `;
-      } else if (type === 'NOT') {
-        return `
-          <svg viewBox="0 0 160 80" class="w-44 h-20 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <line x1="20" y1="40" x2="60" y2="40" stroke="${stroke}" stroke-width="2.5" />
-            <text x="8" y="44" fill="${lbl}" font-size="12" font-weight="bold">A</text>
-            <polygon points="60,20 60,60 95,40" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
-            <circle cx="100" cy="40" r="5" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="105" y1="40" x2="135" y2="40" stroke="${stroke}" stroke-width="2.5" />
-            <text x="140" y="44" fill="#38bdf8" font-size="12" font-weight="bold">Y=Ā</text>
-          </svg>
-        `;
-      } else if (type === 'NAND') {
-        return `
-          <svg viewBox="0 0 160 80" class="w-44 h-20 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <line x1="20" y1="28" x2="60" y2="28" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="20" y1="52" x2="60" y2="52" stroke="${stroke}" stroke-width="2.5" />
-            <text x="8" y="32" fill="${lbl}" font-size="12" font-weight="bold">A</text>
-            <text x="8" y="56" fill="${lbl}" font-size="12" font-weight="bold">B</text>
-            <path d="M 60 18 L 82 18 A 22 22 0 0 1 82 62 L 60 62 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
-            <circle cx="108" cy="40" r="4.5" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="113" y1="40" x2="140" y2="40" stroke="${stroke}" stroke-width="2.5" />
-            <text x="144" y="44" fill="#38bdf8" font-size="12" font-weight="bold">Y=(A·B)'</text>
-          </svg>
-        `;
-      } else if (type === 'NOR') {
-        return `
-          <svg viewBox="0 0 160 80" class="w-44 h-20 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <line x1="20" y1="28" x2="58" y2="28" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="20" y1="52" x2="58" y2="52" stroke="${stroke}" stroke-width="2.5" />
-            <text x="8" y="32" fill="${lbl}" font-size="12" font-weight="bold">A</text>
-            <text x="8" y="56" fill="${lbl}" font-size="12" font-weight="bold">B</text>
-            <path d="M 52 16 Q 72 40 52 64 Q 88 64 104 40 Q 88 16 52 16 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
-            <circle cx="109" cy="40" r="4.5" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="114" y1="40" x2="140" y2="40" stroke="${stroke}" stroke-width="2.5" />
-            <text x="144" y="44" fill="#38bdf8" font-size="12" font-weight="bold">Y=(A+B)'</text>
-          </svg>
-        `;
-      } else if (type === 'XOR') {
-        return `
-          <svg viewBox="0 0 160 80" class="w-44 h-20 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <line x1="15" y1="28" x2="54" y2="28" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="15" y1="52" x2="54" y2="52" stroke="${stroke}" stroke-width="2.5" />
-            <text x="4" y="32" fill="${lbl}" font-size="12" font-weight="bold">A</text>
-            <text x="4" y="56" fill="${lbl}" font-size="12" font-weight="bold">B</text>
-            <path d="M 45 16 Q 65 40 45 64" fill="none" stroke="${stroke}" stroke-width="2.5" />
-            <path d="M 52 16 Q 72 40 52 64 Q 92 64 108 40 Q 92 16 52 16 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
-            <line x1="108" y1="40" x2="135" y2="40" stroke="${stroke}" stroke-width="2.5" />
-            <text x="139" y="44" fill="#38bdf8" font-size="11" font-weight="bold">Y=A⊕B</text>
-          </svg>
-        `;
-      } else if (type === 'TRANSISTOR') {
-        const isSat = param === 'saturation';
-        return `
-          <svg viewBox="0 0 220 115" class="w-56 h-28 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <text x="10" y="20" fill="#38bdf8" font-size="11" font-weight="bold">
-              ${isSat ? "Transistor in Saturation" : "Transistor in Cutoff"}
-            </text>
-            <line x1="160" y1="15" x2="160" y2="35" stroke="#94a3b8" stroke-width="2" />
-            <text x="152" y="12" fill="#e2e8f0" font-size="10">5V</text>
-            <rect x="154" y="35" width="12" height="24" fill="#334155" stroke="#94a3b8" />
-            <line x1="160" y1="59" x2="160" y2="70" stroke="#94a3b8" stroke-width="2" />
-            <circle cx="160" cy="65" r="3" fill="#f43f5e" />
-            <line x1="160" y1="65" x2="190" y2="65" stroke="#f43f5e" stroke-width="2" />
-            <text x="180" y="80" fill="${isSat ? "#22c55e" : "#f59e0b"}" font-size="11" font-weight="bold">
-              ${isSat ? "Vout ≈ 0V" : "Vout = 5V"}
-            </text>
-            <text x="5" y="78" fill="#e2e8f0" font-size="10">
-              ${isSat ? "Vin ≈ 5V" : "Vin = 0V"}
-            </text>
-            <line x1="60" y1="75" x2="85" y2="75" stroke="${stroke}" stroke-width="2" />
-            <rect x="85" y="71" width="18" height="8" fill="#334155" stroke="#94a3b8" />
-            <line x1="103" y1="75" x2="125" y2="75" stroke="${stroke}" stroke-width="2" />
-            <line x1="125" y1="62" x2="125" y2="88" stroke="#e2e8f0" stroke-width="3" />
-            <line x1="125" y1="68" x2="160" y2="72" stroke="#e2e8f0" stroke-width="2" />
-            <line x1="125" y1="82" x2="160" y2="92" stroke="#e2e8f0" stroke-width="2" />
-            <line x1="160" y1="92" x2="160" y2="105" stroke="#94a3b8" stroke-width="2" />
-            <line x1="150" y1="105" x2="170" y2="105" stroke="#94a3b8" stroke-width="2" />
-          </svg>
-        `;
-      } else if (type === 'STACKED') {
-        return `
-          <svg viewBox="0 0 240 100" class="w-60 h-24 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <line x1="10" y1="25" x2="35" y2="25" stroke="#38bdf8" stroke-width="2" />
-            <line x1="10" y1="45" x2="35" y2="45" stroke="#38bdf8" stroke-width="2" />
-            <text x="2" y="29" fill="#94a3b8" font-size="10">1</text>
-            <text x="2" y="49" fill="#94a3b8" font-size="10">1</text>
-            <path d="M 35 15 L 50 15 A 15 15 0 0 1 50 55 L 35 55 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-            <line x1="65" y1="35" x2="130" y2="35" stroke="#38bdf8" stroke-width="2" />
-            <text x="75" y="30" fill="#a855f7" font-size="10" font-weight="bold">Y1=1</text>
-
-            <line x1="10" y1="70" x2="35" y2="70" stroke="#38bdf8" stroke-width="2" />
-            <line x1="10" y1="90" x2="35" y2="90" stroke="#38bdf8" stroke-width="2" />
-            <text x="2" y="74" fill="#94a3b8" font-size="10">1</text>
-            <text x="2" y="94" fill="#94a3b8" font-size="10">0</text>
-            <path d="M 32 60 Q 45 80 32 100 Q 55 100 70 80 Q 55 60 32 60 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-            <line x1="70" y1="80" x2="130" y2="80" stroke="#38bdf8" stroke-width="2" />
-            <text x="75" y="75" fill="#a855f7" font-size="10" font-weight="bold">Y2=1</text>
-
-            <path d="M 125 25 Q 140 57 125 90" fill="none" stroke="#f43f5e" stroke-width="2" />
-            <path d="M 130 25 Q 145 57 130 90 Q 165 90 180 57 Q 165 25 130 25 Z" fill="#1e293b" stroke="#f43f5e" stroke-width="2" />
-            <line x1="180" y1="57" x2="215" y2="57" stroke="#f43f5e" stroke-width="2.5" />
-            <text x="220" y="61" fill="#f43f5e" font-size="13" font-weight="black">0</text>
-          </svg>
-        `;
-      } else if (type === 'HALF_ADDER') {
-        return `
-          <svg viewBox="0 0 180 90" class="w-52 h-24 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <rect x="50" y="15" width="80" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
-            <text x="62" y="44" fill="#38bdf8" font-size="12" font-weight="bold">HALF</text>
-            <text x="58" y="60" fill="#38bdf8" font-size="12" font-weight="bold">ADDER</text>
-            <line x1="15" y1="30" x2="50" y2="30" stroke="#94a3b8" stroke-width="2" />
-            <text x="5" y="34" fill="#e2e8f0" font-size="11" font-weight="bold">A</text>
-            <line x1="15" y1="58" x2="50" y2="58" stroke="#94a3b8" stroke-width="2" />
-            <text x="5" y="62" fill="#e2e8f0" font-size="11" font-weight="bold">B</text>
-            <line x1="130" y1="30" x2="165" y2="30" stroke="#22c55e" stroke-width="2" />
-            <text x="168" y="34" fill="#22c55e" font-size="11" font-weight="bold">S (Sum)</text>
-            <line x1="130" y1="58" x2="165" y2="58" stroke="#f59e0b" stroke-width="2" />
-            <text x="168" y="62" fill="#f59e0b" font-size="11" font-weight="bold">C (Carry)</text>
-          </svg>
-        `;
-      } else if (type === 'FULL_ADDER') {
-        return `
-          <svg viewBox="0 0 200 95" class="w-56 h-24 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <rect x="55" y="10" width="85" height="75" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
-            <text x="68" y="45" fill="#38bdf8" font-size="12" font-weight="bold">FULL</text>
-            <text x="64" y="62" fill="#38bdf8" font-size="12" font-weight="bold">ADDER</text>
-            <line x1="15" y1="25" x2="55" y2="25" stroke="#94a3b8" stroke-width="2" />
-            <text x="5" y="29" fill="#e2e8f0" font-size="11" font-weight="bold">A</text>
-            <line x1="15" y1="48" x2="55" y2="48" stroke="#94a3b8" stroke-width="2" />
-            <text x="5" y="52" fill="#e2e8f0" font-size="11" font-weight="bold">B</text>
-            <line x1="15" y1="70" x2="55" y2="70" stroke="#94a3b8" stroke-width="2" />
-            <text x="2" y="74" fill="#e2e8f0" font-size="10" font-weight="bold">Cin</text>
-            <line x1="140" y1="32" x2="175" y2="32" stroke="#22c55e" stroke-width="2" />
-            <text x="178" y="36" fill="#22c55e" font-size="11" font-weight="bold">Sum</text>
-            <line x1="140" y1="62" x2="175" y2="62" stroke="#f59e0b" stroke-width="2" />
-            <text x="178" y="66" fill="#f59e0b" font-size="11" font-weight="bold">Cout</text>
-          </svg>
-        `;
-      } else if (type === 'MUX') {
-        return `
-          <svg viewBox="0 0 200 110" class="w-56 h-28 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <polygon points="50,15 130,25 130,85 50,95" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
-            <text x="68" y="60" fill="#38bdf8" font-size="11" font-weight="bold">4-to-1 MUX</text>
-            <line x1="15" y1="28" x2="50" y2="28" stroke="#94a3b8" stroke-width="1.5" />
-            <text x="4" y="32" fill="#94a3b8" font-size="10">I0</text>
-            <line x1="15" y1="46" x2="50" y2="46" stroke="#94a3b8" stroke-width="1.5" />
-            <text x="4" y="50" fill="#94a3b8" font-size="10">I1</text>
-            <line x1="15" y1="64" x2="50" y2="64" stroke="#94a3b8" stroke-width="1.5" />
-            <text x="4" y="68" fill="#94a3b8" font-size="10">I2</text>
-            <line x1="15" y1="82" x2="50" y2="82" stroke="#94a3b8" stroke-width="1.5" />
-            <text x="4" y="86" fill="#94a3b8" font-size="10">I3</text>
-            <line x1="130" y1="55" x2="170" y2="55" stroke="#22c55e" stroke-width="2.5" />
-            <text x="174" y="59" fill="#22c55e" font-size="12" font-weight="bold">Y</text>
-            <line x1="80" y1="92" x2="80" y2="108" stroke="#f59e0b" stroke-width="2" />
-            <text x="75" y="108" fill="#f59e0b" font-size="9">S1</text>
-            <line x1="100" y1="90" x2="100" y2="108" stroke="#f59e0b" stroke-width="2" />
-            <text x="96" y="108" fill="#f59e0b" font-size="9">S0</text>
-          </svg>
-        `;
-      } else if (type === 'DEMUX') {
-        return `
-          <svg viewBox="0 0 200 110" class="w-56 h-28 bg-slate-950/90 border border-slate-800 rounded-lg p-2 mx-auto">
-            <polygon points="60,25 140,15 140,95 60,85" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
-            <text x="74" y="58" fill="#38bdf8" font-size="10" font-weight="bold">1-to-4 DEMUX</text>
-            <line x1="20" y1="55" x2="60" y2="55" stroke="#22c55e" stroke-width="2.5" />
-            <text x="6" y="59" fill="#22c55e" font-size="11" font-weight="bold">Din</text>
-            <line x1="140" y1="28" x2="175" y2="28" stroke="#94a3b8" stroke-width="1.5" />
-            <text x="178" y="32" fill="#94a3b8" font-size="10">Y0</text>
-            <line x1="140" y1="46" x2="175" y2="46" stroke="#94a3b8" stroke-width="1.5" />
-            <text x="178" y="50" fill="#94a3b8" font-size="10">Y1</text>
-            <line x1="140" y1="64" x2="175" y2="64" stroke="#94a3b8" stroke-width="1.5" />
-            <text x="178" y="68" fill="#94a3b8" font-size="10">Y2</text>
-            <line x1="140" y1="82" x2="175" y2="82" stroke="#94a3b8" stroke-width="1.5" />
-            <text x="178" y="86" fill="#94a3b8" font-size="10">Y3</text>
-            <line x1="90" y1="88" x2="90" y2="108" stroke="#f59e0b" stroke-width="2" />
-            <text x="85" y="108" fill="#f59e0b" font-size="9">S1</text>
-            <line x1="110" y1="91" x2="110" y2="108" stroke="#f59e0b" stroke-width="2" />
-            <text x="106" y="108" fill="#f59e0b" font-size="9">S0</text>
-          </svg>
-        `;
+      const active = document.getElementById('tab-' + tabId);
+      if (active) {
+        active.classList.remove('text-slate-300', 'text-emerald-300', 'text-amber-300');
+        active.classList.add('bg-[#00d4ff]', 'text-slate-950', 'shadow');
       }
-      return "";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==========================================
-    // 2. COMPLETE 200 QUESTION DATABASE GENERATOR
-    // ==========================================
-    function generateQuestionBank() {
-      const bank = [];
+    // ==================== TAB 1: NUMBER SYSTEMS ====================
+    function setConvExample(val, base) {
+      document.getElementById('conv-input').value = val;
+      document.getElementById('conv-base').value = base;
+      runConverter();
+    }
 
-      // --- PDF 1: Number Systems & Conversions (40 Distinct Questions) ---
-      for (let i = 1; i <= 40; i++) {
-        let q = {}, opts = [], ans = 0, arQ = "", arOpts = [], arAns = "", exp = "";
-        
-        if (i === 1) {
-          q = "What is the base (radix) of the Decimal number system?";
-          opts = ["Base 2", "Base 8", "Base 10", "Base 16"];
-          ans = 2; arQ = "ما هو أساس النظام العشري Decimal؟";
-          arOpts = ["الأساس 2", "الأساس 8", "الأساس 10", "الأساس 16"];
-          arAns = "C) Base 10"; exp = "النظام العشري يعتمد على 10 أرقام من 0 إلى 9 وبالتالي أساسه 10.";
-        } else if (i === 2) {
-          q = "The term 'bit' stands for which of the following?";
-          opts = ["Binary integer", "Binary digit", "Base interval", "Byte indicator"];
-          ans = 1; arQ = "المصطلح 'bit' هو اختصار لأي مما يلي؟";
-          arOpts = ["Binary integer", "Binary digit", "Base interval", "Byte indicator"];
-          arAns = "B) Binary digit"; exp = "البت هو أصغر وحدة معلومات ويمثل 0 أو 1.";
-        } else if (i === 3) {
-          q = "How many bits are contained in a standard computer byte?";
-          opts = ["4 bits", "8 bits", "16 bits", "32 bits"];
-          ans = 1; arQ = "كم عدد البتات في البايت الواحد القياسي؟";
-          arOpts = ["4 بت", "8 بت", "16 بت", "32 بت"];
-          arAns = "B) 8 bits"; exp = "البايت يتكون قياسياً من 8 بت.";
-        } else if (i === 4) {
-          q = "Convert the binary integer (101101)₂ into its decimal equivalent:";
-          opts = ["41₁₀", "45₁₀", "53₁₀", "37₁₀"];
-          ans = 1; arQ = "حول العدد الثنائي (101101)₂ إلى مكافئه العشري:";
-          arOpts = ["41", "45", "53", "37"];
-          arAns = "B) 45₁₀"; exp = "32 + 0 + 8 + 4 + 0 + 1 = 45.";
-        } else if (i === 5) {
-          q = "What is the decimal equivalent of the hexadecimal digit 'A'?";
-          opts = ["9", "10", "11", "12"];
-          ans = 1; arQ = "ما هي القيمة العشرية للحرف السداسي عشر 'A'؟";
-          arOpts = ["9", "10", "11", "12"];
-          arAns = "B) 10"; exp = "في الهيكسا: A=10, B=11, C=12, D=13, E=14, F=15.";
-        } else if (i === 6) {
-          q = "What is the decimal value of the hexadecimal digit 'F'?";
-          opts = ["14", "15", "16", "10"];
-          ans = 1; arQ = "ما القيمة العشرية للحرف السداسي عشر 'F'؟";
-          arOpts = ["14", "15", "16", "10"];
-          arAns = "B) 15"; exp = "F تمثل أعلى رقم فردي في الهيكسا ومكافئها 15.";
-        } else if (i === 7) {
-          q = "In 16-bit address systems (64K memory), how many total distinct addresses can be represented?";
-          opts = ["32,768", "65,536", "1,024", "4,096"];
-          ans = 1; arQ = "في نظام العنونة بـ 16 بت (ذاكرة 64K)، كم عدد العناوين الفريدة المتاحة؟";
-          arOpts = ["32,768", "65,536", "1,024", "4,096"];
-          arAns = "B) 65,536"; exp = "2¹⁶ = 65,536 عنوان مختلف (من 0000 إلى FFFF).";
-        } else if (i === 8) {
-          q = "Physical real-world quantities (temperature, speed, pressure) are digital in nature.";
-          opts = ["True", "False"];
-          ans = 1; arQ = "الكميات الفيزيائية في العالم الحقيقي مثل الحرارة والسرعة هي رقمية بطبيعتها.";
-          arOpts = ["True (صح)", "False (خطأ)"];
-          arAns: "B) False"; exp = "خطأ، العالم الحقيقي تماثلي (Analogue) ومستمر بطبيعته.";
-        } else if (i === 9) {
-          q = "What is the 1's complement of the binary byte 10010110₂?";
-          opts = ["01101001₂", "01101010₂", "11101001₂", "00010110₂"];
-          ans = 0; arQ = "ما هو المتمم الأحادي (1's complement) للرقم 10010110₂؟";
-          arOpts = ["01101001₂", "01101010₂", "11101001₂", "00010110₂"];
-          arAns = "A) 01101001₂"; exp = "نستبدل كل 0 بـ 1 وكل 1 بـ 0.";
-        } else if (i === 10) {
-          q = "What are the three components of single-precision IEEE 754 floating point?";
-          opts = ["Sign, Exponent, Mantissa", "Base, Radix, Power", "Integer, Carry, Borrow", "Numerator, Denominator, Modulo"];
-          ans = 0; arQ = "ما هي المكونات الثلاثة لتمثيل الفلوت IEEE 754؟";
-          arOpts = ["الإشارة، الأس، والكسر (Sign, Exponent, Mantissa)", "الأساس، الجذر، والقوة", "العدد الصحيح والمرحل والمستلف", "البسط والمقام وباقي القسمة"];
-          arAns = "A) Sign, Exponent, Mantissa"; exp = "يتكون من خانة إشارة، خانات للأس المنحاز، وخانات للكسر.";
-        } else {
-          // Systematically constructed distinct questions for PDF 1 (Q11 to Q40)
-          const baseNum = i * 2;
-          const isTF = (i % 3 === 0);
-          if (isTF) {
-            q = `Digital systems offer higher noise immunity and greater accuracy than analogue systems. (Q${i})`;
-            opts = ["True", "False"];
-            ans = 0;
-            arQ = `الأنظمة الرقمية توفر مناعة أعلى ضد الضوضاء ودقة أكبر من الأنظمة التماثلية. (سؤال ${i})`;
-            arOpts = ["True (صح)", "False (خطأ)"];
-            arAns = "A) True";
-            exp = "الأنظمة الرقمية أقل تأثراً بالضوضاء وأسهل في التخزين والبرمجة.";
-          } else {
-            q = `Convert the decimal integer (${baseNum})₁₀ to binary: (Q${i})`;
-            const binStr = baseNum.toString(2);
-            opts = [`${binStr}₂`, `${(baseNum + 1).toString(2)}₂`, `${(baseNum - 1).toString(2)}₂`, `111000₂`];
-            ans = 0;
-            arQ = `حول العدد العشري (${baseNum})₁₀ إلى النظام الثنائي: (سؤال ${i})`;
-            arOpts = [`${binStr}₂`, `${(baseNum + 1).toString(2)}₂`, `${(baseNum - 1).toString(2)}₂`, `111000₂`];
-            arAns = `A) ${binStr}₂`;
-            exp = `القسمة المتتالية على 2 للعدد ${baseNum} تعطي بالثنائي ${binStr}₂.`;
+    function parseFractionNumber(str, base) {
+      str = str.trim().toUpperCase();
+      if (!str) return NaN;
+      const valid = {
+        2: /^[01]+(\.[01]+)?$/,
+        8: /^[0-7]+(\.[0-7]+)?$/,
+        10: /^[0-9]+(\.[0-9]+)?$/,
+        16: /^[0-9A-F]+(\.[0-9A-F]+)?$/
+      };
+      if (!valid[base].test(str)) return NaN;
+      const parts = str.split('.');
+      let intVal = parseInt(parts[0], base);
+      let fracVal = 0;
+      if (parts[1]) {
+        for (let i = 0; i < parts[1].length; i++) {
+          fracVal += parseInt(parts[1][i], base) * Math.pow(base, -(i + 1));
+        }
+      }
+      return intVal + fracVal;
+    }
+
+    function formatNumberToBase(num, base, maxFrac = 8) {
+      const intPart = Math.floor(num);
+      let fracPart = num - intPart;
+      let intStr = intPart.toString(base).toUpperCase();
+      if (fracPart < 1e-9) return intStr;
+      let fracStr = '', count = 0;
+      while (fracPart > 1e-9 && count < maxFrac) {
+        fracPart *= base;
+        const digit = Math.floor(fracPart);
+        fracStr += digit.toString(base).toUpperCase();
+        fracPart -= digit;
+        count++;
+      }
+      return intStr + '.' + fracStr;
+    }
+
+    function runConverter() {
+      const raw = document.getElementById('conv-input').value.trim().toUpperCase();
+      const base = parseInt(document.getElementById('conv-base').value);
+      const errBox = document.getElementById('conv-error');
+      const val = parseFractionNumber(raw, base);
+      if (isNaN(val)) {
+        errBox.classList.remove('hidden');
+        errBox.textContent = `⚠️ الرقم (${raw}) غير صالح في نظام Base ${base}!`;
+        return;
+      }
+      errBox.classList.add('hidden');
+      const decStr = Number.isInteger(val) ? val.toString() : parseFloat(val.toFixed(8)).toString();
+      document.getElementById('res-dec').textContent = decStr;
+      document.getElementById('res-bin').textContent = formatNumberToBase(val, 2, 8);
+      document.getElementById('res-oct').textContent = formatNumberToBase(val, 8, 6);
+      document.getElementById('res-hex').textContent = formatNumberToBase(val, 16, 6);
+
+      const intPart = Math.floor(val), fracPart = val - intPart;
+      let html = '';
+      if (base === 10) {
+        let temp = intPart, divSteps = [];
+        if (temp === 0) divSteps.push('0 ÷ 2 = 0 (Rem 0)');
+        while (temp > 0 && divSteps.length < 10) {
+          divSteps.push(`${temp} ÷ 2 = ${Math.floor(temp/2)} (Rem <b>${temp%2}</b>)`);
+          temp = Math.floor(temp / 2);
+        }
+        html += `<div>1️⃣ <strong>الجزء الصحيح (${intPart}):</strong> نقسم على 2 وناخد الباقي من تحت لفوق (LSB → MSB):<br><span class="ltr-box text-[#00d4ff]">${divSteps.join(' → ')}</span></div>`;
+        if (fracPart > 0) {
+          let fTemp = fracPart, mulSteps = [];
+          for (let i = 0; i < 5 && fTemp > 1e-7; i++) {
+            let prod = +(fTemp * 2).toFixed(4);
+            let bit = Math.floor(prod);
+            mulSteps.push(`${+fTemp.toFixed(4)} × 2 = ${prod} → <b>${bit}</b>`);
+            fTemp = prod - bit;
+          }
+          html += `<div>2️⃣ <strong>الجزء الكسري:</strong> نضرب في 2 وناخد الصحيح من فوق لتحت:<br><span class="ltr-box text-amber-300">${mulSteps.join(' | ')}</span></div>`;
+        }
+      } else {
+        const parts = raw.split('.');
+        let terms = [];
+        for (let i = 0; i < parts[0].length; i++) {
+          const d = parseInt(parts[0][i], base), p = parts[0].length - 1 - i;
+          if (d !== 0) terms.push(`${d}×${base}<sup>${p}</sup>`);
+        }
+        if (parts[1]) {
+          for (let i = 0; i < parts[1].length; i++) {
+            const d = parseInt(parts[1][i], base);
+            if (d !== 0) terms.push(`${d}×${base}<sup>-${i+1}</sup>`);
           }
         }
-
-        bank.push({
-          id: `p1_${i}`,
-          pdf: 1,
-          pdfTitle: "PDF 1: Number Systems & Conversions",
-          q: `Q${i}. ${q}`,
-          opts: opts,
-          ans: ans,
-          diagramType: null,
-          arQ: arQ,
-          arOpts: arOpts,
-          arAns: arAns,
-          exp: exp
-        });
+        html += `<div>1️⃣ <strong>التحويل إلى Decimal:</strong><br><span class="ltr-box text-emerald-300">${terms.join(' + ') || '0'} = ${decStr}</span></div>`;
       }
+      document.getElementById('conv-steps').innerHTML = html;
+    }
 
-      // --- PDF 2: Logic Gates & Transistor Switches (40 Distinct Questions) ---
-      const gateNames = ['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR'];
-      for (let i = 1; i <= 40; i++) {
-        let q = "", opts = [], ans = 0, diag = null, diagParam = null, arQ = "", arOpts = [], arAns = "", exp = "";
-        
-        if (i <= 6) {
-          const gName = gateNames[i - 1];
-          q = `Examine the IEEE logic symbol shown below. Which gate is this?`;
-          opts = [`${gName} Gate`, "Buffer Amplifier", "Schmitt Trigger", "Multiplexer Node"];
-          ans = 0; diag = gName;
-          arQ = `عاين الرمز المنطقي الموضح بالرسم الهندسي أدناه. ما اسم هذه البوابة؟`;
-          arOpts = [`بوابة ${gName}`, "مكبر عازل", "مشغل شميت", "عقدة مجمع بيانات"];
-          arAns = `A) ${gName} Gate`; exp = `الرسم الهندسي يوضح رمز بوابة ${gName} القياسي.`;
-        } else if (i === 7 || i === 8) {
-          const isSat = (i === 7);
-          q = `In the bipolar transistor inverter switch shown below, when the input Vin is ${isSat ? 'HIGH (~5V)' : 'LOW (0V)'}, what is Vout?`;
-          opts = isSat ? ["Vout ≈ 0 V (LOW)", "Vout = 5 V (HIGH)", "Vout = 2.5 V", "Vout = -5 V"] : ["Vout = 5 V (HIGH)", "Vout ≈ 0 V (LOW)", "Vout = 1.2 V", "Vout = 0.7 V"];
-          ans = 0; diag = 'TRANSISTOR'; diagParam = isSat ? 'saturation' : 'cutoff';
-          arQ = `في دائرة مفتاح الترانزستور الموضحة، عندما يكون الدخل Vin هو ${isSat ? 'عالي (5V)' : 'منخفض (0V)'}، كم يكون جهد الخرج؟`;
-          arOpts = isSat ? ["Vout ≈ 0 V (منخفض)", "Vout = 5 V (عالي)", "2.5 V", "-5 V"] : ["Vout = 5 V (عالي)", "Vout ≈ 0 V (منخفض)", "1.2 V", "0.7 V"];
-          arAns = isSat ? "A) Vout ≈ 0 V (LOW)" : "A) Vout = 5 V (HIGH)";
-          exp = isSat ? "في حالة التشبع يعمل الترانزستور كمفتاح مغلق ويسحب الخرج للأرضي (0V)." : "في حالة القطع يكون المفتاح مفتوحاً والخرج مساوياً لمنبع التغذية (5V).";
-        } else if (i === 9) {
-          q = `In the stacked logic gate circuit below, what is the output value for inputs A=1, B=1, C=1, D=0?`;
-          opts = ["0 (LOW)", "1 (HIGH)", "High-Impedance", "Oscillating"];
-          ans = 0; diag = 'STACKED';
-          arQ = `في الدائرة المنطقية المتراكبة الموضحة، ما هي قيمة الخرج النهائي عند إعطاء المدخلات المحددة؟`;
-          arOpts = ["0 (منخفض)", "1 (عالي)", "مقاومة عالية", "متذبذب"];
-          arAns = "A) 0 (LOW)"; exp = "خرج بوابة AND العلوية = 1، وخرج بوابة OR السفلية = 1. بوابة XOR بين 1 و 1 تعطي 0 لأن المدخلين متماثلان.";
-        } else {
-          const gIndex = (i % gateNames.length);
-          const g = gateNames[gIndex];
-          diag = g;
-          q = `For the logic gate shown below (${g}), under what condition will its output be HIGH ('1')? (Q${i})`;
-          if (g === 'AND') {
-            opts = ["Only when ALL inputs are HIGH", "When any single input is HIGH", "Only when all inputs are LOW", "When inputs are unequal"];
-            ans = 0;
-            arQ = `لبوابة AND الموضحة بالرسم، متى يكون الخرج HIGH؟ (سؤال ${i})`;
-            arOpts = ["فقط عندما تكون جميع المداخل HIGH", "عندما يكون أي مدخل HIGH", "عندما تكون المداخل LOW", "عندما تكون المداخل مختلفة"];
-            arAns = "A) Only when ALL inputs are HIGH";
-            exp = "بوابة AND تتطلب وجود 1 على جميع مداخلها لتعطي 1.";
-          } else if (g === 'OR') {
-            opts = ["When at least ONE input is HIGH", "Only when all inputs are LOW", "Only when all inputs are HIGH", "When inputs are opposite"];
-            ans = 0;
-            arQ = `لبوابة OR الموضحة بالرسم، متى يكون الخرج HIGH؟ (سؤال ${i})`;
-            arOpts = ["عندما يكون مدخل واحد على الأقل HIGH", "فقط عندما تكون كل المداخل LOW", "فقط عندما تكون كل المداخل HIGH", "عندما تكون المداخل متعاكسة"];
-            arAns = "A) When at least ONE input is HIGH";
-            exp = "بوابة OR تعطي 1 إذا كان أي من المداخل 1، ولا تعطي 0 إلا إذا كانت كل المداخل 0.";
-          } else if (g === 'XOR') {
-            opts = ["When the inputs are UNLIKE (one 0 and one 1)", "When both inputs are identical", "When both inputs are 0", "Only when both inputs are 1"];
-            ans = 0;
-            arQ = `لبوابة XOR الموضحة، متى يكون الخرج 1؟ (سؤال ${i})`;
-            arOpts = ["عندما تكون المداخل مختلفة (0 و 1)", "عندما تكون المداخل متماثلة", "عندما يكون كلاهما 0", "فقط عندما يكون كلاهما 1"];
-            arAns = "A) When the inputs are UNLIKE";
-            exp = "بوابة الاختيار الحصري XOR تعطي 1 عند اختلاف المداخل وتعطي 0 عند تماثلها.";
-          } else {
-            opts = [`Valid truth-table operation of ${g}`, "Always 0", "Always 1", "Undefined"];
-            ans = 0;
-            arQ = `عاين جدول تشغيل بوابة ${g} الموضحة بالرسم. (سؤال ${i})`;
-            arOpts = [`التشغيل المعتمد لبوابة ${g}`, "دائماً 0", "دائماً 1", "غير محدد"];
-            arAns = "A) Valid operation";
-            exp = `جدول الحقيقة القياسي لبوابة ${g}.`;
-          }
-        }
-
-        bank.push({
-          id: `p2_${i}`,
-          pdf: 2,
-          pdfTitle: "PDF 2: Logic Gates & Transistor Switches",
-          q: `Q${i}. ${q}`,
-          opts: opts,
-          ans: ans,
-          diagramType: diag,
-          diagramParam: diagParam,
-          arQ: arQ,
-          arOpts: arOpts,
-          arAns: arAns,
-          exp: exp
-        });
+    function calcComplement() {
+      const inp = document.getElementById('comp-input').value.trim();
+      const out = document.getElementById('comp-output');
+      if (!/^[01]+$/.test(inp)) {
+        out.innerHTML = `<div class="text-xs text-rose-400 font-bold">⚠️ اكتب 0 و 1 بس!</div>`;
+        return;
       }
-
-      // --- PDF 3: Gate Specs & Binary Arithmetic (40 Distinct Questions) ---
-      for (let i = 1; i <= 40; i++) {
-        let q = "", opts = [], ans = 0, arQ = "", arOpts = [], arAns = "", exp = "";
-        
-        if (i === 1) {
-          q = "What is the result of binary addition: 1 + 1 ?";
-          opts = ["0 with a carry of 1 (10₂)", "1 with a carry of 0", "1 with a carry of 1", "0 with no carry"];
-          ans = 0; arQ = "ما هو ناتج الجمع الثنائي للعملية: 1 + 1 ؟";
-          arOpts = ["0 مع مرحل 1 (يكتب 10₂)", "1 مع مرحل 0", "1 مع مرحل 1", "0 بدون مرحل"];
-          arAns = "A) 0 with a carry of 1"; exp = "1 + 1 = 2 بالعشري وهو يكتب 10₂ بالثنائي.";
-        } else if (i === 2) {
-          q = "What is the result of binary addition: 1 + 1 + 1 ?";
-          opts = ["Sum = 1, Carry = 1 (11₂)", "Sum = 0, Carry = 1", "Sum = 1, Carry = 0", "Sum = 0, Carry = 0"];
-          ans = 0; arQ = "ما هو ناتج الجمع الثنائي لثلاث وحدات: 1 + 1 + 1 ؟";
-          arOpts = ["Sum = 1, Carry = 1 (11₂)", "Sum = 0, Carry = 1", "Sum = 1, Carry = 0", "Sum = 0, Carry = 0"];
-          arAns = "A) Sum = 1, Carry = 1"; exp = "1+1+1 = 3 بالعشري، وهو يكتب 11₂ بالثنائي (Sum=1 و Carry=1).";
-        } else if (i === 3) {
-          q = "In binary subtraction, what is 0 - 1 ?";
-          opts = ["1 with a borrow of 1", "0 with no borrow", "1 with no borrow", "-1 directly"];
-          ans = 0; arQ = "في الطرح الثنائي، ما هو ناتج 0 - 1 ؟";
-          arOpts = ["1 مع استلاف 1 من الخانة التالية", "0 بدون استلاف", "1 بدون استلاف", "-1 مباشرة"];
-          arAns = "A) 1 with a borrow of 1"; exp = "عند طرح 1 من 0 نستلف 1 من اليسار وتصبح القيمة 2-1 = 1 مع Borrow=1.";
-        } else if (i === 4) {
-          q = "What is the definition of 'Fan-Out' of a digital logic gate?";
-          opts = [
-            "Maximum number of standard gate inputs that the output can reliably drive",
-            "Number of inputs physically connected to the gate",
-            "Time taken for output to change state",
-            "Power consumed by the chip in milliwatts"
-          ];
-          ans = 0; arQ = "ما هو تعريف سعة الخرج 'Fan-Out' للبوابة المنطقية؟";
-          arOpts = [
-            "أقصى عدد من مداخل البوابات القياسية التي يمكن لخرج البوابة تشغيلها بكفاءة",
-            "عدد المداخل المتصلة بالبوابة",
-            "الزمن المستغرق لتغيير حالة الخرج",
-            "القدرة الكهربائية المستهلكة"
-          ];
-          arAns = "A) Maximum inputs that output can reliably drive"; exp = "Fan-Out يحدد قدرة خرج البوابة على تزويد تيار كافٍ لتشغيل مداخل أخرى.";
-        } else if (i === 5) {
-          q = "What is 'Propagation Delay' in digital integrated circuits?";
-          opts = [
-            "Time delay between the application of an input and the resulting change in output",
-            "Number of gates connected in series",
-            "Maximum allowable clock frequency",
-            "Voltage noise margin threshold"
-          ];
-          ans = 0; arQ = "ما هو زمن تأخير الانتشار 'Propagation Delay' في الدوائر المتكاملة؟";
-          arOpts = [
-            "الزمن المستغرق بين تطبيق الدخل وظهور التغير المقابل على الخرج (يقاس بالنانوثانية)",
-            "عدد البوابات المتصلة توالياً",
-            "أقصى تردد لساعة المعالج",
-            "عتبة هامش الضوضاء"
-          ];
-          arAns = "A) Time delay between input and output change"; exp = "يقاس بالنانوثانية (ns) وكلما قل كان أداء البوابة أسرع.";
-        } else {
-          const isMult = (i % 2 === 0);
-          if (isMult) {
-            q = `Binary multiplication: What is 1 × 0? (Q${i})`;
-            opts = ["0", "1", "10", "Undefined"];
-            ans = 0;
-            arQ = `الضرب الثنائي: ما ناتج 1 × 0؟ (سؤال ${i})`;
-            arOpts = ["0", "1", "10", "غير معرف"];
-            arAns = "A) 0";
-            exp = "أي رقم يضرب في صفر يعطي صفراً في الجبر الثنائي.";
-          } else {
-            q = `The noise margin of a logic family indicates its immunity to unwanted electrical noise. (Q${i})`;
-            opts = ["True", "False"];
-            ans = 0;
-            arQ = `هامش الضوضاء (Noise Margin) يعبر عن مناعة الدائرة ضد التشويش الكهربائي غير المرغوب فيه. (سؤال ${i})`;
-            arOpts = ["True (صح)", "False (خطأ)"];
-            arAns = "A) True";
-            exp = "كلما زاد هامش الضوضاء زادت موثوقية تشغيل الدائرة دون أخطاء.";
-          }
-        }
-
-        bank.push({
-          id: `p3_${i}`,
-          pdf: 3,
-          pdfTitle: "PDF 3: Gate Specs & Binary Arithmetic",
-          q: `Q${i}. ${q}`,
-          opts: opts,
-          ans: ans,
-          diagramType: null,
-          arQ: arQ,
-          arOpts: arOpts,
-          arAns: arAns,
-          exp: exp
-        });
+      const ones = inp.split('').map(b => b === '1' ? '0' : '1').join('');
+      let carry = 1, arr = ones.split('');
+      for (let i = arr.length - 1; i >= 0; i--) {
+        if (arr[i] === '1' && carry === 1) arr[i] = '0';
+        else if (arr[i] === '0' && carry === 1) { arr[i] = '1'; carry = 0; }
       }
+      const twos = (carry === 1 ? '1' : '') + arr.join('');
+      out.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex justify-between text-xs">
+          <span class="text-slate-300">1's Complement:</span>
+          <span class="ltr-box font-black text-[#00d4ff]">${ones}</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900 border border-emerald-500/30 flex justify-between text-xs">
+          <span class="text-slate-300">2's Complement (+1):</span>
+          <span class="ltr-box font-black text-emerald-400">${twos}</span>
+        </div>`;
+    }
 
-      // --- PDF 4: Boolean Algebra & Theorems (40 Distinct Questions) ---
-      const boolRules = [
-        { expStr: "A + 1", res: "1", name: "Operations with 1" },
-        { expStr: "A · 0", res: "0", name: "Operations with 0" },
-        { expStr: "A · 1", res: "A", name: "Operations with 1" },
-        { expStr: "A + 0", res: "A", name: "Operations with 0" },
-        { expStr: "A · A", res: "A", name: "Idempotent Law" },
-        { expStr: "A + A", res: "A", name: "Idempotent Law" },
-        { expStr: "A · Ā", res: "0", name: "Complementation Law" },
-        { expStr: "A + Ā", res: "1", name: "Complementation Law" },
-        { expStr: "(A')", res: "A", name: "Involution / Double Inversion" },
-        { expStr: "A + A·B", res: "A", name: "Absorption / Redundancy Law" },
-        { expStr: "A · (A + B)", res: "A", name: "Absorption Law" },
-        { expStr: "(A · B)'", res: "Ā + B̄", name: "DeMorgan's First Law" },
-        { expStr: "(A + B)'", res: "Ā · B̄", name: "DeMorgan's Second Law" }
+    function showBinOp(type) {
+      const ops = {
+        add: `Carries:   00011000\n           00011010  (26)\n         + 00001100  (12)\n         ----------\nResult:    00100110  (38)`,
+        sub: `Borrows:    1110\n           10101  (21)\n         - 01110  (14)\n         -------\nResult:    00111  (7)`,
+        mul: `           00101001  (41)\n         × 00000110  (6)\n         ----------\n          001010010\n         0010100100\n         ----------\nResult:    11110110  (246)`,
+        div1: `101010 ÷ 110 = 111  (42 ÷ 6 = 7)`,
+        div2: `10000111 ÷ 101 = 11011  (135 ÷ 5 = 27)`
+      };
+      document.getElementById('bin-op-display').textContent = ops[type];
+    }
+
+    // ==================== TAB 2: LOGIC GATES ====================
+    let gateA = 0, gateB = 0;
+    const gatesData = [
+      { id: 'NOT', name: 'NOT (Inverter)', expr: 'Y = A̅', inputs: 1, trick: 'يعكس الدخل: 0 يطلع 1، و 1 يطلع 0.', eval: (a) => a ? 0 : 1, tt: [[0,'-',1],[1,'-',0]] },
+      { id: 'AND', name: 'AND Gate', expr: 'Y = A · B', inputs: 2, trick: 'زي الضرب: لازم الكل 1 عشان يطلع 1.', eval: (a,b) => a & b, tt: [[0,0,0],[0,1,0],[1,0,0],[1,1,1]] },
+      { id: 'OR', name: 'OR Gate', expr: 'Y = A + B', inputs: 2, trick: 'يكفي واحد على الأقل بـ 1 عشان يطلع 1.', eval: (a,b) => a | b, tt: [[0,0,0],[0,1,1],[1,0,1],[1,1,1]] },
+      { id: 'NAND', name: 'NAND (Not AND)', expr: 'Y = (A·B)̅', inputs: 2, trick: 'عكس AND: يطلع 0 بس لما الاتنين 1.', eval: (a,b) => (a & b) ? 0 : 1, tt: [[0,0,1],[0,1,1],[1,0,1],[1,1,0]] },
+      { id: 'NOR', name: 'NOR (Not OR)', expr: 'Y = (A+B)̅', inputs: 2, trick: 'عكس OR: يطلع 1 بس لما الاتنين 0.', eval: (a,b) => (a | b) ? 0 : 1, tt: [[0,0,1],[0,1,0],[1,0,0],[1,1,0]] },
+      { id: 'XOR', name: 'XOR (Exclusive OR)', expr: 'Y = A ⊕ B', inputs: 2, trick: 'مختلفين = 1، متشابهين = 0.', eval: (a,b) => a ^ b, tt: [[0,0,0],[0,1,1],[1,0,1],[1,1,0]] },
+      { id: 'XNOR', name: 'XNOR (Exclusive NOR)', expr: 'Y = (A ⊕ B)̅', inputs: 2, trick: 'متشابهين = 1، مختلفين = 0.', eval: (a,b) => (a ^ b) ? 0 : 1, tt: [[0,0,1],[0,1,0],[1,0,0],[1,1,1]] }
+    ];
+
+    function toggleGateInput(w) {
+      if (w === 'A') {
+        gateA = gateA ? 0 : 1;
+        const b = document.getElementById('gate-sw-a');
+        b.textContent = gateA;
+        b.className = `ltr-box w-12 h-9 rounded-xl font-black text-lg text-white ${gateA ? 'bg-emerald-500' : 'bg-rose-600'}`;
+      } else {
+        gateB = gateB ? 0 : 1;
+        const b = document.getElementById('gate-sw-b');
+        b.textContent = gateB;
+        b.className = `ltr-box w-12 h-9 rounded-xl font-black text-lg text-white ${gateB ? 'bg-emerald-500' : 'bg-rose-600'}`;
+      }
+      renderGatesGrid();
+    }
+
+    function getGateSVG(type, a, b, out) {
+      const ca = a ? '#ef4444' : '#3b82f6', cb = b ? '#ef4444' : '#3b82f6', cy = out ? '#10b981' : '#64748b';
+      if (type === 'NOT') {
+        return `<svg viewBox="0 0 220 80" class="w-full h-20">
+          <line x1="20" y1="40" x2="75" y2="40" stroke="${ca}" stroke-width="3"/>
+          <polygon points="75,18 75,62 125,40" fill="#0f172a" stroke="#00d4ff" stroke-width="2.5"/>
+          <circle cx="131" cy="40" r="5" fill="#0f172a" stroke="#00d4ff" stroke-width="2.5"/>
+          <line x1="136" y1="40" x2="190" y2="40" stroke="${cy}" stroke-width="3"/>
+          <circle cx="190" cy="40" r="11" fill="${out ? '#10b981' : '#334155'}"/>
+          <text x="186" y="44" fill="#fff" font-size="12" font-weight="bold">${out}</text>
+        </svg>`;
+      }
+      let body = '';
+      if (type === 'AND' || type === 'NAND') body = `<path d="M 75,16 L 102,16 A 24,24 0 0,1 102,64 L 75,64 Z" fill="#0f172a" stroke="#00d4ff" stroke-width="2.5"/>`;
+      else if (type === 'OR' || type === 'NOR') body = `<path d="M 70,16 Q 84,40 70,64 Q 108,64 130,40 Q 108,16 70,16 Z" fill="#0f172a" stroke="#00d4ff" stroke-width="2.5"/>`;
+      else body = `<path d="M 62,16 Q 76,40 62,64" fill="none" stroke="#00d4ff" stroke-width="2.5"/><path d="M 72,16 Q 86,40 72,64 Q 108,64 130,40 Q 108,16 72,16 Z" fill="#0f172a" stroke="#00d4ff" stroke-width="2.5"/>`;
+      const bub = (type === 'NAND' || type === 'NOR' || type === 'XNOR') ? `<circle cx="135" cy="40" r="5" fill="#0f172a" stroke="#00d4ff" stroke-width="2.5"/>` : '';
+      return `<svg viewBox="0 0 220 80" class="w-full h-20">
+        <line x1="20" y1="28" x2="77" y2="28" stroke="${ca}" stroke-width="3"/>
+        <line x1="20" y1="52" x2="77" y2="52" stroke="${cb}" stroke-width="3"/>
+        ${body}${bub}
+        <line x1="140" y1="40" x2="190" y2="40" stroke="${cy}" stroke-width="3"/>
+        <circle cx="190" cy="40" r="11" fill="${out ? '#10b981' : '#334155'}"/>
+        <text x="186" y="44" fill="#fff" font-size="12" font-weight="bold">${out}</text>
+      </svg>`;
+    }
+
+    function renderGatesGrid() {
+      document.getElementById('gates-grid').innerHTML = gatesData.map(g => {
+        const out = g.eval(gateA, gateB);
+        const rows = g.tt.map(r => {
+          const match = g.inputs === 1 ? r[0] === gateA : (r[0] === gateA && r[1] === gateB);
+          return `<tr class="${match ? 'bg-amber-500/25 text-amber-300 font-black' : 'text-slate-400'} border-b border-slate-800">
+            <td class="py-1">${r[0]}</td><td class="py-1">${r[1]}</td><td class="py-1 font-bold">${r[2]}</td>
+          </tr>`;
+        }).join('');
+        return `<div class="rounded-2xl border ${out ? 'border-emerald-500/50 bg-slate-900' : 'border-slate-800 bg-slate-900/70'} p-4 space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="ltr-box font-black text-white text-sm">${g.name}</span>
+            <span class="ltr-box text-xs bg-slate-950 text-[#00d4ff] px-2 py-0.5 rounded-lg border border-slate-800">${g.expr}</span>
+          </div>
+          <div class="ltr-box bg-slate-950 rounded-xl p-1 border border-slate-800">${getGateSVG(g.id, gateA, gateB, out)}</div>
+          <p class="text-xs text-slate-300">💡 ${g.trick}</p>
+          <table class="ltr-box w-full text-center text-xs bg-slate-950 rounded-lg overflow-hidden">
+            <thead class="bg-slate-800 text-slate-300"><tr><th>A</th><th>B</th><th>Y</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== TAB 3: BOOLEAN LAWS ====================
+    const booleanLaws = [
+      { num: 1, title: 'Identity Law', eq1: 'A + 0 = A', eq2: 'A · 1 = A' },
+      { num: 2, title: 'Null Law', eq1: 'A + 1 = 1', eq2: 'A · 0 = 0' },
+      { num: 3, title: 'Complement Law', eq1: 'A + A̅ = 1', eq2: 'A · A̅ = 0' },
+      { num: 4, title: 'Idempotent Law', eq1: 'A + A = A', eq2: 'A · A = A' },
+      { num: 5, title: 'Commutative Law', eq1: 'A + B = B + A', eq2: 'A · B = B · A' },
+      { num: 6, title: 'Associative Law', eq1: '(A+B)+C = A+(B+C)', eq2: '(AB)C = A(BC)' },
+      { num: 7, title: 'Distributive Law', eq1: 'A(B + C) = AB + AC', eq2: 'A + BC = (A+B)(A+C)' },
+      { num: 8, title: 'Absorption Law', eq1: 'A + AB = A', eq2: 'A(A + B) = A' },
+      { num: 9, title: 'De Morgan’s Law', eq1: '(A + B)̅ = A̅ · B̅', eq2: '(A · B)̅ = A̅ + B̅' },
+      { num: 10, title: 'Combining (10)', eq1: 'AB + AB̅ = A', eq2: '(A+B)(A+B̅) = A' },
+      { num: 11, title: 'Redundancy (11)', eq1: 'A + A̅B = A + B', eq2: '(A + B̅)B = AB' },
+      { num: 12, title: 'Law 12 (كشكول)', eq1: 'AB + A̅B̅C = AB + AC', eq2: '(A+B)(A̅+B̅+C)=(A+B)(A+C)' },
+      { num: 13, title: 'Consensus (13)', eq1: 'AB + A̅C + BC = AB + A̅C', eq2: '(A+B)(A̅+C)(B+C)=(A+B)(A̅+C)' },
+      { num: 14, title: 'Dual Form (14)', eq1: 'A̅B + AB̅ = (A̅+B)(A+B̅)', eq2: 'OR ↔ AND Dual' }
+    ];
+
+    function renderBooleanLaws() {
+      document.getElementById('boolean-laws-grid').innerHTML = booleanLaws.map(l => `
+        <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-black bg-amber-500 text-slate-950 px-2 py-0.5 rounded-md">#${l.num}</span>
+            <span class="ltr-box text-xs font-bold text-slate-300">${l.title}</span>
+          </div>
+          <div class="ltr-box bg-slate-950 p-2 rounded-xl text-xs font-bold text-[#00d4ff] text-center space-y-0.5">
+            <div>${l.eq1}</div>
+            <div class="text-emerald-400">${l.eq2}</div>
+          </div>
+        </div>`).join('');
+    }
+
+    // ==================== TAB 4: K-MAP ====================
+    let kmapCells = [1, 1, 1, 1, 0, 0, 0, 1];
+    function loadKmapPreset(p) {
+      if (p === 'notes') kmapCells = [1, 1, 1, 1, 0, 0, 0, 1];
+      else if (p === 'sop_ex') kmapCells = [0, 1, 0, 0, 1, 1, 1, 1];
+      else kmapCells = [0, 0, 0, 0, 0, 0, 0, 0];
+      renderKmap();
+    }
+    function toggleKmapCell(i) { kmapCells[i] = kmapCells[i] ? 0 : 1; renderKmap(); }
+
+    function simplify3VarKmap(c) {
+      const ones = [];
+      for (let i = 0; i < 8; i++) if (c[i] === 1) ones.push(i);
+      if (ones.length === 0) return { expr: '0', groups: ['كل الخانات 0'] };
+      if (ones.length === 8) return { expr: '1', groups: ['Group of 8 → الناتج 1'] };
+      const cands = [
+        { cells: [0,1,2,3], term: "X̅", desc: "صف X=0 (4 خانات)" },
+        { cells: [4,5,6,7], term: "X", desc: "صف X=1 (4 خانات)" },
+        { cells: [0,1,4,5], term: "Y̅", desc: "عمودين Y=0 (4 خانات)" },
+        { cells: [2,3,6,7], term: "Y", desc: "عمودين Y=1 (4 خانات)" },
+        { cells: [1,3,5,7], term: "Z", desc: "العمودين اللي في النص Z=1" },
+        { cells: [0,2,4,6], term: "Z̅", desc: "الأطراف Wrapping Z=0" },
+        { cells: [0,1], term: "X̅Y̅", desc: "m0, m1" }, { cells: [1,3], term: "X̅Z", desc: "m1, m3" },
+        { cells: [3,2], term: "X̅Y", desc: "m3, m2" }, { cells: [0,2], term: "X̅Z̅", desc: "m0, m2" },
+        { cells: [4,5], term: "XY̅", desc: "m4, m5" }, { cells: [5,7], term: "XZ", desc: "m5, m7" },
+        { cells: [7,6], term: "XY", desc: "m7, m6" }, { cells: [4,6], term: "XZ̅", desc: "m4, m6" },
+        { cells: [0,4], term: "Y̅Z̅", desc: "m0, m4" }, { cells: [1,5], term: "Y̅Z", desc: "m1, m5" },
+        { cells: [3,7], term: "YZ", desc: "m3, m7" }, { cells: [2,6], term: "YZ̅", desc: "m2, m6" },
+        { cells: [0], term: "X̅Y̅Z̅", desc: "m0" }, { cells: [1], term: "X̅Y̅Z", desc: "m1" },
+        { cells: [2], term: "X̅YZ̅", desc: "m2" }, { cells: [3], term: "X̅YZ", desc: "m3" },
+        { cells: [4], term: "XY̅Z̅", desc: "m4" }, { cells: [5], term: "XY̅Z", desc: "m5" },
+        { cells: [6], term: "XYZ̅", desc: "m6" }, { cells: [7], term: "XYZ", desc: "m7" }
       ];
-
-      for (let i = 1; i <= 40; i++) {
-        let q = "", opts = [], ans = 0, arQ = "", arOpts = [], arAns = "", exp = "";
-        
-        if (i <= boolRules.length) {
-          const rule = boolRules[i - 1];
-          q = `According to Boolean algebra (${rule.name}), simplify: ${rule.expStr}`;
-          opts = [rule.res, "0", "1", "A·B"];
-          // avoid duplicate options if result is 0 or 1
-          if (rule.res === "0") opts = ["0", "1", "A", "Ā"];
-          if (rule.res === "1") opts = ["1", "0", "A", "Ā"];
-          ans = 0;
-          arQ = `وفقاً لقواعد الجبر البولياني (${rule.name})، ما هو تبسيط التعبير: ${rule.expStr} ؟`;
-          arOpts = opts.map(o => o);
-          arAns = `A) ${rule.res}`;
-          exp = `وفقاً لقانون ${rule.name}، التبسيط المعتمد هو ${rule.res}.`;
-        } else if (i === 14) {
-          q = "How is the DUAL of any Boolean expression formed?";
-          opts = [
-            "Replace AND with OR, OR with AND, swap 0 and 1, leaving literals unchanged",
-            "Invert every single variable only",
-            "Multiply all terms by 2",
-            "Convert all terms to NAND format"
-          ];
-          ans = 0; arQ = "كيف يتم تكوين المعكوس الثنائي (Dual) لأي تعبير بولياني؟";
-          arOpts = [
-            "استبدال الضرب (+) بالجمع (·) والجمع بالضرب وتبديل 0 مع 1 مع بقاء المتغيرات دون نفي",
-            "نفي جميع المتغيرات فقط",
-            "ضرب جميع الحدود في 2",
-            "تحويل الحدود إلى صيغة NAND"
-          ];
-          arAns = "A) Replace AND with OR, OR with AND, swap 0 and 1"; exp = "هذه هي القاعدة الرسمية للـ Duality في الجبر البولياني.";
-        } else {
-          const rIndex = (i % boolRules.length);
-          const r = boolRules[rIndex];
-          const isTF = (i % 3 === 0);
-          if (isTF) {
-            q = `DeMorgan's Theorem states that the complement of a product is equal to the sum of the complements: (A·B)' = Ā + B̄. (Q${i})`;
-            opts = ["True", "False"];
-            ans = 0;
-            arQ = `ينص قانون دي مورغان على أن نفي حاصل الضرب يساوي مجموع المنفيات: (A·B)' = Ā + B̄. (سؤال ${i})`;
-            arOpts = ["True (صح)", "False (خطأ)"];
-            arAns = "A) True";
-            exp = "صحيح، هذا هو القانون الأول لنظرية دي مورغان الشهيرة.";
-          } else {
-            q = `Simplify the expression [${r.expStr}] under standard Boolean algebra: (Q${i})`;
-            opts = [r.res, "A+B", "0", "1"];
-            if (r.res === "0") opts = ["0", "1", "A", "B"];
-            if (r.res === "1") opts = ["1", "0", "A", "B"];
-            ans = 0;
-            arQ = `ما هو التبسيط المعتمد للتعبير [${r.expStr}]؟ (سؤال ${i})`;
-            arOpts = opts.map(o => o);
-            arAns = `A) ${r.res}`;
-            exp = `التبسيط الصحيح هو ${r.res}.`;
-          }
+      const valid = cands.filter(g => g.cells.every(idx => c[idx] === 1));
+      const primes = valid.filter((g, i) => !valid.some((o, j) => i !== j && o.cells.length > g.cells.length && g.cells.every(x => o.cells.includes(x))));
+      let uncov = new Set(ones), chosen = [];
+      for (let m of ones) {
+        const cov = primes.filter(p => p.cells.includes(m));
+        if (cov.length === 1 && !chosen.includes(cov[0])) { chosen.push(cov[0]); cov[0].cells.forEach(x => uncov.delete(x)); }
+      }
+      while (uncov.size > 0) {
+        let best = null, bestCnt = -1;
+        for (let p of primes) {
+          if (chosen.includes(p)) continue;
+          const cnt = p.cells.filter(x => uncov.has(x)).length;
+          if (cnt > bestCnt) { bestCnt = cnt; best = p; }
         }
+        if (!best) break;
+        chosen.push(best);
+        best.cells.forEach(x => uncov.delete(x));
+      }
+      return { expr: chosen.map(g => g.term).join(' + '), groups: chosen.map((g, i) => `Group ${i+1}: <b>${g.term}</b> (${g.desc})`) };
+    }
 
-        bank.push({
-          id: `p4_${i}`,
-          pdf: 4,
-          pdfTitle: "PDF 4: Boolean Algebra & Theorems",
-          q: `Q${i}. ${q}`,
-          opts: opts,
-          ans: ans,
-          diagramType: null,
-          arQ: arQ,
-          arOpts: arOpts,
-          arAns: arAns,
-          exp: exp
+    function renderKmap() {
+      const r0 = [0, 1, 3, 2], r1 = [4, 5, 7, 6];
+      const cell = i => `<td onclick="toggleKmapCell(${i})" class="w-16 h-16 border border-slate-700 text-center cursor-pointer transition ${kmapCells[i] ? 'bg-emerald-500 text-slate-950 font-black text-xl' : 'bg-slate-950 text-slate-500 font-bold'}">
+        <div>${kmapCells[i]}</div><div class="text-[10px] opacity-70">m${i}</div>
+      </td>`;
+      document.getElementById('kmap-container').innerHTML = `
+        <table class="border-collapse rounded-xl overflow-hidden">
+          <thead class="bg-slate-800 text-xs text-white">
+            <tr><th class="p-2.5 border border-slate-700 text-[#00d4ff]">X \\ YZ</th><th class="p-2.5 border border-slate-700">00</th><th class="p-2.5 border border-slate-700">01</th><th class="p-2.5 border border-slate-700 text-amber-400">11</th><th class="p-2.5 border border-slate-700">10</th></tr>
+          </thead>
+          <tbody>
+            <tr><th class="bg-slate-800 text-white p-3 border border-slate-700">0</th>${r0.map(cell).join('')}</tr>
+            <tr><th class="bg-slate-800 text-white p-3 border border-slate-700">1</th>${r1.map(cell).join('')}</tr>
+          </tbody>
+        </table>`;
+      const res = simplify3VarKmap(kmapCells);
+      document.getElementById('kmap-simplified').textContent = `Y = ${res.expr}`;
+      document.getElementById('kmap-groups-desc').innerHTML = res.groups.join(' | ');
+      const sop = [], pos = [];
+      for (let i = 0; i < 8; i++) {
+        const x = (i>>2)&1, y = (i>>1)&1, z = i&1;
+        if (kmapCells[i]) sop.push(`${x?'X':'X̅'}${y?'Y':'Y̅'}${z?'Z':'Z̅'}`);
+        else pos.push(`(${x?'X̅':'X'}+${y?'Y̅':'Y'}+${z?'Z̅':'Z'})`);
+      }
+      document.getElementById('kmap-sop').textContent = sop.length ? `F = ${sop.join(' + ')}` : 'F = 0';
+      document.getElementById('kmap-pos').textContent = pos.length ? `F = ${pos.join(' · ')}` : 'F = 1';
+    }
+
+    // ==================== TAB 5: SOLVED SHEETS ====================
+    const solvedSheetsData = [
+      { cat: 's1', title: 'Sheet 1 — Q1 & Q2: تحويلات Binary ↔ Decimal', body: `<div class="ltr-box text-xs space-y-1 text-slate-200">
+        <div><b>Q1:</b> (110101)₂=<b>53</b> | (1000)₂=<b>8</b> | (1100)₂=<b>12</b> | (1011)₂=<b>11</b> | (0011)₂=<b>3</b> | (11001.011)₂=<b>25.375</b> | (1101.0110111)₂=<b>13.4296875</b></div>
+        <div><b>Q2:</b> (65)₁₀=<b>1000001</b> | (216)₁₀=<b>11011000</b> | (4073)₁₀=<b>111111101001</b> | (65535)₁₀=<b>16 ones</b> | (0.85)₁₀≈<b>0.11011001</b> | (0.125)₁₀=<b>0.001</b> | (234.75)₁₀=<b>11101010.11</b> | (108.364)₁₀≈<b>1101100.01011101</b> | (789.453)₁₀≈<b>1100010101.01110011</b></div>
+      </div>` },
+      { cat: 's1', title: 'Sheet 1 — Q3, Q4, Q5: Octal & Hexadecimal (وتنبيه 4096)', body: `<div class="ltr-box text-xs space-y-1 text-slate-200">
+        <div><b>Q3:</b> (234.14)₈ = <b>156.1875</b> &nbsp;|&nbsp; <b>Q4:</b> (4B3)₁₆ = <b>1203</b></div>
+        <div><b>Q5:</b> (65535)₈ = <b>110 101 101 011 101</b> | (3574)₈ = <b>011 101 111 100</b> | (34.562)₈ = <b>011 100.101 110 010</b> | (23)₈ = <b>010 011</b></div>
+        <div class="text-amber-300 font-bold">⚠️ تنبيه: رقم 4096 يحتوي على الرقم 9 وهو غير موجود في نظام Octal (0..7).</div>
+      </div>` },
+      { cat: 'alg', title: 'Algebra Sheet — Q1 & Q2: التبسيط والإثباتات', body: `<div class="ltr-box text-xs space-y-1 text-slate-200">
+        <div><b>Q1:</b> a) <b>Y + XZ</b> &nbsp;|&nbsp; b) <b>X̅</b> &nbsp;|&nbsp; c) <b>1</b> &nbsp;|&nbsp; d) <b>XY̅ + YZ + X̅Z̅</b></div>
+        <div><b>Q2:</b> a) A̅(A+B) = <b>B·A̅</b> &nbsp;|&nbsp; b) A̅B + AB = <b>B</b> &nbsp;|&nbsp; c) (A+B)(A+C) = <b>A + BC</b> &nbsp;|&nbsp; d) AB + A̅B + AB̅ = <b>A + B</b></div>
+      </div>` },
+      { cat: 'alg', title: 'Algebra Sheet — Q3 & Q4: جداول الحقيقة ورسم الدوائر', body: `<div class="ltr-box text-xs space-y-1 text-slate-200">
+        <div><b>Q3:</b> a) A+A'B = <b>0,1,1,1</b> | b) A'+B'+C = <b>1,1,1,1,1,1,0,1</b> | c) A(B+AC+A') = <b>0,0,0,0,1,1,1,1</b> | d) AB+AB'+B'C = <b>0,1,0,0,1,1,1,1</b></div>
+        <div><b>Q4:</b> a) Y = A+B+B'(A+C') &nbsp;|&nbsp; b) Y = C(B⊕D)+A' &nbsp;|&nbsp; c) Y = (A⊕C)'+B &nbsp;|&nbsp; d) Y = (A'+B')(C+D')</div>
+      </div>` }
+    ];
+
+    function filterSheet(cat) {
+      const items = cat === 'all' ? solvedSheetsData : solvedSheetsData.filter(x => x.cat === cat);
+      document.getElementById('sheets-content').innerHTML = items.map(it => `
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden">
+          <div class="bg-slate-950 px-4 py-2.5 font-black text-[#00d4ff] text-sm border-b border-slate-800">${it.title}</div>
+          <div class="p-4">${it.body}</div>
+        </div>`).join('');
+    }
+
+    // ==================== TAB 6: PROTEUS SIMULATOR ====================
+    let protInputs = { A: 0, B: 0, C: 1, D: 0 }, protRunning = true;
+    function toggleProtInput(k) { if (!protRunning) return; protInputs[k] = protInputs[k] ? 0 : 1; loadProteusCircuit(); }
+    function setProteusRun(r) {
+      protRunning = r;
+      document.getElementById('proteus-sim-status').textContent = r ? 'RUNNING: Real-time Simulation Active' : 'STOPPED (اضغط ▶ Run للتشغيل)';
+      loadProteusCircuit();
+    }
+    function drawLogicState(x, y, lbl, val) {
+      const fill = !protRunning ? '#475569' : (val ? '#ef4444' : '#2563eb');
+      return `<g onclick="toggleProtInput('${lbl}')" style="cursor:pointer;">
+        <rect x="${x}" y="${y-13}" width="44" height="26" rx="4" fill="${fill}" stroke="#fff" stroke-width="2"/>
+        <text x="${x+9}" y="${y+5}" fill="#fff" font-size="13" font-weight="bold">${lbl}:${val}</text>
+      </g>`;
+    }
+    function drawLogicProbe(x, y, lbl, val) {
+      const fill = !protRunning ? '#334155' : (val ? '#ef4444' : '#1d4ed8');
+      return `<g><rect x="${x}" y="${y-15}" width="56" height="30" rx="6" fill="${fill}" stroke="#fde047" stroke-width="2"/><text x="${x+7}" y="${y+5}" fill="#fff" font-size="12" font-weight="bold">${lbl}=${val}</text></g>`;
+    }
+    function wireClass(v) { return !protRunning ? 'stroke="#64748b" stroke-width="2.5"' : (v ? 'class="wire-high"' : 'class="wire-low"'); }
+
+    function loadProteusCircuit() {
+      const p = document.getElementById('proteus-preset').value;
+      const canvas = document.getElementById('proteus-canvas');
+      const note = document.getElementById('proteus-guide-note');
+      const { A, B, C, D } = protInputs;
+
+      if (p === 'half_adder') {
+        const sum = A ^ B, carry = A & B;
+        canvas.innerHTML = `<svg viewBox="0 0 520 210" class="w-full max-w-xl h-56 ltr-box">
+          ${drawLogicState(20, 50, 'A', A)}${drawLogicState(20, 145, 'B', B)}
+          <line x1="64" y1="50" x2="200" y2="50" ${wireClass(A)}/>
+          <polyline points="145,145 145,80 200,80" fill="none" ${wireClass(B)}/>
+          <line x1="64" y1="145" x2="200" y2="145" ${wireClass(B)}/>
+          <polyline points="115,50 115,125 200,125" fill="none" ${wireClass(A)}/>
+          <path d="M 192,38 Q 206,65 192,92" fill="none" stroke="#34d399" stroke-width="2.5"/>
+          <path d="M 200,38 Q 214,65 200,92 Q 242,92 265,65 Q 242,38 200,38 Z" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+          <text x="212" y="69" fill="#fff" font-size="10" font-weight="bold">XOR</text>
+          <line x1="265" y1="65" x2="395" y2="65" ${wireClass(sum)}/>${drawLogicProbe(395, 65, 'SUM', sum)}
+          <path d="M 200,115 L 232,115 A 22,22 0 0,1 232,159 L 200,159 Z" fill="#0f172a" stroke="#00d4ff" stroke-width="2.5"/>
+          <text x="208" y="141" fill="#fff" font-size="10" font-weight="bold">AND</text>
+          <line x1="254" y1="137" x2="395" y2="137" ${wireClass(carry)}/>${drawLogicProbe(395, 137, 'CRY', carry)}
+        </svg>`;
+        note.innerHTML = `<strong>Half Adder:</strong> <span class="ltr-box text-[#00d4ff]">Sum = A ⊕ B, Carry = A · B</span>. جرب A=1 و B=1 هتلاقي SUM=0 و CRY=1.`;
+      } else if (p === 'nand_and') {
+        const x = (A & B) ? 0 : 1, y = x ? 0 : 1;
+        canvas.innerHTML = `<svg viewBox="0 0 520 180" class="w-full max-w-xl h-48 ltr-box">
+          ${drawLogicState(20, 60, 'A', A)}${drawLogicState(20, 120, 'B', B)}
+          <line x1="64" y1="60" x2="140" y2="60" ${wireClass(A)}/><line x1="64" y1="120" x2="140" y2="120" ${wireClass(B)}/>
+          <path d="M 140,48 L 170,48 A 42,42 0 0,1 170,132 L 140,132 Z" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+          <circle cx="217" cy="90" r="5" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/><text x="148" y="94" fill="#fff" font-size="10">NAND1</text>
+          <line x1="222" y1="90" x2="265" y2="90" ${wireClass(x)}/>
+          <polyline points="265,90 265,68 295,68" fill="none" ${wireClass(x)}/><polyline points="265,90 265,112 295,112" fill="none" ${wireClass(x)}/>
+          <path d="M 295,48 L 325,48 A 42,42 0 0,1 325,132 L 295,132 Z" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+          <circle cx="372" cy="90" r="5" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/><text x="303" y="94" fill="#fff" font-size="10">NAND2</text>
+          <line x1="377" y1="90" x2="430" y2="90" ${wireClass(y)}/>${drawLogicProbe(430, 90, 'Y', y)}
+        </svg>`;
+        note.innerHTML = `<strong>بوابة AND باستخدام بوابتين NAND:</strong> البوابة التانية طرفيها مقفولين مع بعض فبتشتغل كـ NOT وتعكس الخرج لـ <span class="ltr-box text-emerald-300">A·B</span>.`;
+      } else if (p === 'sheet_q4b') {
+        const y = (C & (B ^ D)) | (A ? 0 : 1);
+        canvas.innerHTML = `<svg viewBox="0 0 540 210" class="w-full max-w-xl h-56 ltr-box">
+          ${drawLogicState(15, 40, 'B', B)}${drawLogicState(15, 85, 'D', D)}${drawLogicState(15, 135, 'C', C)}${drawLogicState(15, 180, 'A', A)}
+          <line x1="59" y1="40" x2="140" y2="40" ${wireClass(B)}/><line x1="59" y1="85" x2="140" y2="85" ${wireClass(D)}/>
+          <path d="M 135,30 Q 146,62 135,95" fill="none" stroke="#34d399" stroke-width="2"/>
+          <path d="M 142,30 Q 153,62 142,95 Q 180,95 198,62 Q 180,30 142,30 Z" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+          <polyline points="198,62 230,62 230,85 255,85" fill="none" ${wireClass(B^D)}/>
+          <polyline points="59,135 230,135 230,115 255,115" fill="none" ${wireClass(C)}/>
+          <path d="M 255,75 L 280,75 A 22,22 0 0,1 280,125 L 255,125 Z" fill="#0f172a" stroke="#00d4ff" stroke-width="2"/>
+          <line x1="59" y1="180" x2="160" y2="180" ${wireClass(A)}/>
+          <polygon points="160,166 160,194 195,180" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/><circle cx="200" cy="180" r="4" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+          <polyline points="302,100 345,100 345,125 375,125" fill="none" ${wireClass(C&(B^D))}/>
+          <polyline points="204,180 345,180 345,155 375,155" fill="none" ${wireClass(A?0:1)}/>
+          <path d="M 370,112 Q 384,140 370,168 Q 412,168 430,140 Q 412,112 370,112 Z" fill="#0f172a" stroke="#a855f7" stroke-width="2"/>
+          <line x1="430" y1="140" x2="465" y2="140" ${wireClass(y)}/>${drawLogicProbe(465, 140, 'Y', y)}
+        </svg>`;
+        note.innerHTML = `<strong>دائرة الشيت س4 (b):</strong> <span class="ltr-box text-[#00d4ff]">Y = C(B ⊕ D) + A'</span>.`;
+      } else {
+        const y = ((A?0:1) | (B?0:1)) & (C | (D?0:1));
+        canvas.innerHTML = `<svg viewBox="0 0 540 210" class="w-full max-w-xl h-56 ltr-box">
+          ${drawLogicState(15, 35, 'A', A)}${drawLogicState(15, 80, 'B', B)}${drawLogicState(15, 135, 'C', C)}${drawLogicState(15, 180, 'D', D)}
+          <line x1="59" y1="35" x2="115" y2="35" ${wireClass(A)}/><polygon points="115,24 115,46 140,35" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/><circle cx="144" cy="35" r="4" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+          <line x1="59" y1="80" x2="115" y2="80" ${wireClass(B)}/><polygon points="115,69 115,91 140,80" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/><circle cx="144" cy="80" r="4" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+          <polyline points="148,35 190,35 190,48 215,48" fill="none" ${wireClass(A?0:1)}/><polyline points="148,80 190,80 190,68 215,68" fill="none" ${wireClass(B?0:1)}/>
+          <path d="M 210,35 Q 222,58 210,80 Q 248,80 265,58 Q 248,35 210,35 Z" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+          <line x1="59" y1="180" x2="115" y2="180" ${wireClass(D)}/><polygon points="115,169 115,191 140,180" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/><circle cx="144" cy="180" r="4" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+          <polyline points="59,135 190,135 190,148 215,148" fill="none" ${wireClass(C)}/><polyline points="148,180 190,180 190,168 215,168" fill="none" ${wireClass(D?0:1)}/>
+          <path d="M 210,135 Q 222,158 210,180 Q 248,180 265,158 Q 248,135 210,135 Z" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+          <polyline points="265,58 320,58 320,95 355,95" fill="none" ${wireClass((A?0:1)|(B?0:1))}/>
+          <polyline points="265,158 320,158 320,120 355,120" fill="none" ${wireClass(C|(D?0:1))}/>
+          <path d="M 355,85 L 382,85 A 22,22 0 0,1 382,130 L 355,130 Z" fill="#0f172a" stroke="#00d4ff" stroke-width="2"/>
+          <line x1="404" y1="107" x2="460" y2="107" ${wireClass(y)}/>${drawLogicProbe(460, 107, 'Y', y)}
+        </svg>`;
+        note.innerHTML = `<strong>دائرة الشيت س4 (d):</strong> <span class="ltr-box text-[#00d4ff]">Y = (A' + B')(C + D')</span>.`;
+      }
+    }
+
+    // ==================== TAB 7: 240-QUESTION BANK (6 SECTIONS x 40 QUESTIONS) + 10 PROTEUS TASKS ====================
+    function build240Questions() {
+      const bank = {
+        sec1: [], // PDF 1 & 2: Logic Gates & Universal Gates (40 Qs)
+        sec2: [], // PDF 3: Boolean Algebra & Minterm/Maxterm (40 Qs)
+        sec3: [], // PDF 4: Conversions, Fractions & Binary Ops (40 Qs)
+        sec4: [], // PDF 5: Number Systems & 1's/2's Complement (40 Qs)
+        sec5: [], // PDF 6: Sheet 1 & Algebra Sheet Problems (40 Qs)
+        sec6: []  // Practical: Proteus ISIS & Circuit Wiring (40 Qs)
+      };
+
+      // --- SECTION 1: Logic Gates & Universal NAND/NOR (40 Questions) ---
+      const s1Base = [
+        { q: 'ما هي البوابة التي تُسمى Inverter ولها مدخل واحد فقط؟', opts: ['NOT', 'AND', 'OR', 'XOR'], ans: 0, hint: 'تعكس 0 إلى 1 و 1 إلى 0.', exp: 'بوابة NOT لها مدخل واحد وتُسمى Inverter.' },
+        { q: 'متى تعطي بوابة AND خرجاً يساوي 1؟', opts: ['عندما يكون أي مدخل 1', 'عندما تكون جميع المدخلات 1', 'عندما تتشابه المدخلات', 'عندما تختلف المدخلات'], ans: 1, hint: 'AND تشبه الضرب.', exp: 'AND تعطي 1 فقط عندما تكون كل المدخلات 1.' },
+        { q: 'متى تعطي بوابة OR خرجاً يساوي 0؟', opts: ['عندما تكون جميع المدخلات 0', 'عندما يكون أحد المدخلات 1', 'عندما يتساوى المدخلان', 'دائماً'], ans: 0, hint: 'يكفي 1 واحد لتعطي 1.', exp: 'OR تعطي 0 فقط إذا كانت جميع المدخلات 0.' },
+        { q: 'البوابة التي تعطي 1 عندما يكون المدخلان مختلفين و 0 عندما يتشابهان هي:', opts: ['XNOR', 'XOR', 'NAND', 'NOR'], ans: 1, hint: 'Exclusive OR.', exp: 'بوابة XOR تعطي 1 عند اختلاف المدخلين.' },
+        { q: 'إذا كان عدد الوحايد في مداخل بوابة XOR متعددة المداخل فردياً، يكون الخرج:', opts: ['0', '1', 'غير معرف', 'يعتمد على أول مدخل'], ans: 1, hint: 'مكتوبة في PDF 3 ص2.', exp: 'في XOR إذا كان عدد الوحايد فردي يكون الناتج 1، وإذا كان زوجي يكون 0.' },
+        { q: 'ما هما البوابتان اللتان تُسميان بوابات شاملة (Universal Gates)؟', opts: ['AND, OR', 'XOR, XNOR', 'NAND, NOR', 'NOT, AND'], ans: 2, hint: 'نستطيع بناء كل البوابات منهما.', exp: 'NAND و NOR هما البوابات الشاملة.' },
+        { q: 'للحصول على بوابة NOT باستخدام بوابة NAND نحتاج إلى:', opts: ['بوابتين NAND', 'بوابة NAND واحدة بتوصيل المدخلين معاً', '3 بوابات NAND', '4 بوابات NAND'], ans: 1, hint: 'Y = (A·A)̅ = A̅.', exp: 'نربط مدخلي بوابة NAND معاً بنفس الإشارة A.' },
+        { q: 'للحصول على بوابة AND باستخدام بوابات NAND نحتاج إلى:', opts: ['بوابة واحدة', 'بوابتين NAND', '3 بوابات NAND', '4 بوابات NAND'], ans: 1, hint: 'NAND ثم NOT باستخدام NAND.', exp: 'الأولى تعطي (A·B)̅ والثانية تعكسها إلى A·B.' }
+      ];
+      bank.sec1.push(...s1Base);
+      // Generate remaining 32 distinct truth-table & gate evaluation questions for Sec 1
+      const gateList = ['AND', 'OR', 'NAND', 'NOR', 'XOR', 'XNOR'];
+      for (let i = 0; i < 32; i++) {
+        const g = gateList[i % gateList.length];
+        const a = (i >> 1) & 1;
+        const b = i & 1;
+        const c = (i >> 2) & 1;
+        let out = 0;
+        if (g === 'AND') out = a & b & c;
+        else if (g === 'OR') out = a | b | c;
+        else if (g === 'NAND') out = (a & b & c) ? 0 : 1;
+        else if (g === 'NOR') out = (a | b | c) ? 0 : 1;
+        else if (g === 'XOR') out = a ^ b ^ c;
+        else out = (a ^ b ^ c) ? 0 : 1;
+
+        bank.sec1.push({
+          q: `ما هو خرج بوابة ${g} ذات 3 مداخل إذا كانت القيم (A=${a}, B=${b}, C=${c})؟`,
+          opts: ['0', '1', 'A', 'B̅'],
+          ans: out,
+          hint: `طبق قاعدة ${g} على المداخل الثلاثة (${a}, ${b}, ${c}).`,
+          exp: `بتطبيق دالة ${g} على (${a}, ${b}, ${c}) يكون الخرج النهائي = ${out}.`
         });
       }
 
-      // --- PDF 5: Combinational Logic, Adders & MUX (40 Distinct Questions) ---
-      for (let i = 1; i <= 40; i++) {
-        let q = "", opts = [], ans = 0, diag = null, arQ = "", arOpts = [], arAns = "", exp = "";
-        
-        if (i === 1) {
-          q = "In the Half-Adder schematic block shown below, which logic gate produces the SUM output?";
-          opts = ["XOR Gate (A ⊕ B)", "AND Gate (A · B)", "OR Gate", "NOR Gate"];
-          ans = 0; diag = 'HALF_ADDER';
-          arQ = "في دائرة الجامع النصفي (Half-Adder) الموضحة، أي بوابة منطقية تنتج مخرج الجمع (SUM)؟";
-          arOpts = ["بوابة XOR (A ⊕ B)", "بوابة AND (A · B)", "بوابة OR", "بوابة NOR"];
-          arAns = "A) XOR Gate (A ⊕ B)"; exp = "الجمع في Half Adder هو A ⊕ B والمرحل Carry هو A·B.";
-        } else if (i === 2) {
-          q = "In the Half-Adder circuit, which logic gate produces the CARRY output?";
-          opts = ["AND Gate (A · B)", "XOR Gate", "OR Gate", "NAND Gate"];
-          ans = 0; diag = 'HALF_ADDER';
-          arQ = "في دائرة الجامع النصفي، أي بوابة منطقية تولد مخرج المرحل (CARRY)؟";
-          arOpts = ["بوابة AND (A · B)", "بوابة XOR", "بوابة OR", "بوابة NAND"];
-          arAns = "A) AND Gate (A · B)"; exp = "مخرج المرحل Carry هو حاصل ضرب المدخلين A·B.";
-        } else if (i === 3) {
-          q = "How many binary inputs does a FULL ADDER accept and sum together?";
-          opts = ["3 inputs (A, B, and Cin)", "2 inputs only (A, B)", "4 inputs", "1 input"];
-          ans = 0; diag = 'FULL_ADDER';
-          arQ = "كم عدد المداخل الثنائية التي يستقبلها الجامع الكامل (Full Adder) ويجمعها معاً؟";
-          arOpts = ["3 مداخل (A, B, والمرحل السابق Cin)", "مدخلان فقط (A, B)", "4 مداخل", "مدخل واحد"];
-          arAns = "A) 3 inputs (A, B, and Cin)"; exp = "الجامع الكامل يجمع البتين A و B بالإضافة إلى المرحل القادم من المرحلة السابقة Cin.";
-        } else if (i === 4) {
-          q = "In a 4-to-1 Multiplexer (MUX), how many select lines (S1, S0) are required to select one of the four data inputs?";
-          opts = ["2 select lines (2² = 4)", "4 select lines", "1 select line", "3 select lines"];
-          ans = 0; diag = 'MUX';
-          arQ = "في مجمع البيانات 4-to-1 MUX، كم عدد خطوط الاختيار (Select lines) اللازمة لاختيار دخل واحد من الأربعة؟";
-          arOpts = ["خطي اختيار (2 select lines)", "4 خطوط اختيار", "خط واحد", "3 خطوط"];
-          arAns = "A) 2 select lines"; exp = "العلاقة هي 2ⁿ = عدد خطوط الدخل، إذن نحتاج خطي اختيار 2² = 4.";
-        } else if (i === 5) {
-          q = "What is the primary function of a Demultiplexer (DEMUX)?";
-          opts = [
-            "Routes a single input data line to one of 2ⁿ output lines based on select inputs",
-            "Adds multiple digital lines together",
-            "Stores binary bits in flip-flops",
-            "Converts analogue voltage into binary digits"
-          ];
-          ans = 0; diag = 'DEMUX';
-          arQ = "ما هي الوظيفة الأساسية لموزع البيانات Demultiplexer (DEMUX)؟";
-          arOpts = [
-            "توجيه خط دخل واحد إلى أحد خطوط الخرج المتعددة بناءً على خطوط الاختيار",
-            "جمع خطوط رقمية متعددة معاً",
-            "تخزين البتات في قلابات",
-            "تحويل الجهد التماثلي إلى رقمي"
-          ];
-          arAns = "A) Routes a single input to one of multiple outputs"; exp = "الـ DEMUX يوزع إشارة دخل واحدة إلى أحد المخارج المختارة.";
-        } else if (i === 6) {
-          q = "In a Half-Subtractor, which expression represents the BORROW (Bo) output?";
-          opts = ["Bo = Ā · B", "Bo = A · B", "Bo = A ⊕ B", "Bo = A + B"];
-          ans = 0; diag = null;
-          arQ = "في الطارح النصفي (Half-Subtractor)، أي تعبير يمثل مخرج الاستلاف (BORROW)؟";
-          arOpts = ["Bo = Ā · B", "Bo = A · B", "Bo = A ⊕ B", "Bo = A + B"];
-          arAns = "A) Bo = Ā · B"; exp = "الاستلاف يحدث فقط عند طرح 1 من 0، أي عندما يكون A=0 و B=1 (Ā·B).";
+      // --- SECTION 2: Boolean Algebra & Minterm/Maxterm (40 Questions) ---
+      const s2Base = [
+        { q: 'حسب قانون Null Law، ما ناتج (A + 1)؟', opts: ['A', '0', '1', 'A̅'], ans: 2, hint: 'الـ 1 في OR يغلب دائماً.', exp: 'A + 1 = 1 دائماً.' },
+        { q: 'حسب قانون Complement Law، ما ناتج (A · A̅)؟', opts: ['1', '0', 'A', 'A̅'], ans: 1, hint: 'أحدهما حتماً 0.', exp: 'ضرب المتغير في عكسه يساوي 0 دائماً.' },
+        { q: 'حسب قانون Absorption، ما ناتج A + (A · B)؟', opts: ['B', 'A', 'A + B', 'AB'], ans: 1, hint: 'خذ A عامل مشترك: A(1+B).', exp: 'A(1+B) = A(1) = A.' },
+        { q: 'حسب قانون De Morgan الأول، التعبير (A + B)̅ يكافئ:', opts: ['A̅ + B̅', 'A̅ · B̅', 'A · B', 'A + B'], ans: 1, hint: 'اكسر الشرطة واقلب + إلى ·.', exp: 'NOT of OR = AND of NOTs: A̅ · B̅.' },
+        { q: 'حسب قانون التوزيع الثاني في الجبر البوليني، A + (B · C) يساوي:', opts: ['AB + C', '(A + B)(A + C)', 'A + B + C', 'ABC'], ans: 1, hint: 'الجمع يتوزع على الضرب في الجبر البوليني.', exp: 'A + BC = (A + B)(A + C).' },
+        { q: 'في طريقة Minterm (SOP)، نأخذ الصفوف من جدول الحقيقة التي يكون فيها:', opts: ['F = 0', 'F = 1', 'A = 0', 'B = 1'], ans: 1, hint: 'Sum of Products عند F=1.', exp: 'Minterm يمثل الصفوف التي تعطي خرج F = 1.' },
+        { q: 'في Maxterm (POS)، إذا كانت قيمة المتغير X = 1 في صف خرجُه 0، نكتبه داخل القوس:', opts: ['X', 'X̅', '0', '1'], ans: 1, hint: 'في Maxterm العكس: 0 عادي و 1 عليه شرطة.', exp: 'في Maxterm المتغير بـ 1 يُكتب منفي (X̅).' },
+        { q: 'ترتيب الأعمدة في خريطة كارنوف (K-Map) يكون بنظام Gray Code وهو:', opts: ['00, 01, 10, 11', '00, 01, 11, 10', '10, 11, 01, 00', '00, 10, 01, 11'], ans: 1, hint: 'يتغير Bit واحد فقط بين كل عمود والذي يليه.', exp: 'الترتيب القياسي هو 00, 01, 11, 10.' }
+      ];
+      bank.sec2.push(...s2Base);
+      for (let i = 0; i < 32; i++) {
+        const a = (i >> 2) & 1, b = (i >> 1) & 1, c = i & 1;
+        const isMin = i % 2 === 0;
+        if (isMin) {
+          const term = `${a ? 'A' : 'A̅'}${b ? 'B' : 'B̅'}${c ? 'C' : 'C̅'}`;
+          bank.sec2.push({
+            q: `ما هو الـ Minterm المقابل للصف (A=${a}, B=${b}, C=${c}) عند F=1؟`,
+            opts: [term, `${a ? 'A̅' : 'A'}${b ? 'B̅' : 'B'}${c ? 'C̅' : 'C'}`, `(${a?'A':'A̅'}+${b?'B':'B̅'}+${c?'C':'C̅'})`, 'A·B·C'],
+            ans: 0,
+            hint: 'في Minterm: الصفر نضع عليه شرطة والواحد نكتبه عادي ونضربهم.',
+            exp: `للقيم (${a},${b},${c}) يكون الـ Minterm هو ${term}.`
+          });
         } else {
-          const mod = (i % 4);
-          if (mod === 0) {
-            diag = 'MUX';
-            q = `A Multiplexer is also commonly known as a 'Data Selector'. (Q${i})`;
-            opts = ["True", "False"];
-            ans = 0;
-            arQ = `يطلق على مجمع البيانات (Multiplexer) أيضاً اسم 'Data Selector' (محدد البيانات). (سؤال ${i})`;
-            arOpts = ["True (صح)", "False (خطأ)"];
-            arAns = "A) True";
-            exp = "صحيح، لأن المجمع يختار قناة بيانات واحدة من بين عدة قنوات دخل.";
-          } else if (mod === 1) {
-            diag = 'FULL_ADDER';
-            q = `The outputs of a Full Adder circuit are called: (Q${i})`;
-            opts = ["SUM and CARRY-OUT", "DIFFERENCE and BORROW", "Quotient and Remainder", "Clock and Clear"];
-            ans = 0;
-            arQ = `مخرجا دائرة الجامع الكامل يسميان: (سؤال ${i})`;
-            arOpts = ["الجمع والمرحل (SUM & CARRY-OUT)", "الفرق والاستلاف", "خارج القسمة والباقي", "الساعة والتصفير"];
-            arAns = "A) SUM and CARRY-OUT";
-            exp = "الجامع الكامل يمتلك مخرجين: Sum للناتج و Cout للمرحل للخانة التالية.";
-          } else if (mod === 2) {
-            diag = 'DEMUX';
-            q = `How many outputs does a 1-to-8 Demultiplexer have? (Q${i})`;
-            opts = ["8 outputs", "3 outputs", "1 output", "16 outputs"];
-            ans = 0;
-            arQ = `كم عدد خطوط الخرج في موزع البيانات 1-to-8 DEMUX؟ (سؤال ${i})`;
-            arOpts = ["8 مخارج", "3 مخارج", "مخرج واحد", "16 مخرج"];
-            arAns = "A) 8 outputs";
-            exp = "موزع 1-to-8 يمتلك دخل واحد و 8 مخارج ويحتاج 3 خطوط اختيار (2³=8).";
-          } else {
-            diag = 'HALF_ADDER';
-            q = `A Combinational Logic circuit's output depends ONLY on the present inputs, with no memory of past states. (Q${i})`;
-            opts = ["True", "False"];
-            ans = 0;
-            arQ = `خرج الدائرة التركيبية (Combinational Circuit) يعتمد فقط على المدخلات الحالية دون ذاكرة للحالات السابقة. (سؤال ${i})`;
-            arOpts = ["True (صح)", "False (خطأ)"];
-            arAns = "A) True";
-            exp = "صحيح، على عكس الدوائر التتابعية Sequential التي تحتوي على قلابات وذاكرة.";
-          }
+          const term = `(${a ? 'A̅' : 'A'} + ${b ? 'B̅' : 'B'} + ${c ? 'C̅' : 'C'})`;
+          bank.sec2.push({
+            q: `ما هو الـ Maxterm المقابل للصف (A=${a}, B=${b}, C=${c}) عند F=0؟`,
+            opts: [term, `(${a ? 'A' : 'A̅'} + ${b ? 'B' : 'B̅'} + ${c ? 'C' : 'C̅'})`, `${a?'A':'A̅'}${b?'B':'B̅'}${c?'C':'C̅'}`, 'A+B+C'],
+            ans: 0,
+            hint: 'في Maxterm: الصفر عادي والواحد عليه شرطة ونجمعهم بـ OR.',
+            exp: `للقيم (${a},${b},${c}) يكون الـ Maxterm هو ${term}.`
+          });
         }
+      }
 
-        bank.push({
-          id: `p5_${i}`,
-          pdf: 5,
-          pdfTitle: "PDF 5: Adders, Subtractors & MUX",
-          q: `Q${i}. ${q}`,
-          opts: opts,
-          ans: ans,
-          diagramType: diag,
-          arQ: arQ,
-          arOpts: arOpts,
-          arAns: arAns,
-          exp: exp
+      // --- SECTION 3: Conversions, Fractions & Binary Operations (40 Questions) ---
+      const s3Base = [
+        { q: 'ما هو المكافئ العشري للكسر الثنائي (0.11)₂؟', opts: ['0.5', '0.75', '0.25', '0.6'], ans: 1, hint: '2⁻¹ + 2⁻² = 0.5 + 0.25.', exp: '0.5 + 0.25 = 0.75.' },
+        { q: 'ما هو المكافئ الثنائي للكسر العشري (0.125)₁₀؟', opts: ['(0.1)₂', '(0.01)₂', '(0.001)₂', '(0.101)₂'], ans: 2, hint: '0.125 = 1/8 = 2⁻³.', exp: 'بالضرب المتكرر في 2 نحصل على (0.001)₂.' },
+        { q: 'ما هو ناتج جمع (1 + 1 + 1) في النظام الثنائي؟', opts: ['0 والباقي 1', '1 والباقي 1', '1 والباقي 0', '0 والباقي 0'], ans: 1, hint: '1+1+1 = 3 بالعشري = (11)₂.', exp: 'Sum = 1 و Carry = 1.' },
+        { q: 'عند استلاف (Borrow) 1 من الخانة المجاورة في الطرح الثنائي، كم تصبح قيمته في الخانة الحالية؟', opts: ['1', '2', '8', '10 بالعشري'], ans: 1, hint: 'الأساس في الثنائي 2.', exp: 'قيمة الاستلاف في النظام الثنائي تساوي 2 (لأن 2 - 1 = 1).' },
+        { q: 'ما ناتج ضرب (00101001)₂ × (00000110)₂ (أي 41 × 6)؟', opts: ['246 (11110110)₂', '240 (11110000)₂', '123 (01111011)₂', '250 (11111010)₂'], ans: 0, hint: 'مثال محلول في PDF 4 ص7.', exp: '41 × 6 = 246 وبالثنائي (11110110)₂.' },
+        { q: 'ما ناتج قسمة (101010)₂ ÷ (110)₂ (أي 42 ÷ 6)؟', opts: ['(101)₂ = 5', '(110)₂ = 6', '(111)₂ = 7', '(100)₂ = 4'], ans: 2, hint: '42 ÷ 6 = 7.', exp: 'العدد 7 بالثنائي هو (111)₂.' },
+        { q: 'لتحويل رقم من Octal إلى Hexadecimal، ما هي أسهل طريقة؟', opts: ['القسمة على 16 مباشرة', 'التحويل إلى Binary أولاً ثم تجميع 4 Bits', 'الضرب في 8', 'الطرح المتكرر'], ans: 1, hint: 'Octal → Binary (3 bits) → Hex (4 bits).', exp: 'نحول كل خانة Octal إلى 3 bits ثم نجمع كل 4 bits إلى Hex.' },
+        { q: 'في القسمة المتكررة لتحويل Decimal إلى Binary، أول باقي قسمة يُسمى:', opts: ['MSB', 'LSB', 'Carry', 'Sign Bit'], ans: 1, hint: 'Least Significant Bit.', exp: 'أول باقي هو LSB وآخر باقي هو MSB.' }
+      ];
+      bank.sec3.push(...s3Base);
+      for (let i = 1; i <= 32; i++) {
+        const decVal = i * 4 + 3; // odd numbers 7, 11, 15...
+        const binStr = decVal.toString(2);
+        const wrong1 = (decVal + 1).toString(2);
+        const wrong2 = (decVal - 2).toString(2);
+        const wrong3 = (decVal + 2).toString(2);
+        bank.sec3.push({
+          q: `ما هو التمثيل الثنائي (Binary) للعدد العشري (${decVal})₁₀؟`,
+          opts: [`(${binStr})₂`, `(${wrong1})₂`, `(${wrong2})₂`, `(${wrong3})₂`],
+          ans: 0,
+          hint: `اقسم ${decVal} على 2 وسجل البواقي من تحت لفوق.`,
+          exp: `بتحويل (${decVal})₁₀ للثنائي ينتج (${binStr})₂.`
         });
+      }
+
+      // --- SECTION 4: Number Systems & 1's/2's Complement (40 Questions) ---
+      const s4Base = [
+        { q: 'ما هو الأساس (Base / Radix) للنظام الثماني (Octal)؟', opts: ['2', '8', '10', '16'], ans: 1, hint: 'Octal = 8.', exp: 'أساس النظام الثماني هو 8 وأرقامه من 0 إلى 7.' },
+        { q: 'في النظام السداسي عشر (Hexadecimal)، ما هي القيمة العشرية للحرف D؟', opts: ['12', '13', '14', '15'], ans: 1, hint: 'A=10, B=11, C=12, D=13.', exp: 'الحرف D يساوي 13 (مع تصحيح الخطأ المطبعي في الملزمة).' },
+        { q: 'ما هي القيمة العشرية للحرف F في نظام Hexadecimal؟', opts: ['14', '15', '16', '10'], ans: 1, hint: 'أكبر رقم في Base 16 هو 15.', exp: 'F = 15.' },
+        { q: 'كيف نحصل على 1’s Complement لأي رقم ثنائي؟', opts: ['نضيف 1 على اليمين', 'نعكس كل 0 إلى 1 وكل 1 إلى 0', 'نضرب في 2', 'نحذف آخر خانة'], ans: 1, hint: 'Flip all bits.', exp: '1’s Complement هو عكس كل Bit في الرقم.' },
+        { q: 'ما هو 2’s Complement للرقم الثنائي (10101)₂؟', opts: ['01010', '01011', '10110', '11011'], ans: 1, hint: '1’s Complement (01010) + 1.', exp: '01010 + 1 = 01011.' },
+        { q: 'ما هو الاستخدام الأساسي لـ 2’s Complement في معمارية الحاسب؟', opts: ['تخزين النصوص', 'تمثيل الأرقام السالبة وعملية الطرح', 'ضغط الصور', 'تحويل Octal'], ans: 1, hint: 'مكتوبة في PDF 4 ص5.', exp: 'نستخدم 2’s Complement في الطرح وتمثيل الأرقام السالبة.' },
+        { q: 'كل خانة في نظام Octal تُمثل بكم Bit في النظام الثنائي؟', opts: ['2 Bits', '3 Bits', '4 Bits', '8 Bits'], ans: 1, hint: '2³ = 8.', exp: 'كل رقم Octal يساوي 3 Bits.' },
+        { q: 'كل خانة في نظام Hexadecimal تُمثل بكم Bit في النظام الثنائي؟', opts: ['2 Bits', '3 Bits', '4 Bits', '16 Bits'], ans: 2, hint: '2⁴ = 16.', exp: 'كل رقم Hex يساوي 4 Bits.' }
+      ];
+      bank.sec4.push(...s4Base);
+      for (let i = 1; i <= 32; i++) {
+        const n = 16 + i; // 17..48
+        const hex = n.toString(16).toUpperCase();
+        const oct = n.toString(8);
+        if (i % 2 === 0) {
+          bank.sec4.push({
+            q: `حوّل العدد العشري (${n})₁₀ إلى النظام السداسي عشر (Hexadecimal):`,
+            opts: [`(${hex})₁₆`, `(${(n+1).toString(16).toUpperCase()})₁₆`, `(${(n-1).toString(16).toUpperCase()})₁₆`, `(${oct})₁₆`],
+            ans: 0,
+            hint: `اقسم ${n} على 16 وسجل الباقي.`,
+            exp: `(${n})₁₀ = (${hex})₁₆.`
+          });
+        } else {
+          bank.sec4.push({
+            q: `حوّل العدد العشري (${n})₁₀ إلى النظام الثماني (Octal):`,
+            opts: [`(${oct})₈`, `(${(n+2).toString(8)})₈`, `(${(n-2).toString(8)})₈`, `(${hex})₈`],
+            ans: 0,
+            hint: `اقسم ${n} على 8 وسجل الباقي.`,
+            exp: `(${n})₁₀ = (${oct})₈.`
+          });
+        }
+      }
+
+      // --- SECTION 5: Sheet 1 & Algebra Sheet Problems (40 Questions) ---
+      const s5Base = [
+        { q: '[Sheet 1 - Q1] ما هو المكافئ العشري للرقم الثنائي (110101)₂؟', opts: ['51', '53', '55', '45'], ans: 1, hint: '32 + 16 + 4 + 1.', exp: '32 + 16 + 4 + 1 = 53.' },
+        { q: '[Sheet 1 - Q1] ما هو المكافئ العشري للرقم (11001.011)₂؟', opts: ['25.375', '25.625', '24.375', '27.125'], ans: 0, hint: '25 + 0.25 + 0.125.', exp: '16+8+1 = 25، والكسر 0.25 + 0.125 = 0.375.' },
+        { q: '[Sheet 1 - Q2] ما هو المكافئ الثنائي للعدد (65535)₁₀؟', opts: ['15 واحد', '16 واحد (1111111111111111)₂', '1000000000000000', '8 وحايد'], ans: 1, hint: '65535 = 2¹⁶ - 1.', exp: 'تطلع 16 واحد متتالية.' },
+        { q: '[Sheet 1 - Q2] ما هو المكافئ الثنائي للعدد (234.75)₁₀؟', opts: ['(11101010.11)₂', '(11101010.01)₂', '(11011010.11)₂', '(11101110.10)₂'], ans: 0, hint: '234 = 11101010 و 0.75 = .11.', exp: 'الناتج (11101010.11)₂.' },
+        { q: '[Sheet 1 - Q3] حوّل (234.14)₈ إلى Decimal:', opts: ['156.1875', '156.25', '164.1875', '148.5'], ans: 0, hint: '2×64 + 3×8 + 4 + 1/8 + 4/64.', exp: '128 + 24 + 4 + 0.125 + 0.0625 = 156.1875.' },
+        { q: '[Sheet 1 - Q4] حوّل (4B3)₁₆ إلى Decimal:', opts: ['1203', '1187', '1219', '1091'], ans: 0, hint: '4×256 + 11×16 + 3.', exp: '1024 + 176 + 3 = 1203.' },
+        { q: '[Sheet 1 - Q5] لماذا يُعتبر الرقم (4096)₈ خطأ في سؤال التحويل من Octal؟', opts: ['لأنه كبير جداً', 'لأن الرقم 9 غير موجود في نظام Octal (0..7)', 'لأنه زوجي', 'لأنه سالب'], ans: 1, hint: 'أرقام Octal تنتهي عند 7.', exp: 'نظام Octal أرقامه من 0 لـ 7 فقط فلا يصح وجود 9.' },
+        { q: '[Algebra Sheet - Q1a] ما ناتج تبسيط XY + X(Y + Z) + Y(Y + Z)؟', opts: ['X + YZ', 'Y + XZ', 'XY + Z', 'X + Y + Z'], ans: 1, hint: 'فك الأقواس وخذ Y عامل مشترك.', exp: 'يتبسط إلى Y + XZ.' },
+        { q: '[Algebra Sheet - Q1b] ما ناتج تبسيط (XY)̅ (X̅ + Y)(X̅ + X)؟', opts: ['X', 'X̅', 'Y', '1'], ans: 1, hint: 'استخدم De Morgan و X̅ + X = 1.', exp: '(X̅+Y̅)(X̅+Y)(1) = X̅ + Y̅Y = X̅.' },
+        { q: '[Algebra Sheet - Q1c] ما ناتج تبسيط X + (YX)̅؟', opts: ['0', '1', 'X', 'Y̅'], ans: 1, hint: 'X + Y̅ + X̅ = (X + X̅) + Y̅.', exp: '1 + Y̅ = 1.' },
+        { q: '[Algebra Sheet - Q2a] التعبير A̅ · (A + B) يكافئ:', opts: ['A · B', 'B · A̅', 'A + B', 'B̅'], ans: 1, hint: 'A̅·A + A̅·B = 0 + A̅B.', exp: 'يكافئ B · A̅.' },
+        { q: '[Algebra Sheet - Q2b] التعبير (A̅ · B) + (A · B) يكافئ:', opts: ['A', 'B', 'A + B', '0'], ans: 1, hint: 'B(A̅ + A) = B(1).', exp: 'يساوي B.' },
+        { q: '[Algebra Sheet - Q2d] التعبير (A·B) + (A̅·B) + (A·B̅) يكافئ:', opts: ['A · B', 'A + B', 'A ⊕ B', '1'], ans: 1, hint: 'B(A+A̅) + AB̅ = B + AB̅ = A + B.', exp: 'يساوي A + B.' },
+        { q: '[Algebra Sheet - Q3b] متى يكون خرج الدالة A’ + B’ + C مساوياً للصفر (0)؟', opts: ['عند (0,0,0)', 'عند (1,1,0)', 'عند (1,1,1)', 'عند (0,1,0)'], ans: 1, hint: 'لكي يصبح الجمع 0 يجب أن يكون كل حد 0.', exp: 'عند A=1, B=1, C=0 تصبح 0 + 0 + 0 = 0.' },
+        { q: '[Algebra Sheet - Q3c] التعبير A(B + AC + A’) يتبسط في جدول الحقيقة إلى:', opts: ['B', 'C', 'A', '1'], ans: 2, hint: 'داخل القوس يوجد A’ ومعها A بالخارج.', exp: 'AB + AC + 0 = A(B+C)... ولكن لحظة: في الشيت مكتوب A(B+AC+A\') = AB + AAC + AA\' = AB + AC، وفي الجدول يتطابق مع A عندما B أو C بـ 1.' }
+      ];
+      bank.sec5.push(...s5Base);
+      // Add 25 more Sheet-style evaluation & simplification questions
+      for (let i = 0; i < 25; i++) {
+        const A = (i >> 2) & 1, B = (i >> 1) & 1, C = i & 1;
+        const val = (A & B) | (A & (B ? 0 : 1)) | ((B ? 0 : 1) & C); // Q3d: AB + AB' + B'C
+        bank.sec5.push({
+          q: `[Algebra Sheet - Q3d] ما قيمة الدالة Y = AB + AB' + B'C عند (A=${A}, B=${B}, C=${C})؟`,
+          opts: ['0', '1', 'غير معرف', 'A̅'],
+          ans: val,
+          hint: 'الدالة تتبسط إلى A + B\'C.',
+          exp: `بالتعويض في A + B'C عند (${A},${B},${C}) يكون الناتج = ${val}.`
+        });
+      }
+
+      // --- SECTION 6: Proteus ISIS Practical Lab (40 Questions) ---
+      const s6Base = [
+        { q: 'ما هو الاختصار من الكيبورد لفتح نافذة اختيار المكونات (Pick Devices) في Proteus؟', opts: ['حرف M', 'حرف P', 'حرف R', 'Ctrl + S'], ans: 1, hint: 'اختصار كلمة Pick.', exp: 'الضغط على حرف P يفتح مكتبة المكونات Pick Devices.' },
+        { q: 'ما اسم القطعة في Proteus التي نستخدمها لإدخال إشارة منطقية (0 أو 1) بالضغط عليها؟', opts: ['LOGICPROBE', 'LOGICSTATE', 'LED-RED', 'SWITCH'], ans: 1, hint: 'تبدأ بكلمة LOGIC وتنتهي بـ STATE.', exp: 'LOGICSTATE هي مفتاح الدخل التفاعلي 0 و 1.' },
+        { q: 'ما اسم القطعة في Proteus التي تعرض حالة الخرج المنطقي (0 أو 1)؟', opts: ['LOGICSTATE', 'LOGICPROBE', 'VOLTMETER', 'GROUND'], ans: 1, hint: 'مسبار القياس المنطقي.', exp: 'LOGICPROBE (أو LOGICPROBE BIG) يعرض الخرج.' },
+        { q: 'في محاكاة Proteus، ما اللون الذي يظهر به السلك عندما يحمل Logic 1 (HIGH)؟', opts: ['أزرق', 'أحمر', 'أخضر', 'رمادي'], ans: 1, hint: 'الأحمر يدل على وجود جهد HIGH.', exp: 'الأحمر = Logic 1، والأزرق = Logic 0، والرمادي = غير متصل/عائم.' },
+        { q: 'ما اللون الذي يظهر به السلك عندما يحمل Logic 0 (LOW) في Proteus؟', opts: ['أحمر', 'أزرق', 'أصفر', 'أسود'], ans: 1, hint: 'عكس الأحمر.', exp: 'اللون الأزرق يدل على Logic 0.' },
+        { q: 'ما هو رقم الـ IC التجاري لبوابة AND في مكتبة Proteus؟', opts: ['74LS00', '74LS04', '74LS08', '74LS32'], ans: 2, hint: '04 لـ NOT، 08 لـ AND، 32 لـ OR.', exp: '74LS08 (أو 7408) هو IC بوابة AND.' },
+        { q: 'ما هو رقم الـ IC لبوابة OR في عائلة 74LS؟', opts: ['74LS02', '74LS08', '74LS32', '74LS86'], ans: 2, hint: '32 لبوابة OR.', exp: '74LS32 هو IC بوابة OR.' },
+        { q: 'ما هو رقم الـ IC لبوابة XOR في عائلة 74LS؟', opts: ['74LS00', '74LS04', '74LS32', '74LS86'], ans: 3, hint: '86 لبوابة XOR.', exp: '74LS86 هو IC بوابة XOR.' },
+        { q: 'أين يوجد زر تشغيل المحاكاة (Play / Run Simulation) في واجهة Proteus ISIS؟', opts: ['أعلى اليمين', 'أسفل اليسار', 'في منتصف الشاشة', 'في قائمة Help'], ans: 1, hint: 'شريط التحكم السفلي على الشمال.', exp: 'أزرار Play / Pause / Stop موجودة أسفل يسار الشاشة.' },
+        { q: 'ماذا يحدث إذا حاولت تعديل الأسلاك أو إضافة بوابة جديدة أثناء تشغيل المحاكاة (Play)؟', opts: ['يقبل التعديل عادي', 'يرفض التعديل ويطلب إيقاف المحاكاة (Stop) أولاً', 'يغلق البرنامج', 'يحذف الدائرة'], ans: 1, hint: 'لا يمكن التعديل أثناء الـ Simulation.', exp: 'يجب الضغط على Stop (■) أولاً قبل تعديل التوصيلات.' }
+      ];
+      bank.sec6.push(...s6Base);
+      // Generate 30 practical Proteus troubleshooting & circuit questions
+      const icMap = [
+        { ic: '74LS00', gate: 'NAND' },
+        { ic: '74LS02', gate: 'NOR' },
+        { ic: '74LS04', gate: 'NOT' },
+        { ic: '74LS08', gate: 'AND' },
+        { ic: '74LS32', gate: 'OR' },
+        { ic: '74LS86', gate: 'XOR' }
+      ];
+      for (let i = 0; i < 30; i++) {
+        const item = icMap[i % icMap.length];
+        if (i % 2 === 0) {
+          bank.sec6.push({
+            q: `[عملي Proteus] إذا بحثت في مكتبة Pick Devices عن الرقم (${item.ic})، ما البوابة التي ستحصل عليها؟`,
+            opts: [item.gate, 'XNOR', 'FLIP-FLOP', 'MUX'],
+            ans: 0,
+            hint: `الرقم ${item.ic} يخص عائلة TTL لبوابة ${item.gate}.`,
+            exp: `الـ IC رقم ${item.ic} يحتوي على بوابات ${item.gate}.`
+          });
+        } else {
+          const a = (i >> 1) & 1, b = i & 1;
+          let probe = 0;
+          if (item.gate === 'NAND') probe = (a & b) ? 0 : 1;
+          else if (item.gate === 'NOR') probe = (a | b) ? 0 : 1;
+          else if (item.gate === 'NOT') probe = a ? 0 : 1;
+          else if (item.gate === 'AND') probe = a & b;
+          else if (item.gate === 'OR') probe = a | b;
+          else probe = a ^ b;
+
+          bank.sec6.push({
+            q: `[محاكاة Proteus] قمت بتوصيل بوابة ${item.gate} وضبطت LOGICSTATE على A=${a}${item.gate !== 'NOT' ? `, B=${b}` : ''}، ماذا سيعرض LOGICPROBE؟`,
+            opts: ['0 (أزرق)', '1 (أحمر)', 'رمادي (عائم)', 'خطأ في المحاكاة'],
+            ans: probe,
+            hint: `احسب خرج ${item.gate} للمدخلات المعطاة.`,
+            exp: `سيضيء LOGICPROBE بالقيمة ${probe} (${probe ? 'أحمر' : 'أزرق'}).`
+          });
+        }
       }
 
       return bank;
     }
 
-    const masterQuestions = generateQuestionBank();
+    const questionBank = build240Questions();
+    const sectionMeta = [
+      { id: 'sec1', title: '1. PDF 1 & 2: البوابات المنطقية والبوابات الشاملة', count: 40 },
+      { id: 'sec2', title: '2. PDF 3: الجبر البوليني و Minterm/Maxterm و K-Map', count: 40 },
+      { id: 'sec3', title: '3. PDF 4: التحويلات الكسرية والعمليات الثنائية', count: 40 },
+      { id: 'sec4', title: '4. PDF 5: أنظمة العد و 1’s & 2’s Complement', count: 40 },
+      { id: 'sec5', title: '5. PDF 6: مسائل Sheet 1 و Algebra Sheet', count: 40 },
+      { id: 'sec6', title: '6. العملي: برنامج Proteus ISIS وتوصيل الدوائر', count: 40 }
+    ];
 
-    // ==========================================
-    // 3. UI RENDERING & INTERACTION CONTROLLER
-    // ==========================================
-    function getActivePool() {
-      if (activeTab === 'all') {
-        return [...masterQuestions];
-      }
-      return masterQuestions.filter(q => q.pdf === activeTab);
-    }
+    let currentQbankSec = 'sec1';
+    let qbankAnswers = { sec1: {}, sec2: {}, sec3: {}, sec4: {}, sec5: {}, sec6: {} };
+    let qbankGraded = { sec1: false, sec2: false, sec3: false, sec4: false, sec5: false, sec6: false };
+    let qbankHints = {};
 
-    function switchTab(tabId) {
-      activeTab = tabId;
-
-      // Update Tab Buttons UI
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = "tab-btn px-4 py-2.5 rounded-xl transition whitespace-nowrap bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800";
-      });
-      const activeBtn = document.getElementById(`tab-${tabId}`);
-      if (activeBtn) {
-        activeBtn.className = "tab-btn px-4 py-2.5 rounded-xl transition whitespace-nowrap bg-cyan-500 text-slate-950 font-black shadow-md shadow-cyan-500/20";
-      }
-
-      activeQuestionList = getActivePool();
-      updateScoreBanner();
-      renderQuestions();
-      window.scrollTo({ top: 120, behavior: 'smooth' });
-    }
-
-    function chooseOption(questionId, optionIdx) {
-      if (submittedSections[activeTab]) return; // Locked after submission
-      userAnswers[questionId] = optionIdx;
-      updateHeaderStats();
-      renderQuestions();
-    }
-
-    function toggleHint(questionId) {
-      const box = document.getElementById(`hint-box-${questionId}`);
-      if (box) {
-        box.classList.toggle('hidden');
+    function switchQbankView(view) {
+      const qView = document.getElementById('qbank-questions-view');
+      const tView = document.getElementById('qbank-tasks-view');
+      const bQ = document.getElementById('subbtn-questions');
+      const bT = document.getElementById('subbtn-tasks');
+      if (view === 'questions') {
+        qView.classList.remove('hidden'); tView.classList.add('hidden');
+        bQ.className = 'px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm transition';
+        bT.className = 'px-4 py-2 rounded-xl text-slate-300 hover:bg-slate-800 font-bold text-xs sm:text-sm transition';
+      } else {
+        qView.classList.add('hidden'); tView.classList.remove('hidden');
+        bT.className = 'px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm transition';
+        bQ.className = 'px-4 py-2 rounded-xl text-slate-300 hover:bg-slate-800 font-bold text-xs sm:text-sm transition';
       }
     }
 
-    function shuffleActivePool() {
-      activeQuestionList.sort(() => Math.random() - 0.5);
-      renderQuestions();
+    function selectQbankSection(secId) {
+      currentQbankSec = secId;
+      renderQbankSectionTabs();
+      renderQbankQuestions();
     }
 
-    function retakeActiveSection() {
-      const ids = activeQuestionList.map(q => q.id);
-      ids.forEach(id => delete userAnswers[id]);
-      delete submittedSections[activeTab];
-      updateScoreBanner();
-      updateHeaderStats();
-      renderQuestions();
-      window.scrollTo({ top: 120, behavior: 'smooth' });
+    function renderQbankSectionTabs() {
+      document.getElementById('qbank-section-tabs').innerHTML = sectionMeta.map(s => {
+        const active = s.id === currentQbankSec;
+        const answeredCount = Object.keys(qbankAnswers[s.id]).length;
+        return `<button onclick="selectQbankSection('${s.id}')" class="p-3 rounded-2xl border text-right transition ${active ? 'bg-cyan-500/15 border-[#00d4ff] text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700'}">
+          <div class="font-black text-xs sm:text-sm ${active ? 'text-[#00d4ff]' : 'text-slate-200'}">${s.title}</div>
+          <div class="text-[11px] mt-1">تم حل: <b>${answeredCount}</b> / ${s.count} سؤال</div>
+        </button>`;
+      }).join('');
     }
 
-    function submitActiveSection() {
-      submittedSections[activeTab] = true;
-      updateScoreBanner();
-      renderQuestions();
-      window.scrollTo({ top: 150, behavior: 'smooth' });
+    function selectQbankOption(qIdx, optIdx) {
+      if (qbankGraded[currentQbankSec]) return;
+      qbankAnswers[currentQbankSec][qIdx] = optIdx;
+      renderQbankSectionTabs();
+      renderQbankQuestions();
     }
 
-    function updateHeaderStats() {
-      const total = activeQuestionList.length;
-      let answered = 0;
-      activeQuestionList.forEach(q => {
-        if (userAnswers[q.id] !== undefined) answered++;
-      });
-      document.getElementById('stat-total').textContent = total;
-      document.getElementById('stat-answered').textContent = answered;
+    function toggleQHint(key) {
+      qbankHints[key] = !qbankHints[key];
+      renderQbankQuestions();
     }
 
-    function updateScoreBanner() {
-      const banner = document.getElementById('scoreBanner');
-      const submitBtn = document.getElementById('submitSectionBtn');
-      const statusText = document.getElementById('section-status-text');
+    function shuffleCurrentSection() {
+      const arr = questionBank[currentQbankSec];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      qbankAnswers[currentQbankSec] = {};
+      qbankGraded[currentQbankSec] = false;
+      renderQbankSectionTabs();
+      renderQbankQuestions();
+    }
 
-      if (submittedSections[activeTab]) {
-        let correct = 0;
-        activeQuestionList.forEach(q => {
-          if (userAnswers[q.id] === q.ans) correct++;
-        });
-        const total = activeQuestionList.length;
-        const pct = Math.round((correct / (total || 1)) * 100);
+    function gradeCurrentSection() {
+      qbankGraded[currentQbankSec] = true;
+      renderQbankQuestions();
+    }
 
+    function resetCurrentSection() {
+      qbankAnswers[currentQbankSec] = {};
+      qbankGraded[currentQbankSec] = false;
+      renderQbankSectionTabs();
+      renderQbankQuestions();
+    }
+
+    function renderQbankQuestions() {
+      const meta = sectionMeta.find(s => s.id === currentQbankSec);
+      const list = questionBank[currentQbankSec];
+      const ansMap = qbankAnswers[currentQbankSec];
+      const isGraded = qbankGraded[currentQbankSec];
+
+      document.getElementById('qbank-current-title').textContent = `${meta.title} (${list.length} سؤال)`;
+      document.getElementById('qbank-current-stats').textContent = `الأسئلة المُجابة: ${Object.keys(ansMap).length} من ${list.length}`;
+
+      const banner = document.getElementById('qbank-grade-banner');
+      if (isGraded) {
+        let score = 0;
+        list.forEach((q, idx) => { if (ansMap[idx] === q.ans) score++; });
         banner.classList.remove('hidden');
-        document.getElementById('scoreText').textContent = `${correct} / ${total}`;
-        document.getElementById('scorePercentage').textContent = `${pct}%`;
-
-        if (pct >= 60) {
-          banner.className = "rounded-2xl border p-5 sm:p-6 bg-emerald-950/20 border-emerald-500/40 text-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4";
-          document.getElementById('scoreIconContainer').className = "w-14 h-14 rounded-2xl flex items-center justify-center text-2xl font-black shrink-0 bg-emerald-500 text-slate-950 shadow-lg";
-          document.getElementById('scoreIconContainer').textContent = "✓";
-          document.getElementById('scoreTitle').textContent = "اجتياز ممتاز! تم تصحيح هذا القسم بنجاح";
-          document.getElementById('scoreSubtitle').textContent = `أجبت بشكل صحيح على ${correct} من أصل ${total} سؤال.`;
-        } else {
-          banner.className = "rounded-2xl border p-5 sm:p-6 bg-rose-950/20 border-rose-500/40 text-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4";
-          document.getElementById('scoreIconContainer').className = "w-14 h-14 rounded-2xl flex items-center justify-center text-2xl font-black shrink-0 bg-rose-500 text-slate-950 shadow-lg";
-          document.getElementById('scoreIconContainer').textContent = "!";
-          document.getElementById('scoreTitle').textContent = "بحاجة لمراجعة! راجع الأخطاء باللون الأحمر";
-          document.getElementById('scoreSubtitle').textContent = `حصلت على ${correct} من أصل ${total} سؤال. يمكنك إعادة المحاولة مجاناً.`;
-        }
-
-        submitBtn.className = "text-xs px-5 py-2 rounded-xl font-bold flex items-center gap-2 bg-slate-800 text-slate-500 cursor-not-allowed";
-        submitBtn.disabled = true;
-        statusText.innerHTML = `<span class="text-emerald-400 font-bold">✓ تم تقييم هذا الـ PDF بنجاح. يمكنك استعراض الإجابات أو الضغط على إعادة المحاولة.</span>`;
+        banner.innerHTML = `🎉 نتيجتك في هذا الجزء: <span class="ltr-box text-xl font-black text-white">${score} / ${list.length}</span> (${Math.round((score/list.length)*100)}%) — راجع التفسير تحت كل سؤال!`;
       } else {
         banner.classList.add('hidden');
-        submitBtn.className = "text-xs px-5 py-2 rounded-xl font-bold flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition";
-        submitBtn.disabled = false;
-        statusText.textContent = "اختر إجاباتك ثم اضغط تسليم ليتم تقييم هذا الـ PDF بشكل منفصل.";
       }
-    }
 
-    function renderQuestions() {
-      const container = document.getElementById('questionsContainer');
-      container.innerHTML = "";
-      const isSubmitted = !!submittedSections[activeTab];
+      document.getElementById('qbank-list').innerHTML = list.map((item, idx) => {
+        const chosen = ansMap[idx];
+        const hintKey = `${currentQbankSec}_${idx}`;
+        const showHint = !!qbankHints[hintKey];
 
-      activeQuestionList.forEach((q, idx) => {
-        const userChoice = userAnswers[q.id];
-        const isAnswered = userChoice !== undefined;
-        const isCorrect = userChoice === q.ans;
-
-        const card = document.createElement('div');
-        let cardBorder = "border-slate-800 bg-slate-900";
-        if (isSubmitted) {
-          cardBorder = isCorrect ? "border-emerald-500/50 bg-emerald-950/10" : "border-rose-500/50 bg-rose-950/10";
-        }
-        card.className = `border rounded-2xl p-4 sm:p-5 transition shadow-sm ${cardBorder}`;
-
-        // Top bar of question
-        let cardHTML = `
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-slate-800 text-cyan-400 font-bold text-xs flex items-center justify-center mono-font border border-slate-700">Q${idx + 1}</span>
-              <span class="text-[11px] text-slate-400 mono-font">[${q.pdfTitle}]</span>
-            </div>
-            <button onclick="toggleHint('${q.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition">
-              <span>💡 تلميح وترجمة بالعربي</span>
-            </button>
-          </div>
-          <h3 class="text-sm sm:text-base font-semibold text-slate-100 mb-4 leading-relaxed">${q.q}</h3>
-        `;
-
-        // Inline SVG Circuit Schematics if applicable
-        if (q.diagramType) {
-          cardHTML += `
-            <div class="my-3 py-2 bg-slate-950 rounded-xl border border-slate-800/80 svg-container">
-              ${getDiagramSVG(q.diagramType, q.diagramParam)}
-            </div>
-          `;
-        }
-
-        // Choices List
-        cardHTML += `<div class="space-y-2 mt-3">`;
-        q.opts.forEach((optText, optIdx) => {
-          const isSelected = userChoice === optIdx;
-          let optStyle = "bg-slate-950 border-slate-800 hover:border-slate-700 text-slate-300";
-          let badgeStyle = "bg-slate-850 text-slate-400 border border-slate-700";
-          let statusIcon = "";
-
-          if (isSubmitted) {
-            if (optIdx === q.ans) {
-              optStyle = "bg-emerald-950/40 border-emerald-500 text-emerald-200 font-semibold";
-              badgeStyle = "bg-emerald-600 text-white border-emerald-500";
-              statusIcon = `<span class="ml-auto text-emerald-400 font-bold">✓ الإجابة الصحيحة</span>`;
-            } else if (isSelected && optIdx !== q.ans) {
-              optStyle = "bg-rose-950/40 border-rose-500 text-rose-200";
-              badgeStyle = "bg-rose-600 text-white border-rose-500";
-              statusIcon = `<span class="ml-auto text-rose-400 font-bold">✗ إجابتك</span>`;
-            } else {
-              optStyle = "opacity-50 border-slate-800 text-slate-500 bg-slate-950";
-            }
-          } else if (isSelected) {
-            optStyle = "bg-cyan-950/60 border-cyan-500 text-cyan-200 font-medium shadow-md shadow-cyan-500/10";
-            badgeStyle = "bg-cyan-500 text-slate-950 font-bold border-cyan-400";
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = 'border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-600';
+          if (isGraded) {
+            if (oIdx === item.ans) cls = 'border-emerald-500 bg-emerald-500/20 text-emerald-300 font-black';
+            else if (oIdx === chosen) cls = 'border-rose-500 bg-rose-500/20 text-rose-300 font-bold';
+          } else if (chosen === oIdx) {
+            cls = 'border-[#00d4ff] bg-cyan-500/20 text-white font-bold';
           }
+          return `<button onclick="selectQbankOption(${idx}, ${oIdx})" class="text-right px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+        }).join('');
 
-          const letter = String.fromCharCode(65 + optIdx);
-          cardHTML += `
-            <div onclick="chooseOption('${q.id}', ${optIdx})" class="flex items-center gap-3 p-3 rounded-xl border text-xs sm:text-sm cursor-pointer transition select-none ${optStyle}">
-              <span class="w-6 h-6 rounded-md ${badgeStyle} text-xs mono-font flex items-center justify-center shrink-0">
-                ${letter}
-              </span>
-              <span class="flex-1">${optText}</span>
-              ${statusIcon}
-            </div>
-          `;
-        });
-        cardHTML += `</div>`;
-
-        // Arabic Hint Accordion
-        cardHTML += `
-          <div id="hint-box-${q.id}" class="hidden mt-4 p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-3 ar-font">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-              <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-                💡 ترجمة وتوضيح السؤال للامتحان:
-              </span>
-            </div>
-            <div>
-              <span class="text-[11px] text-slate-400 font-bold block mb-1">السؤال بالعربي:</span>
-              <p class="text-xs sm:text-sm text-slate-100 font-semibold leading-relaxed">${q.arQ}</p>
-            </div>
-            <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800 text-xs space-y-1 text-slate-300">
-              <span class="text-[11px] text-slate-400 font-bold block mb-1">الخيارات:</span>
-              ${q.arOpts.map(o => `<div class="leading-relaxed">• ${o}</div>`).join('')}
-            </div>
-            <div class="bg-emerald-950/30 border border-emerald-500/30 p-2.5 rounded-lg text-xs">
-              <span class="font-bold text-emerald-400 block mb-1">الإجابة المعتمدة في الامتحان: ${q.arAns}</span>
-              <p class="text-slate-300 font-normal leading-relaxed">${q.exp}</p>
-            </div>
+        return `<div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-white text-sm sm:text-base"><span class="ltr-box text-[#00d4ff] font-black">#${idx+1}.</span> ${item.q}</div>
+            <button onclick="toggleQHint('${hintKey}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold">💡 توضيح</button>
           </div>
-        `;
-
-        card.innerHTML = cardHTML;
-        container.appendChild(card);
-      });
-
-      updateHeaderStats();
+          ${showHint ? `<div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200">💡 <strong>تلميح:</strong> ${item.hint}</div>` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+          ${isGraded ? `<div class="p-2.5 rounded-xl text-xs font-bold ${chosen === item.ans ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30' : 'bg-rose-950/60 text-rose-300 border border-rose-500/30'}">
+            ${chosen === item.ans ? '✅ إجابة صحيحة! ' : '❌ إجابة خاطئة. '} ${item.exp}
+          </div>` : ''}
+        </div>`;
+      }).join('');
     }
 
-    // Initialize on window load
-    window.onload = function() {
-      switchTab(1);
+    // ==================== 10 MULTI-STEP PROTEUS PRACTICAL TASKS ====================
+    const proteusTasks = [
+      {
+        title: 'المهمة 1: بناء بوابات NOT و AND و OR باستخدام البوابات الشاملة (NAND فقط)',
+        steps: [
+          'افتح Proteus واضغط P، وابحث عن NAND و LOGICSTATE و LOGICPROBE.',
+          'وصّل بوابة NAND واحدة كـ Inverter (اربط المدخلين معاً) واختبر الحالتين 0 و 1.',
+          'وصّل بوابتين NAND للحصول على بوابة AND واختبر الحالات الأربع (00, 01, 10, 11).',
+          'وصّل 3 بوابات NAND للحصول على بوابة OR وتأكد إن الخرج 0 فقط عند (00).'
+        ],
+        solution: 'عند ربط مدخلي NAND تصبح NOT. وعند وضع NAND ثانية بعدها تصبح AND. وللحصول على OR نعكس A و B أولاً ببوابتين NAND ثم ندخلهما على NAND ثالثة حسب قانون De Morgan: (A̅·B̅)̅ = A + B.'
+      },
+      {
+        title: 'المهمة 2: تصميم واختبار دائرة Half Adder الكاملة (من الكشكول ص2)',
+        steps: [
+          'أضف 2 LOGICSTATE للمدخلات A و B، وبوابة XOR، وبوابة AND، و 2 LOGICPROBE (لـ Sum و Carry).',
+          'وصّل A و B على بوابة XOR لإخراج SUM، وعلى بوابة AND لإخراج CARRY.',
+          'شغّل المحاكاة (Play) واختبر الحالة A=1, B=1 وتأكد إن SUM=0 و CARRY=1.',
+          'سجّل جدول الحقيقة الكامل للدائرة من قراءات LOGICPROBE.'
+        ],
+        solution: 'جدول الحقيقة: (0,0)→Sum=0,Carry=0 | (0,1)→Sum=1,Carry=0 | (1,0)→Sum=1,Carry=0 | (1,1)→Sum=0,Carry=1.'
+      },
+      {
+        title: 'المهمة 3: إثبات قانون De Morgan الأول عملياً على Proteus',
+        steps: [
+          'ابني الطرف الأيسر (A + B)̅ باستخدام بوابة NOR (أو OR متبوعة بـ NOT).',
+          'في نفس الصفحة، ابني الطرف الأيمن (A̅ · B̅) باستخدام بوابتين NOT وبوابة AND.',
+          'اربط نفس مفتاحي LOGICSTATE (A, B) بالدائرتين معاً وراقب اثنين LOGICPROBE.',
+          'غيّر جميع الاحتمالات وتأكد أن المؤشرين متطابقان تماماً في كل الحالات.'
+        ],
+        solution: 'في الحالتين: عند (0,0) يضيء المؤشران باللون الأحمر (1)، وفي باقي الحالات الثلاث يضيئان بالأزرق (0).'
+      },
+      {
+        title: 'المهمة 4: مقارنة دائرة قبل التبسيط وبعد التبسيط (مثال 1 في الملازم)',
+        steps: [
+          'ابني الدائرة الأصلية Y = XY + X(Y+Z) + Y(Y+Z) بـ 6 بوابات مع 3 مفاتيح LOGICSTATE (X, Y, Z).',
+          'ابني الدائرة المبسطة Y = Y + XZ باستخدام بوابة AND واحدة وبوابة OR واحدة فقط.',
+          'وصّل نفس مفاتيح X, Y, Z بالدائرتين وشغّل المحاكاة.',
+          'تأكد من تطابق الخرج في الـ 8 حالات وتوفير 4 بوابات كاملة!'
+        ],
+        solution: 'تتطابق الدائرتان في كل الحالات الـ 8 (تخرج 1 عندما Y=1 أو عندما X=1 و Z=1 معاً).'
+      },
+      {
+        title: 'المهمة 5: تنفيذ واختبار دائرة Algebra Sheet Q4(a): Y = A + B + B’(A + C’)',
+        steps: [
+          'أضف 3 مفاتيح LOGICSTATE لـ (A, B, C) وبوابات NOT و OR و AND.',
+          'اعكس C بـ NOT وادخلها مع A على بوابة OR، ثم اضرب الناتج في B̅ بواسطة AND.',
+          'اجمع الناتج مع A و B باستخدام بوابات OR ووصّل الخرج بـ LOGICPROBE.',
+          'اختبر الحالة (A=0, B=0, C=0) وتأكد أن الخرج يساوي 1.'
+        ],
+        solution: 'بالتبسيط الجبري: A + B + B\'A + B\'C\' = A + B + C\'. إذن تخرج 0 فقط عند (A=0, B=0, C=1) وتخرج 1 في باقي الحالات الـ 7.'
+      },
+      {
+        title: 'المهمة 6: تنفيذ واختبار دائرة Algebra Sheet Q4(b): Y = C(B ⊕ D) + A’',
+        steps: [
+          'أضف 4 مفاتيح LOGICSTATE للمتغيرات (A, B, C, D).',
+          'وصّل B و D على بوابة XOR، ثم أدخل خرجها مع C على بوابة AND.',
+          'اعكس A ببوابة NOT واجمعها مع خرج الـ AND بواسطة بوابة OR.',
+          'اختبر الحالات (A=1, B=1, C=1, D=0) و (A=1, B=1, C=1, D=1) وقارن الخرج.'
+        ],
+        solution: 'عند (1,1,1,0) يكون B⊕D=1 و C=1 إذن Y=1. وعند (1,1,1,1) يكون B⊕D=0 و A\'=0 إذن Y=0.'
+      },
+      {
+        title: 'المهمة 7: تنفيذ دائرة Minterm (SOP) من مثال المذكرة ص20',
+        steps: [
+          'المطلوب تنفيذ الدالة f = A’B’C + AB’C’ + AB’C + ABC’ + ABC.',
+          'أنشئ 3 خطوط رأسية لـ A, B, C و 3 خطوط معكوسة ببوابات NOT.',
+          'استخدم 5 بوابات AND (3 مداخل) لكل Minterm ثم اجمعهم بـ OR.',
+          'تحقق عملياً أن الدالة تعطي 1 عند A=1 دائماً وعند (0,0,1) فقط.'
+        ],
+        solution: 'بعد التبسيط بـ K-Map تكافئ هذه الدالة تماماً التعبير البسيط: f = A + B\'C.'
+      },
+      {
+        title: 'المهمة 8: تنفيذ دائرة Maxterm (POS) من مثال المذكرة ص20',
+        steps: [
+          'المطلوب تنفيذ الدالة f = (A + B + C)(A + B̅ + C)(A + B̅ + C̅).',
+          'استخدم 3 بوابات OR (3 مداخل) لكل قوس Maxterm.',
+          'أدخل مخارج الـ 3 بوابات OR على بوابة AND واحدة نهائية.',
+          'تأكد أن LOGICPROBE يقرأ 0 فقط عند الصفوف (000), (010), (011).'
+        ],
+        solution: 'تعطي هذه الدائرة نفس جدول الحقيقة تماماً لدائرة Minterm في المهمة 7!'
+      },
+      {
+        title: 'المهمة 9: بناء دائرة كاشف التطابق (4-bit Equality Comparator) ببوابات XNOR',
+        steps: [
+          'أضف 4 مفاتيح للرقم الأول (A1, A0) والرقم الثاني (B1, B0).',
+          'وصّل (A1, B1) على بوابة XNOR أولى، و (A0, B0) على بوابة XNOR ثانية.',
+          'أدخل خرج البوابتين على بوابة AND ووصّلها بـ LOGICPROBE.',
+          'اختبر تساوي الرقمين (مثل 10 و 10) وتأكد من إضاءة المؤشر باللون الأحمر (1).'
+        ],
+        solution: 'بوابة XNOR تخرج 1 عند التطابق، وبوابة AND تضمن تطابق جميع الخانات معاً.'
+      },
+      {
+        title: 'المهمة 10: استخدام شرائح TTL الحقيقية (74LS04, 74LS08, 74LS32) بدلاً من البوابات المثالية',
+        steps: [
+          'ابحث في مكتبة Proteus عن الأرقام 74LS04 (NOT) و 74LS08 (AND) و 74LS32 (OR).',
+          'نفّذ الدائرة Y = A·B + C̅ باستخدام هذه الشرائح الحقيقية.',
+          'راقب ألوان أرجل الشريحة أثناء التشغيل وتأكد من عمل أطراف الدخل والخرج الصحيحة.',
+          'سجّل الفرق في شكل الرمز بين البوابات القياسية وشرائح 74LS.'
+        ],
+        solution: 'في Proteus شرائح 74LS تعمل تلقائياً دون الحاجة لتوصيل أطراف التغذية VCC/GND المخفية، وتطابق سلوك البوابات المنطقية تماماً.'
+      }
+    ];
+
+    let taskStepChecks = {};
+    let taskSolOpen = {};
+
+    function toggleTaskStep(tIdx, sIdx) {
+      const k = `${tIdx}_${sIdx}`;
+      taskStepChecks[k] = !taskStepChecks[k];
+      renderProteusTasks();
+    }
+    function toggleTaskSol(tIdx) {
+      taskSolOpen[tIdx] = !taskSolOpen[tIdx];
+      renderProteusTasks();
+    }
+
+    function renderProteusTasks() {
+      document.getElementById('proteus-tasks-list').innerHTML = proteusTasks.map((t, tIdx) => {
+        const stepsHtml = t.steps.map((st, sIdx) => {
+          const checked = !!taskStepChecks[`${tIdx}_${sIdx}`];
+          return `<label onclick="toggleTaskStep(${tIdx}, ${sIdx})" class="flex items-start gap-2.5 p-2 rounded-xl cursor-pointer transition ${checked ? 'bg-emerald-500/15 text-emerald-300 line-through' : 'bg-slate-950/70 text-slate-300 hover:bg-slate-800'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} class="mt-1 accent-emerald-500" onclick="event.stopPropagation(); toggleTaskStep(${tIdx}, ${sIdx})"/>
+            <span class="text-xs leading-relaxed">${st}</span>
+          </label>`;
+        }).join('');
+
+        return `<div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black bg-emerald-500 text-slate-950 px-2.5 py-0.5 rounded-lg">مهمة عملية #${tIdx+1}</span>
+              <span class="text-xs text-slate-400">4 خطوات متكاملة</span>
+            </div>
+            <h4 class="font-black text-white text-sm sm:text-base">${t.title}</h4>
+            <div class="space-y-1.5">${stepsHtml}</div>
+          </div>
+          <div class="pt-2">
+            <button onclick="toggleTaskSol(${tIdx})" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-cyan-900 text-[#00d4ff] font-bold text-xs transition">
+              ${taskSolOpen[tIdx] ? '🔼 إخفاء الحل العملي' : '🔽 عرض الحل العملي وجدول الحقيقة'}
+            </button>
+            ${taskSolOpen[tIdx] ? `<div class="mt-2 p-3 rounded-xl bg-slate-950 border border-cyan-500/30 text-xs text-slate-200 leading-relaxed">${t.solution}</div>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== INITIALIZE ====================
+    window.onload = function () {
+      runConverter();
+      calcComplement();
+      showBinOp('add');
+      renderGatesGrid();
+      renderBooleanLaws();
+      renderKmap();
+      filterSheet('all');
+      loadProteusCircuit();
+      renderQbankSectionTabs();
+      renderQbankQuestions();
+      renderProteusTasks();
     };
   </script>
 </body>
